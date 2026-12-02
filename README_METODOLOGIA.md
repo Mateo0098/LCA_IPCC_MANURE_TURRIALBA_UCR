@@ -113,6 +113,23 @@ Esta configuración conserva el contrato de cinco fuentes lógicas futuras de M3
 sin declarar rutas ficticias. Distingue `no_disponible`, `declarada_incompleta`
 y `completa`; una M3 parcial bloquea la ingestión. El diseño experimental y el
 checklist de ejecución están en `docs/CONTRATO_EXPERIMENTAL_M3.md`.
+
+Los extractores admiten comprobaciones técnicas directas de los originales M3,
+que continúa sin declarar en la configuración productiva. LASA distingue
+`043-26 B` de `043-26`, recupera las nueve réplicas y conserva las medianas como
+metadatos. CIA admite `PR-3-n`, conserva los decimales almacenados y describe la
+densidad como reportada. Recepción, análisis y emisión ocupan campos distintos;
+la fecha analítica CIA queda vacía cuando el informe carece de ella.
+
+La gravimetría utiliza masas primarias y marca el orden físico imposible y las
+porciones incineradas que exceden la masa seca disponible de la réplica. Los
+denominadores no positivos y las masas no finitas impiden el cálculo con un
+error explícito. Las demás incidencias conservan las observaciones y sus
+valores. Las banderas de calidad se propagan al resumen intrajornada y requieren
+revisión científica; no cambian automáticamente `uso_modelo`. La disponibilidad
+física, extracción, calidad, elegibilidad y promoción al ACV son comprobaciones
+distintas.
+
 Esta capa genera:
 
 - `processed/muestreos_observaciones_normalizadas.csv`: una fila por

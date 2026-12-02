@@ -163,6 +163,9 @@ def main() -> int:
         fail(errors, f"Claves de observación duplicadas: {duplicates[:5]}")
 
     for row in rows:
+        if row["laboratorio"] == "CIA":
+            if not row.get("fecha_emision", ""):
+                fail(errors, f"Falta fecha de emisión CIA: {duplicate_key(row)}")
         for field in required - {"bandera_calidad"}:
             if field not in {"replica_analitica", "nota_precision_reporte", "condicion_muestra"} and not str(row.get(field, "")).strip():
                 fail(errors, f"Valor obligatorio vacío: {field} en {duplicate_key(row)}")
@@ -248,7 +251,7 @@ def main() -> int:
             if bio_ids != expected_ids or external_ids != expected_ids:
                 fail(
                     errors,
-                    f"{jornada} no conserva identidad física compartida para {material}",
+                    f"{jornada} no conserva los identificadores compartidos previstos para {material}",
                 )
 
         gravimetric = [

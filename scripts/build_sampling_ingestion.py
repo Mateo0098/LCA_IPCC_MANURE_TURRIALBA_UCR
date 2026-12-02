@@ -75,6 +75,10 @@ def summarize_intrajornada(observations: Iterable[Dict[str, object]]) -> List[Di
 
         sample_means = [statistics.mean(values) for values in by_sample.values()]
         within_sds = [statistics.stdev(values) for values in by_sample.values() if len(values) > 1]
+        quality_flags = {
+            flag for row in rows
+            for flag in str(row.get("bandera_calidad", "")).split(" | ") if flag
+        }
         summaries.append({
             "jornada": jornada,
             "material": material,
@@ -90,7 +94,7 @@ def summarize_intrajornada(observations: Iterable[Dict[str, object]]) -> List[Di
             "unidad": unidad,
             "metodo": metodo,
             "uso_modelo": uso,
-            "bandera_calidad": "",
+            "bandera_calidad": " | ".join(sorted(quality_flags)),
         })
     return summaries
 

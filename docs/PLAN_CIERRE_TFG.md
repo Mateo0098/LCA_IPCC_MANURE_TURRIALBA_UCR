@@ -6,10 +6,10 @@ Existe una corrida científica **PROVISIONAL M1–M2** y un documento integral
 provisional. La preparación académica del manuscrito previa a M3 quedó cerrada
 en la Unidad 6 tras la auditoría integral y la corrección supervisada de sus
 hallazgos editoriales y documentales. Este cierre no finaliza el TFG ni retira
-su carácter provisional. M3 dispone
-parcialmente de evidencia física —un libro gravimétrico todavía no declarado,
-validado ni integrado—, mientras continúan pendientes las demás fuentes
-analíticas previstas. La integración definitiva M3 → SimaPro permanece
+su carácter provisional. M3 dispone del libro gravimétrico y los cuatro
+informes originales CIA/LASA. Los extractores se adecuaron para su lectura,
+con revisión supervisora y resolución de incidencias científicas pendientes.
+M3 permanece sin declarar ni activar. La integración definitiva M3 → SimaPro permanece
 pendiente.
 
 El pipeline científico y computacional conserva su estado provisional validado.
@@ -60,9 +60,10 @@ La preparación no declara M3 disponible ni modifica resultados. La ingestión
 queda protegida contra una declaración parcial de fuentes.
 
 M3 continúa `no_disponible` para el pipeline porque no se ha declarado el
-conjunto completo de fuentes. La existencia física parcial de un libro no
-autoriza simular la campaña, integrarla ni retirar la etiqueta **PROVISIONAL
-M1–M2**.
+conjunto completo de fuentes en la configuración. La disponibilidad física y
+la extracción técnica están separadas de la elegibilidad científica. Los
+controles de calidad y los pendientes concretos constan en el contrato y el
+registro de evidencia primaria. La corrida permanece **PROVISIONAL M1–M2**.
 
 ## Incorporación académica Python–SimaPro de EF 3.1
 

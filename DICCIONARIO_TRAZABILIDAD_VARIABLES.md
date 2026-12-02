@@ -94,6 +94,28 @@ vigentes enumeradas en este diccionario.
 | `n_total_porcentaje` / `n_pctmasa` | Nitrógeno total histórico | Contenido porcentual conservado en tablas históricas M1. | % masa | Reportes CIA/LASA M1 | `n_total_mg_kg / 10000` cuando aplica; o valor porcentual del reporte | `scripts/extract_analysis_results.py` | `processed/CIA_samples_table_v6.csv` | Trazabilidad histórica, no fuente vigente del ACV |
 | `n_ex_pct` | Nitrógeno total integrado | Promedio temporal de los promedios de jornada elegibles. En A2 conserva el porcentaje analítico Dumas del precompostado solo para el benchmark experimental húmedo; el ledger productivo recibe N total y TAN de A1. No se fuerza coincidencia entre ambas bases. | % N total | `processed/muestreos_integracion_interjornada_provisional.csv` | Igual peso temporal entre jornadas compatibles; para el benchmark A2, `(n_ex_pct / 100) × (materia_seca_pct / 100)` | `scripts/build_sampling_integration.py`; promovido por `scripts/generate_acv_parametros_escenario_etapa.py` | `processed/muestreos_integracion_interjornada_provisional.csv`; `processed/acv_parametros_escenario_etapa.csv` | Parámetros experimentales y contraste de N; no reinicializa A2 |
 
+### Metadatos y controles de extracción experimental
+
+`fecha_recepcion`, `fecha_analisis` y `fecha_emision` distinguen ingreso,
+ejecución analítica y expedición del informe. CIA M1/M2/M3 conserva la fecha
+analítica vacía cuando solo se informa emisión. LASA conserva la fecha analítica
+reportada y añade la emisión del informe, diferenciada de la fecha de versión
+del formulario.
+
+`incertidumbre_original` conserva la notación extraída de LASA. `incertidumbre`
+contiene su valor numérico solo cuando la notación es completa. Las medianas
+`mediana_reportada` y `mediana_calculada` son metadatos por muestra repetidos en
+sus réplicas para QA/QC y no añaden observaciones al resumen. Todas corresponden
+a la misma unidad que `valor`.
+
+`bandera_calidad` registra `incertidumbre_incompleta`,
+`mediana_reportada_discrepante`, `masas_fuera_de_orden_fisico` y
+`porcion_incinerada_excede_masa_seca_disponible`. Se propaga al resumen
+intrajornada sin alterar cifras, excluir réplicas ni cambiar `uso_modelo`.
+La comparación de masas usa una tolerancia numérica de 10⁻⁹ g para errores de
+coma flotante; no representa incertidumbre instrumental. La elegibilidad y
+activación siguen sujetas a la revisión científica y la configuración vigente.
+
 ## Variables de flujo masico e inventario
 
 | Variable en codigo | Nombre recomendado para la tesis | Definicion | Unidad | Fuente del dato | Formula usada | Script donde se calcula | Archivo de salida donde aparece | Seccion de tesis |

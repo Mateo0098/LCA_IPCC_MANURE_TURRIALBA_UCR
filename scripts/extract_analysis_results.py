@@ -109,7 +109,7 @@ def spanish_long_date_to_ddmmyyyy(text: str) -> str:
         "noviembre": "11",
         "diciembre": "12",
     }
-    m = re.search(r"(\d{1,2})\s+de\s+([a-zA-Záéíóúñ]+)\s+del\s+(\d{4})", text, flags=re.IGNORECASE)
+    m = re.search(r"(\d{1,2})\s+de\s+([a-zA-Záéíóúñ]+)\s+(?:de|del)\s+(\d{4})", text, flags=re.IGNORECASE)
     if not m:
         return ""
     day = f"{int(m.group(1)):02d}"
@@ -568,10 +568,11 @@ def write_treatment_summary_csv(base_path: Path, prefix: str, summary_rows: List
 # ---------------------------------------------------------------------------
 
 NORMALIZED_COMMON_FIELDS = [
-    "jornada_muestreo", "fecha_muestreo", "fecha_recepcion", "fecha_analisis",
+    "jornada_muestreo", "fecha_muestreo", "fecha_recepcion", "fecha_analisis", "fecha_emision",
     "tipo_material", "identificador_muestra", "identificador_muestra_origen",
     "repeticion_muestra", "replica_analitica", "nivel_observacion", "variable",
-    "valor", "unidad", "base_medicion", "condicion_muestra", "incertidumbre", "laboratorio",
+    "valor", "unidad", "base_medicion", "condicion_muestra", "incertidumbre",
+    "incertidumbre_original", "mediana_reportada", "mediana_calculada", "laboratorio",
     "metodo_analitico", "fuente_metodo_analitico", "archivo_origen",
     "hoja_origen", "celda_o_fila_origen", "id_reporte_laboratorio",
     "uso_modelo", "motivo_uso_modelo", "nota_precision_reporte", "bandera_calidad",
@@ -637,7 +638,7 @@ def _find_result_sheet(workbook: openpyxl.Workbook):
             value = worksheet.cell(row_num, 1).value
             if value and "ULTIMA LINEA" in _fold(value):
                 break
-            if value and ("LIQ:" in _fold(value) or "SOL:" in _fold(value)):
+            if value and ("LIQ:" in _fold(value) or "SOL:" in _fold(value) or re.fullmatch(r"PR-\d+-\d+", _fold(value))):
                 result_rows += 1
         if result_rows:
             candidates.append((result_rows, worksheet, header_row))
@@ -693,7 +694,10 @@ def _cia_base_for(material: str, variable: str, unit: str) -> str:
 
 
 def _normalized_solid_sample_id(source: Dict[str, object], material: str, sample_number: int) -> str:
-    """Conserva M1 disjunto y la identidad física compartida desde M2."""
+    """Conserva M1 disjunto y las claves compartidas desde M2.
+
+    Las claves permiten contrastar fuentes; la identidad física requiere evidencia.
+    """
     journey = str(source["jornada"])
     material_code = _material_code(material)
     if journey == "M1" and material in {"estiércol fresco", "estiércol precompostado"}:
@@ -732,6 +736,7 @@ def extract_cia_normalized(source: Dict[str, object], project_root: Path) -> Lis
     report_id = _label_value(worksheet, {"Nº DE REPORTE", "N° DE REPORTE"})
     reception = _label_value(worksheet, {"FECHA RECEPCIÓN", "FECHA DE RECEPCIÓN"})
     emission = _label_value(worksheet, {"EMISIÓN DE REPORTE"})
+    analysis = _label_value(worksheet, {"FECHA DE ANÁLISIS", "FECHA ANÁLISIS"})
     records: List[Dict[str, object]] = []
     sample_index = 0
     for row_num in range(header_row + 1, worksheet.max_row + 1):
@@ -763,7 +768,7 @@ def extract_cia_normalized(source: Dict[str, object], project_root: Path) -> Lis
             variable_usage, variable_usage_reason = _variable_usage(source, variable)
             records.append({
                 "jornada_muestreo": source["jornada"], "fecha_muestreo": "",
-                "fecha_recepcion": reception, "fecha_analisis": emission,
+                "fecha_recepcion": reception, "fecha_analisis": analysis, "fecha_emision": emission,
                 "tipo_material": source["material"], "identificador_muestra": normalized_id,
                 "identificador_muestra_origen": origin_id, "repeticion_muestra": sample_number,
                 "replica_analitica": "", "nivel_observacion": "muestra_compuesta",
@@ -796,7 +801,7 @@ def extract_lasa_normalized(source: Dict[str, object], project_root: Path) -> Li
     sample_date_match = re.search(r"Muestreo\s+(\d{1,2}/\d{1,2}/\d{4})", text, flags=re.IGNORECASE)
     reception_match = re.search(r"Fecha de recepción:\s*(\d{1,2}/\d{1,2}/\d{2,4})", text, flags=re.IGNORECASE)
     analysis_match = re.search(r"Fecha de análisis:\s*(.+?\d{4})", text, flags=re.IGNORECASE)
-    report_match = re.search(r"Informe de Analisis\s+N\S*\s*([0-9]+-[0-9]+)", ascii_fold(text), flags=re.IGNORECASE)
+    report_match = re.search(r"Informe de Analisis\s+N\S*\s*([0-9]+-[0-9]+(?:[ \t]+[A-Z]\b)?)", ascii_fold(text), flags=re.IGNORECASE)
     results_text = text.split("Cuadro I.", 1)[-1].split("Descripción del procedimiento", 1)[0]
     starts = list(re.finditer(r"(?:^|\s)([ABC])\s+(?=(?:Contenido|1\s+\d))", results_text, flags=re.IGNORECASE))
     records: List[Dict[str, object]] = []
@@ -804,28 +809,54 @@ def extract_lasa_normalized(source: Dict[str, object], project_root: Path) -> Li
         key = start.group(1).upper()
         end = starts[index + 1].start() if index + 1 < len(starts) else len(results_text)
         block = results_text[start.end():end]
-        sample_number = index + 1
+        # M1 conserva la numeración histórica por orden del informe. Sus
+        # etiquetas Fresco 2/3 no son los IDs normalizados 1/2.
+        sample_number = index + 1 if source["jornada"] == "M1" else _sample_number(
+            descriptions.get(key, ""), str(source["jornada"]), ord(key) - ord("A") + 1
+        )
         origin = f"{key}. {descriptions.get(key, 'Fresco sin descripción')}"
         normalized_id = _normalized_solid_sample_id(source, str(source["material"]), sample_number)
-        for match in re.finditer(r"\b([123])\s+([0-9]+,[0-9]+)\s*±\s*([0-9]+,[0-9]+)", block):
+        matches = list(re.finditer(
+            r"\b([123])\s+([0-9]+,[0-9]+)\s*±[ \t]*([0-9]+(?:,[0-9]+|[ \t]+[0-9]+))", block
+        ))
+        median_match = re.search(r"Mediana\s+([0-9]+,[0-9]+)", block)
+        reported_median = to_float_from_decimal_comma(median_match.group(1)) if median_match else ""
+        calculated_median = statistics.median(
+            to_float_from_decimal_comma(match.group(2)) for match in matches
+        ) if matches else ""
+        median_discrepancy = (
+            reported_median != "" and calculated_median != ""
+            and abs(reported_median - calculated_median) > 1e-12
+        )
+        for match in matches:
+            uncertainty_raw = match.group(3)
+            incomplete_uncertainty = "," not in uncertainty_raw
+            flags = []
+            if incomplete_uncertainty:
+                flags.append("incertidumbre_incompleta")
+            if median_discrepancy:
+                flags.append("mediana_reportada_discrepante")
             records.append({
                 "jornada_muestreo": source["jornada"],
                 "fecha_muestreo": sample_date_match.group(1) if sample_date_match else "",
                 "fecha_recepcion": reception_match.group(1) if reception_match else "",
                 "fecha_analisis": analysis_match.group(1).strip() if analysis_match else "",
+                "fecha_emision": spanish_long_date_to_ddmmyyyy(text),
                 "tipo_material": source["material"], "identificador_muestra": normalized_id,
                 "identificador_muestra_origen": origin, "repeticion_muestra": sample_number,
                 "replica_analitica": int(match.group(1)), "nivel_observacion": "replica_analitica",
                 "variable": "N total", "valor": to_float_from_decimal_comma(match.group(2)),
                 "unidad": "% masa", "base_medicion": "masa fresca",
-                "incertidumbre": to_float_from_decimal_comma(match.group(3)),
+                "incertidumbre": "" if incomplete_uncertainty else to_float_from_decimal_comma(uncertainty_raw),
+                "incertidumbre_original": uncertainty_raw,
+                "mediana_reportada": reported_median, "mediana_calculada": calculated_median,
                 "laboratorio": source["laboratorio"], "metodo_analitico": source["metodo"],
                 "fuente_metodo_analitico": source["fuente_metodo"],
                 "archivo_origen": str(path.relative_to(project_root)).replace("\\", "/"),
                 "hoja_origen": "página 1", "celda_o_fila_origen": f"muestra {key}, réplica {match.group(1)}",
                 "id_reporte_laboratorio": report_match.group(1) if report_match else "",
                 "uso_modelo": source["uso_modelo"], "motivo_uso_modelo": source["motivo_uso"],
-                "bandera_calidad": "",
+                "bandera_calidad": " | ".join(flags),
             })
     return records
 

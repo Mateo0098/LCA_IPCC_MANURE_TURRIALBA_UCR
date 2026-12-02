@@ -162,13 +162,14 @@ En octubre de 2026 se realizaron actividades asociadas con M3. El libro
 `muestreo3_solidos_volatiles.xlsx` conserva evidencia gravimétrica parcial del
 estiércol fresco y el precompostado, y las fotografías F039–F046 documentan el
 periodo de trabajo experimental sin permitir atribuir resultados o etapas
-térmicas concretas. Estas fuentes no demuestran por sí solas que se hayan
-muestreado o analizado todos los materiales previstos. M3 continúa sin fuentes
+térmicas concretas. Los informes originales del CIA y LASA también están
+disponibles en la carpeta M3. Su extracción técnica permite revisar los
+resultados, con incertidumbres analíticas pendientes de aclaración. M3 continúa sin fuentes
 declaradas en la ingestión productiva y no forma parte de la corrida
 PROVISIONAL M1–M2.
 
-- Completar y documentar las actividades experimentales pendientes, reunir las
-  fuentes analíticas requeridas y verificar su suficiencia y compatibilidad con
+- Completar la trazabilidad de las actividades experimentales y verificar
+  la suficiencia y compatibilidad de las fuentes recibidas con
   los criterios de `docs/CONTRATO_EXPERIMENTAL_M3.md` antes de integrar M3.
 - Confirmar únicamente si aparece evidencia documental independiente sobre el fabricante o el modelo formal del horno con inscripción `OF-22`; no es un requisito para integrar los resultados M3.
 - Mantener explícita la incertidumbre fotográfica de F031: no se recuerda si esa bandeja concreta corresponde al secado o a la determinación de sólidos volátiles.
@@ -176,13 +177,29 @@ PROVISIONAL M1–M2.
 
 No quedan pendientes los tiempos o temperaturas del Laboratorio de Bioenergía ni el acondicionamiento CIA del N del precompostado. Tampoco queda pendiente la distinción física entre tanqueta y cañón VAIA, el procedimiento de muestreo líquido o la diferencia entre el diseño de M1 y M2.
 
+### Confirmación sobre las porciones de incineración de M3
+
+En la instrucción M3-03, el investigador confirmó que cada porción incinerada
+procede exclusivamente de su correspondiente réplica seca, sin intercambio de
+material entre réplicas. Las masas primarias muestran para B31 1,5268 g
+disponibles tras secado y 1,5621 g destinados a incineración, y para B32
+1,7461 g y 1,7770 g, respectivamente. Los excesos de 0,0353 g y 0,0309 g siguen
+siendo inconsistencias pendientes de explicación. El extractor las marca y
+conserva las masas y observaciones originales.
+
+Las consultas a CIA y LASA sobre M3 se gestionan separadamente. Siguen pendientes
+la notación incompleta de incertidumbre LASA B, la mediana reportada de C, la
+conservación y base de expresión LASA y la aclaración del titulante. La
+extracción preserva la información recibida sin aplicar factores de corrección
+derivados de esas consultas.
+
 ## Fuentes relacionadas
 
 - `Academic_documents/evidencia_fotografica/catalogo_fotografico.md`: relación entre imágenes, metadata, observación visual y confirmación del investigador.
 - `Academic_documents/resultados CIA y LASA muestreo 1/Material_laboratorio_copy_to_work_python.xlsx`: masas primarias y registro del procedimiento del Laboratorio de Bioenergía para M1.
 - `Academic_documents/resultados CIA y LASA muestreo 2/muestreo2_solidos_volatiles.xlsx`: masas primarias y registro del procedimiento del Laboratorio de Bioenergía para M2.
 - `Academic_documents/resultados CIA y LASA muestreo 3/muestreo3_solidos_volatiles.xlsx`: evidencia gravimétrica parcial disponible para M3; todavía no declarada, validada ni integrada.
-- Informes CIA y LASA conservados en `Academic_documents/resultados CIA y LASA muestreo 1/` y `Academic_documents/resultados CIA y LASA muestreo 2/`.
+- Informes CIA y LASA conservados en `Academic_documents/resultados CIA y LASA muestreo 1/`, `Academic_documents/resultados CIA y LASA muestreo 2/` y `Academic_documents/resultados CIA y LASA muestreo 3/`.
 - `scripts/sampling_ingestion_config.py`: asociación vigente entre informes, materiales, jornadas y métodos analíticos; conserva la metodología oficial CIA suministrada por el investigador.
 - `docs/CONTRATO_EXPERIMENTAL_M3.md`: contrato preparatorio y checklist para
   completar e incorporar M3 sin convertir el plan en evidencia realizada.

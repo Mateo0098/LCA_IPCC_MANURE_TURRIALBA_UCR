@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import math
 import re
 import statistics
 import xml.etree.ElementTree as ET
@@ -499,7 +500,7 @@ def _required_col(headers: Dict[str, int], phrase: str) -> int:
 
 def _numeric_primary(worksheet, row: int, col: int, label: str) -> float:
     value = worksheet.cell(row, col).value
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
         raise ValueError(f"La masa primaria {label} en {worksheet.title}!{worksheet.cell(row, col).coordinate} no es numérica")
     return float(value)
 
@@ -575,8 +576,14 @@ def extract_gravimetric_normalized(source: Dict[str, object], project_root: Path
         sample_number, replica = int(sample_id[1]), int(sample_id[2])
         wet_mass, dry_mass = drying[sample_id]
         dry_inc_mass, ash_mass = ash[sample_id]
-        if wet_mass == 0 or dry_inc_mass == 0:
-            raise ValueError(f"Denominador cero para {sample_id}")
+        if wet_mass <= 0 or dry_inc_mass <= 0:
+            raise ValueError(f"Masa denominadora no positiva para {sample_id}")
+        flags = []
+        if not 0 <= dry_mass <= wet_mass or not 0 <= ash_mass <= dry_inc_mass:
+            flags.append("masas_fuera_de_orden_fisico")
+        # Tolerancia de comparación numérica, sin atribuir incertidumbre a la balanza.
+        if dry_inc_mass - dry_mass > 1e-9:
+            flags.append("porcion_incinerada_excede_masa_seca_disponible")
         values = {
             "humedad": ((wet_mass - dry_mass) / wet_mass) * 100.0,
             "materia seca": (dry_mass / wet_mass) * 100.0,
@@ -602,7 +609,7 @@ def extract_gravimetric_normalized(source: Dict[str, object], project_root: Path
                 "archivo_origen": str(path.relative_to(project_root)).replace("\\", "/"),
                 "hoja_origen": "Data", "celda_o_fila_origen": f"{sample_id} / {sample_id[0]}I{sample_id[1:]}",
                 "id_reporte_laboratorio": "", "uso_modelo": source["uso_modelo"],
-                "motivo_uso_modelo": source["motivo_uso"], "bandera_calidad": "",
+                "motivo_uso_modelo": source["motivo_uso"], "bandera_calidad": " | ".join(flags),
             })
     return records
 

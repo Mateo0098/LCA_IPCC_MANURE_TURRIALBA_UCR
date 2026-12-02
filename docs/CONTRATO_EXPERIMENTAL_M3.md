@@ -320,8 +320,22 @@ Si CIA entrega un solo archivo que combine varios materiales, no se debe
 duplicar ni renombrar artificialmente. Se deberá adaptar y probar el extractor
 para la estructura real antes de declarar completa la jornada.
 
-Las rutas solo se añadirán a `scripts/sampling_ingestion_config.py` cuando los
-archivos reales existan. La configuración distingue tres estados:
+Los cinco archivos originales existen en
+`Academic_documents/resultados CIA y LASA muestreo 3/`. Su disponibilidad física
+permite probar los extractores directamente, pero M3 sigue sin declarar en
+`scripts/sampling_ingestion_config.py`. La extracción técnica completa requiere
+revisión de calidad, trazabilidad y elegibilidad científica antes de autorizar
+la declaración, integración y activación productiva.
+
+El extractor reconoce `PR-3-n` y el informe LASA `043-26 B`. Conserva las nueve
+réplicas LASA, distingue las medianas de las observaciones y marca la notación
+incompleta de incertidumbre B y la discrepancia entre las medianas de C. La
+gravimetría conserva B31/B32 con bandera por exceso de porción incinerada
+respecto de la masa seca disponible. La confirmación del investigador sobre el
+origen exclusivo de cada porción consta en el registro de evidencia primaria.
+Estas incidencias requieren resolución científica antes de integrar M3.
+
+La configuración distingue tres estados de declaración:
 
 - `no_disponible`: no hay fuentes M3 declaradas;
 - `declarada_incompleta`: existe al menos una fuente, pero falta otra, un archivo
