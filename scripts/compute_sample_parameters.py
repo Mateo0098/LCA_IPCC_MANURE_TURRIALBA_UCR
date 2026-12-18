@@ -515,6 +515,8 @@ def extract_gravimetric_normalized(source: Dict[str, object], project_root: Path
     sólidos volátiles = 100 - cenizas.
     """
     path = Path(source["absolute_path"])
+    from sampling_observation_decisions import gravimetric_eligibility
+    eligibility_rule = gravimetric_eligibility(source, path)
     workbook = openpyxl.load_workbook(path, data_only=False, read_only=True)
     if "Data" not in workbook.sheetnames:
         raise ValueError(f"El libro no contiene la hoja Data: {path}")
@@ -597,7 +599,15 @@ def extract_gravimetric_normalized(source: Dict[str, object], project_root: Path
             else f'{source["jornada"]}-{material_code}-{sample_number}'
         )
         for variable, value in values.items():
+            excluded = (
+                eligibility_rule is not None
+                and sample_id in eligibility_rule["origenes_secado"]
+                and variable in eligibility_rule["variables"]
+            )
             records.append({
+                "elegibilidad_observacion": "excluida" if excluded else "elegible",
+                "motivo_elegibilidad": eligibility_rule["motivo"] if excluded else "",
+                "decision_elegibilidad": "M3-04B" if excluded else "",
                 "jornada_muestreo": source["jornada"], "fecha_muestreo": source.get("sampling_date", ""),
                 "fecha_recepcion": "", "fecha_analisis": "", "tipo_material": material,
                 "identificador_muestra": normalized_id, "identificador_muestra_origen": sample_id,

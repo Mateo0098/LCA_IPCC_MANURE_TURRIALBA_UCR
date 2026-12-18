@@ -8,7 +8,15 @@ en la Unidad 6 tras la auditoría integral y la corrección supervisada de sus
 hallazgos editoriales y documentales. Este cierre no finaliza el TFG ni retira
 su carácter provisional. M3 dispone del libro gravimétrico y los cuatro
 informes originales CIA/LASA. Los extractores se adecuaron para su lectura,
-con revisión supervisora y resolución de incidencias científicas pendientes.
+con checkpoint técnico validado y revisión de las aclaraciones científicas.
+LASA v2 y los correos CIA/LASA se conservan localmente con trazabilidad pública
+mínima. Las dudas analíticas LASA se resolvieron y las aclaraciones CIA se
+documentaron. M3-04B incorpora la exclusión selectiva aprobada de BI31/BI32,
+confirma J22 como residuo e incorpora identidad física y operación M3.
+La cronología térmica corregida distingue secado metodológico y permanencia
+aproximada en desecador. El dictamen por variable y sus limitaciones constan en
+el registro primario. No queda un bloqueo científico material para M3-05;
+esa unidad deberá declarar fuentes, integrar y validar por la ruta canónica.
 M3 permanece sin declarar ni activar. La integración definitiva M3 → SimaPro permanece
 pendiente.
 

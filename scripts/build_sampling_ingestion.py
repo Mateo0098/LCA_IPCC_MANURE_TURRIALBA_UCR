@@ -31,6 +31,7 @@ SUMMARY_FIELDS = [
     "desviacion_estandar_entre_muestras", "desviacion_analitica_intramuestra_media",
     "minimo_entre_muestras", "maximo_entre_muestras", "unidad", "metodo",
     "uso_modelo", "bandera_calidad",
+    "numero_observaciones_originales", "numero_observaciones_excluidas",
 ]
 
 
@@ -43,6 +44,8 @@ def ingest_all() -> List[Dict[str, object]]:
         "gravimetric_xlsx": extract_gravimetric_normalized,
     }
     for source in configured_sources():
+        if source["jornada"] == "M3" and source["kind"] == "lasa_pdf":
+            source = {**source, "revision_documental": "LASA_M3_v2"}
         path = Path(source["absolute_path"])
         if not path.exists():
             raise FileNotFoundError(path)
@@ -69,10 +72,14 @@ def summarize_intrajornada(observations: Iterable[Dict[str, object]]) -> List[Di
         by_sample: Dict[str, List[float]] = defaultdict(list)
         analytical_count = 0
         for row in rows:
+            if row.get("elegibilidad_observacion", "elegible") == "excluida":
+                continue
             by_sample[str(row["identificador_muestra"])].append(_float(row["valor"]))
             if str(row.get("replica_analitica", "")).strip():
                 analytical_count += 1
 
+        if not by_sample:
+            raise ValueError(f"Grupo sin observaciones elegibles: {key}")
         sample_means = [statistics.mean(values) for values in by_sample.values()]
         within_sds = [statistics.stdev(values) for values in by_sample.values() if len(values) > 1]
         quality_flags = {
@@ -85,7 +92,9 @@ def summarize_intrajornada(observations: Iterable[Dict[str, object]]) -> List[Di
             "variable": variable,
             "numero_muestras_compuestas": len(by_sample),
             "numero_replicas_analiticas": analytical_count,
-            "numero_datos_validos": len(rows),
+            "numero_datos_validos": sum(len(values) for values in by_sample.values()),
+            "numero_observaciones_originales": len(rows),
+            "numero_observaciones_excluidas": len(rows) - sum(len(values) for values in by_sample.values()),
             "promedio_jornada": statistics.mean(sample_means),
             "desviacion_estandar_entre_muestras": statistics.stdev(sample_means) if len(sample_means) > 1 else 0.0,
             "desviacion_analitica_intramuestra_media": statistics.mean(within_sds) if within_sds else "",

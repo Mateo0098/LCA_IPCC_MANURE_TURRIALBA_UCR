@@ -67,6 +67,23 @@ def _validate_source_cardinality(
                             "Réplicas gravimétricas incorrectas: "
                             f"{source['jornada']} {sample} {variable}: {sorted(reps)}",
                         )
+                    eligible_reps = {
+                        str(row["replica_analitica"])
+                        for row in material_rows
+                        if row["identificador_muestra"] == sample and row["variable"] == variable
+                        and row.get("elegibilidad_observacion", "elegible") != "excluida"
+                    }
+                    selective = source["jornada"] == "M3" and sample == "M3-EP-3" and variable in {"cenizas", "sólidos volátiles"}
+                    expected_eligible = {"3"} if selective else {"1", "2", "3"}
+                    if eligible_reps != expected_eligible:
+                        fail(errors, f"Elegibilidad gravimétrica incorrecta: {sample} {variable}: {sorted(eligible_reps)}")
+            if source["jornada"] == "M3":
+                for row in material_rows:
+                    expected_excluded = row["identificador_muestra_origen"] in {"B31", "B32"} and row["variable"] in {"cenizas", "sólidos volátiles"}
+                    if (row.get("elegibilidad_observacion") == "excluida") != expected_excluded:
+                        fail(errors, f"Exclusión M3 fuera de alcance: {row['identificador_muestra_origen']} {row['variable']}")
+                    if expected_excluded and (row.get("decision_elegibilidad") != "M3-04B" or not row.get("motivo_elegibilidad")):
+                        fail(errors, "Exclusión M3 sin decisión o motivo")
         return
 
     if len(samples) != expected_samples:
@@ -77,6 +94,8 @@ def _validate_source_cardinality(
 
     required_variables: set[str] = set()
     if source["kind"] == "lasa_pdf":
+        if source["jornada"] == "M3" and any(row["id_reporte_laboratorio"] != "043-26 B v2" for row in source_rows):
+            fail(errors, "LASA M3 requiere la revisión documental v2 aprobada")
         required_variables = {"N total"}
         for sample in samples:
             reps = {
@@ -115,6 +134,24 @@ def _validate_source_cardinality(
                 f"{len(variable_samples)} muestras con resultado; "
                 f"esperadas {expected_samples}",
             )
+
+
+def _validate_m3_summary_eligibility(errors, rows, summaries):
+    from build_sampling_ingestion import summarize_intrajornada
+
+    m3 = [row for row in rows if row["jornada_muestreo"] == "M3"]
+    expected = summarize_intrajornada(m3)
+    indexed = {(row["material"], row["variable"], row["metodo"]): row for row in summaries if row["jornada"] == "M3"}
+    fields = (
+        "numero_muestras_compuestas", "numero_replicas_analiticas", "numero_datos_validos",
+        "numero_observaciones_originales", "numero_observaciones_excluidas",
+    )
+    for row in expected:
+        key = (row["material"], row["variable"], row["metodo"])
+        actual = indexed.get(key, {})
+        for field in fields:
+            if str(actual.get(field, "")) != str(row[field]):
+                fail(errors, f"Conteo M3 incoherente en resumen {key}: {field}")
 
 
 def main() -> int:
@@ -380,6 +417,7 @@ def main() -> int:
     summary_keys = [(r["jornada"], r["material"], r["variable"], r["metodo"]) for r in summaries]
     if len(summary_keys) != len(set(summary_keys)):
         fail(errors, "Hay claves duplicadas en el resumen intrajornada")
+    _validate_m3_summary_eligibility(errors, rows, summaries)
 
     if errors:
         print("VALIDACIÓN FALLIDA")

@@ -23,6 +23,7 @@ SOURCE_STATE_COMPLETE = "completa"
 M3_SOURCE_CONTRACT = (
     {
         "kind": "lasa_pdf",
+        "revision_documental": "LASA_M3_v2",
         "material": "estiércol fresco",
         "laboratorio": "LASA",
         "metodo": "Kjeldahl",

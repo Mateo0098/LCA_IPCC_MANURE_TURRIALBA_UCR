@@ -156,7 +156,7 @@ En M1, la metadata EXIF documenta las actividades de campo del 10 de noviembre d
 
 En M2, la metadata EXIF documenta la preparación de campo el 20 de julio de 2026 y actividades en el Laboratorio de Bioenergía el 21 de julio. El informe LASA 043-26 registra recepción el 23 de julio, análisis entre el 24 de julio y el 4 de agosto y emisión el 5 de agosto. Los informes CIA registran recepción del precompostado y las aguas verdes el 23 de julio y emisión el 30 de julio; para los purines registran recepción el 27 de julio y emisión el 6 de agosto. Los informes CIA consultados no consignan una fecha independiente de ejecución del análisis; por ello sus fechas de emisión no se presentan como fechas analíticas. Ninguna fecha de recepción se convierte por inferencia en fecha de muestreo.
 
-## Estado documental y pendientes reales de M3
+## Estado documental de M3
 
 En octubre de 2026 se realizaron actividades asociadas con M3. El libro
 `muestreo3_solidos_volatiles.xlsx` conserva evidencia gravimétrica parcial del
@@ -164,13 +164,12 @@ estiércol fresco y el precompostado, y las fotografías F039–F046 documentan 
 periodo de trabajo experimental sin permitir atribuir resultados o etapas
 térmicas concretas. Los informes originales del CIA y LASA también están
 disponibles en la carpeta M3. Su extracción técnica permite revisar los
-resultados, con incertidumbres analíticas pendientes de aclaración. M3 continúa sin fuentes
+resultados, con las aclaraciones analíticas y decisiones cerradas en M3-04B. M3 continúa sin fuentes
 declaradas en la ingestión productiva y no forma parte de la corrida
 PROVISIONAL M1–M2.
 
-- Completar la trazabilidad de las actividades experimentales y verificar
-  la suficiencia y compatibilidad de las fuentes recibidas con
-  los criterios de `docs/CONTRATO_EXPERIMENTAL_M3.md` antes de integrar M3.
+- Declarar las fuentes e integrar M3 en la unidad autorizada M3-05, aplicando
+  las decisiones y criterios de `docs/CONTRATO_EXPERIMENTAL_M3.md`.
 - Confirmar únicamente si aparece evidencia documental independiente sobre el fabricante o el modelo formal del horno con inscripción `OF-22`; no es un requisito para integrar los resultados M3.
 - Mantener explícita la incertidumbre fotográfica de F031: no se recuerda si esa bandeja concreta corresponde al secado o a la determinación de sólidos volátiles.
 - Mantener explícita la ausencia de zona horaria EXIF en F001–F013; no corregirla por inferencia.
@@ -184,14 +183,197 @@ procede exclusivamente de su correspondiente réplica seca, sin intercambio de
 material entre réplicas. Las masas primarias muestran para B31 1,5268 g
 disponibles tras secado y 1,5621 g destinados a incineración, y para B32
 1,7461 g y 1,7770 g, respectivamente. Los excesos de 0,0353 g y 0,0309 g siguen
-siendo inconsistencias pendientes de explicación. El extractor las marca y
+siendo inconsistencias físicas sin explicación causal demostrada. M3-04B
+resuelve su tratamiento mediante exclusión selectiva aprobada; el extractor
 conserva las masas y observaciones originales.
 
-Las consultas a CIA y LASA sobre M3 se gestionan separadamente. Siguen pendientes
-la notación incompleta de incertidumbre LASA B, la mediana reportada de C, la
-conservación y base de expresión LASA y la aclaración del titulante. La
-extracción preserva la información recibida sin aplicar factores de corrección
-derivados de esas consultas.
+Las consultas a CIA y LASA se resolvieron parcialmente con las comunicaciones
+descritas a continuación. Las incidencias del informe LASA inicial se conservan
+como antecedentes; el dictamen vigente usa la revisión v2.
+
+### Evidencias complementarias recibidas en diciembre de 2026
+
+El investigador aportó dos cadenas EML y el PDF LASA corregido en
+`dudas_m3_labs/`. Se preservaron allí y se verificaron copias idénticas en
+`Academic_documents/evidencia_restringida/m3/`, ubicación permanente local.
+Ambas carpetas están excluidas de Git. Los EML contienen datos personales y el
+PDF restringe su reproducción. La síntesis siguiente conserva hechos analíticos
+y hashes sin reproducir correspondencia, firmas ni contactos. Su publicación
+íntegra requiere autorización específica.
+
+| Archivo local, mismo nombre en ambas carpetas | SHA-256 | Procedencia y fecha |
+| --- | --- | --- |
+| `Re Análisis 043-2026 - Nitrógeno en boñiga.eml` | `2779cac22721fe03a7772e098d6ba9a3341d4ded01eb5704978c42cc286c88bf` | Respuesta de coordinación LASA, 04/12/2026, 09:37:25 −06:00; incluye informe corregido |
+| `RE SEDE DEL ATLANTICO Solicitud 101912 Análisis de AO LÍQUIDO.eml` | `82b48426c1ba974fd1e009147cdfce9ff2c3abf20a65b7d578cd5e124a6850b3` | Respuesta técnica CIA, 04/12/2026, 17:46:31 −06:00; solicitudes 101874 y 101912 |
+| `043-26 B Contenido de nitrógeno v2.pdf` | `93d709e51af872e38e847ee21f5c48fef2a935aae022c6298a18ed46ee1aeda3` | Revisión `043-26 B v2` en página 1; fecha impresa 24/11/2026; entrega documentada 04/12/2026 |
+
+El PDF suelto coincide por SHA-256 con el adjunto LASA del EML. El informe
+inicial conserva SHA-256
+`16140b73eb7233a7ea1d28bf50e3cdd011567316d3662b0f5d132ffa866a71ea`.
+La página 2 del corregido conserva el identificador base sin v2; la revisión se
+identifica en la página 1, el nombre y el adjunto, sin cambiar la fecha impresa
+ni confundirla con la fecha de entrega de la revisión o la versión del formulario.
+
+### Aclaraciones LASA verificadas
+
+LASA confirmó congelación desde la recepción hasta el análisis, base húmeda y
+uso de titulante 0,01 mol/L incorporado a los cálculos y a la incertidumbre.
+Según el laboratorio, el cambio de concentración no afecta la comparabilidad
+entre campañas. Esta aclaración resuelve la duda de conservación en custodia
+LASA y compatibilidad del titulante, sin aplicar factores correctores.
+
+En v2, B informa incertidumbre ±0,08 % en masa y C informa mediana 1,27 %.
+Los nueve resultados individuales permanecen idénticos al informe inicial.
+La incertidumbre LASA tiene confianza declarada del 95 % y se mantiene separada
+de la desviación estándar entre muestras. No se deduce un factor de cobertura.
+Recepción 12/10/26 y análisis 16/11/2026 permanecen documentados. El extractor
+conserva las banderas del inicial y entrega v2 sin esas dos incidencias.
+
+### Aclaraciones CIA y conciliación numérica
+
+CIA revisó la correspondencia de identificadores y resultados en su base de
+datos. La dilución de 10 g a 250 mL está incluida en el resultado reportado. El
+N líquido se expresa en base húmeda sin intervención de la densidad. Las
+alícuotas incluyen líquido y sólidos suspendidos después de agitación; puede
+persistir heterogeneidad entre alícuotas. El laboratorio analiza por duplicado
+o triplicado y reporta su promedio, sin individualizar esas réplicas en estos
+Excel; siguen siendo una observación por muestra compuesta.
+
+El límite de detección comunicado es 0,00005 % y el de cuantificación 0,001 %.
+Los seis resultados están sobre el LQ. Las incertidumbres por correo no
+especifican nivel de confianza ni factor de cobertura y no se combinan con la
+variabilidad experimental. Se conservan los datos Excel como valores fuente y
+los del correo como evidencia complementaria.
+
+| ID laboratorio | Muestra | N Excel (%) | N correo (%) | Incertidumbre correo (puntos porcentuales) | Excel − correo (puntos porcentuales) | Densidad complementaria (g/mL) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| AO-26-00429 | AV-3-3 | 0,008675 | 0,0086 | 0,0005 | 0,000075 | 0,998 |
+| AO-26-00430 | AV-3-1 | 0,010105 | 0,0101 | 0,0006 | 0,000005 | 0,998 |
+| AO-26-00431 | AV-3-2 | 0,0092025 | 0,0092 | 0,0006 | 0,0000025 | 0,998 |
+| AO-26-00441 | PU-3-1 | 0,00716333333333333 | 0,0071 | 0,0004 | 0,00006333333333333 | 0,998 |
+| AO-26-00442 | PU-3-2 | 0,005348 | 0,0053 | 0,0003 | 0,000048 | 0,997 |
+| AO-26-00443 | PU-3-3 | 0,00512366666666667 | 0,0051 | 0,0003 | 0,00002366666666667 | 0,997 |
+
+Las diferencias son menores que las incertidumbres comunicadas, sin que ello
+demuestre equivalencia estadística o identifique la regla de redondeo usada.
+El correo no explica específicamente su conversión desde cada celda; no se
+atribuye a truncamiento ni a un redondeo concreto. Los promedios Excel son
+0,0093275 % en aguas verdes y 0,005878333333333333 % en purines. La menor
+concentración en purines es un resultado inesperado que se conserva sin
+explicación causal ni afirmación de significancia.
+
+CIA confirma densidades medidas con densímetro Densito y resolución de tres
+decimales; el software presenta dos decimales para uso agronómico. La marca se
+transcribió de forma no inequívoca en el correo y no se normaliza por inferencia.
+Los valores anteriores complementan el 1 g/mL de los Excel M3 exclusivamente
+como caracterización. No se extrapolan a M1/M2 ni modifican el balance másico,
+la concentración húmeda o la elegibilidad. La disponibilidad de material en
+custodia fue informada el 04/12/2026 y no se presume vigente indefinidamente.
+
+### Secado M3 y auxiliares gravimétricos
+
+La interpretación de M3-04 del intervalo de 26 h 20 min como secado fue
+corregida en M3-04B. `Procedure!E21/E22` registra entrada al horno el
+05/10/2026 a las 16:35. Según el recuerdo retrospectivo del investigador
+asociado a una fotografía, el 06/10 aproximadamente a las 10:15 las muestras
+ya estaban secas. El 07/10 aproximadamente a las 12:35 se procedió a la pesada
+y preparación para incineración. Entre estos dos últimos hitos transcurrió un
+periodo aproximado de conservación de muestras secas en desecador; no se conoce
+la hora exacta de retirada del horno.
+
+El investigador confirma retrospectivamente haber cuidado los tiempos del
+procedimiento de secado a 105 °C durante 16 h, incineración a 575 °C durante
+4 h y enfriamiento en desecador antes de las pesadas. Esta confirmación no
+constituye registro instrumental continuo ni verificación de masa constante.
+La permanencia prolongada en desecador es una limitación de trazabilidad de las
+condiciones de conservación; no demuestra rehumectación ni explica causalmente
+las anomalías de masa.
+
+`Data!J22` contiene 39,4202 g bajo el encabezado de control de masa constante
+de incineración y solo alimenta el auxiliar K22. Frente a F22=31,7769 g produce
+−24,0530 % en esa fórmula. No entra al extractor canónico ni acredita masa
+constante del secado. En M3-04B el investigador confirmó que es un residuo de
+plantilla y que no realizó controles adicionales de masa constante. Carece de
+valor como observación experimental. `Data!E29` referencia D26 en vez de D29, pero
+el extractor calcula AI32 desde C29, D29 y F29 y evita ese error auxiliar.
+
+### Evaluación gravimétrica condicional
+
+Diagnóstico en memoria mediante `summarize_intrajornada`, `_build_row` y
+`build_mass_transformation_rows`, con las reglas canónicas y sin promover M3.
+Se promedia primero por muestra y después por jornada; las jornadas reciben
+igual peso. La exclusión selectiva de BI31/BI32 fue aprobada en M3-04B. Las
+otras alternativas se conservan como antecedentes diagnósticos. La tercera explora perder la muestra compuesta 3 completa de
+incineración cuando no se admita un estimador sustentado solo en B33.
+
+| Hipótesis de incineración precompostado | Muestras / réplicas | Cenizas M3 (%) | DE entre muestras | SV M3 (%) | Cenizas M1–M3 (%) | SV M1–M3 (%) | Factor masa M3 | Factor integrado M1–M3 | Pérdida integrada (%) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Conservar todas | 3 / 9 | 21,310273 | 0,679281 | 78,689727 | 23,753759 | 76,246241 | 0,713873057 | 0,520598722 | 47,940128 |
+| Excluir solo incineración B31/B32 | 3 / 7 | 21,989847 | 1,851173 | 78,010153 | 23,980283 | 76,019717 | 0,691811542 | 0,513244884 | 48,675512 |
+| Sensibilidad sin incineración B31/B32/B33 | 2 / 6 | 20,922786 | 0,148218 | 79,077214 | 23,624596 | 76,375404 | 0,727093883 | 0,525005664 | 47,499434 |
+
+SV es 100 menos cenizas y tiene la misma DE. Materia seca M3 permanece
+14,067367 ± 0,790179 % en fresco y 16,540107 ± 0,101106 % en precompostado,
+con tres muestras y nueve réplicas por material en las tres hipótesis. Los
+símbolos ± de este párrafo indican DE entre muestras y no incertidumbre del
+laboratorio. Las medias integradas de materia seca son 13,755761 % y
+19,291998 %. En fresco, cenizas M3=17,886918 %, DE=1,334275 y SV=82,113082 %;
+integradas son 16,153674 % y 83,846326 %. Los factores M1=0,308842901 y
+M2=0,539080209 permanecen idénticos. Cada pérdida se deriva del factor integrado.
+
+Excluir solo las dos incineraciones cambia el factor integrado en −0,007353838
+(−1,4126 % respecto de conservar) y aumenta la pérdida en 0,735384 puntos
+porcentuales. La alternativa de dos compuestas cambia el factor en +0,004406942.
+La materia seca no depende de esas porciones ni del auxiliar AI32. Por tanto,
+el defecto de incineración no invalida automáticamente las determinaciones de
+secado. La interpretación temporal vigente consta en la sección anterior.
+
+### Matriz vigente de incidencias y elegibilidad M3
+
+| Material o incidencia | Estado | Dictamen y siguiente decisión |
+| --- | --- | --- |
+| LASA N fresco | Resuelta | Elegible en base húmeda con corrección documental v2; enlace físico confirmado en M3-04B |
+| CIA N líquido | Resuelta; precisión documentable | Elegible conservando Excel; identidad y operación M3 confirmadas; menor N de purines conservado |
+| CIA N precompostado | Resuelta | Elegible bajo Dumas y acondicionamiento aprobado; remanentes de las mismas compuestas confirmados |
+| CIA C y C/N | Caracterización descriptiva | Conservadas; no alimentan el ACV |
+| Densidades M3 | Resuelta su condición de medidas | Caracterización complementaria; no condicionan integración ni corrigen masa o N |
+| Materia seca / humedad de ambos sólidos | Elegibles | Se conservan las nueve réplicas por material; cronología corregida y procedimiento confirmado retrospectivamente |
+| Cenizas / SV precompostado | Exclusión selectiva aprobada | Nueve determinaciones originales, siete elegibles; BI31/BI32 excluidas solo en estas variables; BI33 representa la tercera compuesta |
+| Cenizas / SV fresco | Elegibles | Nueve determinaciones; J22 confirmado como residuo sin valor experimental |
+| AI32 | Técnicamente corregida en extracción | Fuente intacta; cálculo desde masas primarias, no requiere corregir Excel |
+| Incidencias LASA inicial | Antecedentes resueltos por v2 | Se conservan original y banderas históricas; no trasladarlas como errores vigentes de v2 |
+| Identidad física y condiciones líquidas | Confirmadas retrospectivamente | Remanentes compartidos, campañas líquidas fechadas y operación M2 mantenida según M3-04B |
+
+En M3-04B Mateo confirmó retrospectivamente que los sólidos enviados a LASA y
+CIA fueron remanentes de las mismas muestras compuestas utilizadas en
+Bioenergía, conforme al diseño M2. Las aguas verdes se tomaron el 05/10/2026 y
+los purines el 12/10/2026. Se mantuvo el procedimiento M2 de vaciado,
+acumulación, diferenciación de escenarios y homogeneización de la tanqueta.
+Son confirmaciones retrospectivas; no se inventan registros contemporáneos ni
+detalles de operación adicionales.
+
+La decisión científica aprobada excluye únicamente BI31 y BI32 de cenizas y
+SV. Las observaciones originales permanecen normalizadas con motivo y decisión
+de exclusión. B31/B32 siguen aportando humedad y materia seca. BI33 representa
+la tercera compuesta en incineración mediante una determinación elegible, con
+el mismo peso que las otras dos compuestas. Esa menor replicación es una
+limitación explícita y no se compensa duplicando ni imputando resultados.
+
+La futura redacción del manuscrito deberá informar el fundamento físico de
+las dos exclusiones, las nueve determinaciones originales y siete elegibles,
+la conservación de tres compuestas con igual peso y la única réplica elegible
+de incineración de la tercera. También deberá distinguir el procedimiento
+térmico confirmado de la cronología retrospectiva aproximada en desecador y
+dejar explícita la ausencia de verificación de masa constante.
+
+`Academic_documents/correcciones_documentales_m3.json` conserva la corrección
+estructurada de incertidumbre y mediana LASA, validada contra v2 y vinculada a
+ambos hashes. La lectura científica usa el original público más esa corrección;
+no añade otra fuente independiente ni sustituye réplicas por medianas. El modo
+de lectura original sigue disponible para revisar antecedentes. La evidencia
+restringida permite cotejo local opcional, sin ser dependencia de la ingestión.
+M3 es científicamente elegible con las decisiones documentadas y permanece
+inactiva hasta la unidad autorizada M3-05.
 
 ## Fuentes relacionadas
 

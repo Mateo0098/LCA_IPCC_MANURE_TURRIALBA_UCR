@@ -96,6 +96,22 @@ vigentes enumeradas en este diccionario.
 
 ### Metadatos y controles de extracción experimental
 
+`elegibilidad_observacion`, `motivo_elegibilidad` y `decision_elegibilidad`
+conservan la decisión por observación, separada de `uso_modelo` de la fuente y
+de las banderas de calidad. La ausencia del nuevo campo en datos anteriores
+equivale a elegible. Solo cenizas/SV de B31/B32 M3 se marcan excluidas por
+M3-04B. El resumen cuenta nueve observaciones originales, dos excluidas y siete
+válidas por variable de incineración precompostada, conservando tres compuestas
+con igual peso. Humedad y materia seca mantienen nueve válidas.
+
+`fuente_correccion_documental`, `sha256_revision_documental` e
+`id_reporte_laboratorio_original` identifican la corrección LASA v2 pública.
+`mediana_original`, `incertidumbre_original` y `bandera_calidad_original`
+conservan el contenido de la fuente leída, mientras los campos científicos
+reflejan la revisión aprobada. El original público más el JSON de corrección
+permiten reproducción sin acceso al PDF restringido. No se generan nuevas
+observaciones ni se suman las dos versiones del mismo análisis.
+
 `fecha_recepcion`, `fecha_analisis` y `fecha_emision` distinguen ingreso,
 ejecución analítica y expedición del informe. CIA M1/M2/M3 conserva la fecha
 analítica vacía cuando solo se informa emisión. LASA conserva la fecha analítica

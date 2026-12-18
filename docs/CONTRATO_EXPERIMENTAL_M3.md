@@ -333,7 +333,29 @@ incompleta de incertidumbre B y la discrepancia entre las medianas de C. La
 gravimetría conserva B31/B32 con bandera por exceso de porción incinerada
 respecto de la masa seca disponible. La confirmación del investigador sobre el
 origen exclusivo de cada porción consta en el registro de evidencia primaria.
-Estas incidencias requieren resolución científica antes de integrar M3.
+Las incidencias de incertidumbre y mediana del LASA inicial están resueltas en
+`043-26 B v2`, recibido con la aclaración del 04/12/2026. Se verificó que los
+nueve valores individuales son idénticos. Los antecedentes se conservan en el
+original y sus banderas; v2 conserva identificación propia y extracción limpia.
+El PDF y los correos se custodian en `Academic_documents/evidencia_restringida/m3/`,
+excluida de Git, con hashes y síntesis en el registro de evidencia primaria.
+
+CIA confirmó identificación interna, dilución incorporada, base húmeda,
+tratamiento de sólidos suspendidos, límites analíticos e incertidumbres. Las
+densidades M3 de mayor precisión complementan la caracterización y no cambian
+masa, N ni requisitos de integración. Los valores Excel y correo se conservan
+separados, sin imponer una regla de redondeo no confirmada.
+
+La evaluación gravimétrica condicional y la matriz vigente de elegibilidad
+residen en `Academic_documents/registro_evidencia_experimental_primaria.md`.
+M3-04B cierra esas decisiones mediante las confirmaciones retrospectivas del
+investigador y la exclusión aprobada de BI31/BI32 solo para cenizas y SV. J22
+es un residuo de plantilla. Las 26 h 20 min corresponden aproximadamente a la
+conservación en desecador entre las muestras ya secas y la pesada; no al secado.
+Se conserva el procedimiento de 105 °C/16 h y 575 °C/4 h, confirmado
+retrospectivamente sin registro instrumental continuo ni masa constante.
+El enlace físico y las campañas líquidas se confirmaron en el registro primario.
+La declaración de fuentes y la activación se reservan para M3-05.
 
 La configuración distingue tres estados de declaración:
 
@@ -417,7 +439,10 @@ explicarse por las observaciones M3 y propagarse coherentemente de inicio a fin.
 
 - existen 3 muestras compuestas por cada material;
 - cada muestra sólida conserva la identidad compartida requerida;
-- Bioenergía tiene 3 réplicas completas por cada muestra y variable;
+- Bioenergía conserva tres determinaciones originales por muestra y variable;
+  en incineración del precompostado M3 hay nueve originales y siete elegibles,
+  con BI31/BI32 excluidas por decisión M3-04B y BI33 como única determinación
+  elegible de la tercera compuesta; secado conserva sus nueve determinaciones;
 - CIA y LASA ejecutaron los métodos compatibles requeridos;
 - ambas campañas líquidas tienen condición operativa identificable;
 - no falta una masa primaria necesaria ni existe una incidencia sin resolver que
@@ -448,7 +473,7 @@ explicarse por las observaciones M3 y propagarse coherentemente de inicio a fin.
 - transformación de masa M3 calculable;
 - no hay exclusiones o anomalías sin justificación documentada.
 
-## Bloqueos vigentes hasta recibir resultados reales
+## Operaciones pendientes de autorización productiva
 
 Permanecen bloqueados:
 

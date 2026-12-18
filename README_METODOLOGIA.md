@@ -117,7 +117,11 @@ checklist de ejecución están en `docs/CONTRATO_EXPERIMENTAL_M3.md`.
 Los extractores admiten comprobaciones técnicas directas de los originales M3,
 que continúa sin declarar en la configuración productiva. LASA distingue
 `043-26 B` de `043-26`, recupera las nueve réplicas y conserva las medianas como
-metadatos. CIA admite `PR-3-n`, conserva los decimales almacenados y describe la
+metadatos. La revisión `043-26 B v2` se identifica íntegramente y resuelve las
+dos incidencias del informe inicial sin cambiar sus nueve resultados. La
+evidencia restringida y las aclaraciones CIA/LASA tienen hashes y síntesis en
+el registro de evidencia primaria, con originales excluidos de Git.
+CIA admite `PR-3-n`, conserva los decimales almacenados y describe la
 densidad como reportada. Recepción, análisis y emisión ocupan campos distintos;
 la fecha analítica CIA queda vacía cuando el informe carece de ella.
 
@@ -129,6 +133,18 @@ valores. Las banderas de calidad se propagan al resumen intrajornada y requieren
 revisión científica; no cambian automáticamente `uso_modelo`. La disponibilidad
 física, extracción, calidad, elegibilidad y promoción al ACV son comprobaciones
 distintas.
+
+La decisión aprobada M3-04B marca excluidas solo cenizas/SV de BI31/BI32 y
+conserva sus valores normalizados. El resumen promedia réplicas elegibles por
+compuesta y luego tres compuestas con igual peso; BI33 aporta una única
+determinación elegible a la tercera. Los campos de elegibilidad y los conteos
+original/excluido/válido hacen trazable la selección. La regla está acotada al
+hash de la fuente aprobada en `correcciones_documentales_m3.json`.
+La ingestión canónica solicita la revisión documental LASA M3 v2 desde el
+original público y ese JSON. La extracción directa sin `revision_documental`
+conserva el modo original para revisar antecedentes. Los tests cotejan la
+corrección con v2 local cuando está disponible y prueban la lectura pública
+independientemente de la custodia restringida. M3 continúa sin activar.
 
 Esta capa genera:
 

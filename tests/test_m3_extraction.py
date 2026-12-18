@@ -24,6 +24,7 @@ def m3_source(index):
     patterns = ["*.pdf", "AO-00432*", "AO-00429*", "AO-00441*", "muestreo3*"]
     return {
         **M3_SOURCE_CONTRACT[index], "jornada": "M3",
+        "revision_documental": "",
         "absolute_path": next(folder.glob(patterns[index])),
         "fuente_metodo": "Contrato metodológico vigente; revisión M3 pendiente",
         "uso_modelo": "solo_trazabilidad", "motivo_uso": "M3 pendiente de revisión científica",

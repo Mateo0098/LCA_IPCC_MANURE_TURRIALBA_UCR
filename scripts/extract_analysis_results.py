@@ -568,6 +568,9 @@ def write_treatment_summary_csv(base_path: Path, prefix: str, summary_rows: List
 # ---------------------------------------------------------------------------
 
 NORMALIZED_COMMON_FIELDS = [
+    "elegibilidad_observacion", "motivo_elegibilidad", "decision_elegibilidad",
+    "id_reporte_laboratorio_original", "fuente_correccion_documental",
+    "sha256_revision_documental", "mediana_original", "bandera_calidad_original",
     "jornada_muestreo", "fecha_muestreo", "fecha_recepcion", "fecha_analisis", "fecha_emision",
     "tipo_material", "identificador_muestra", "identificador_muestra_origen",
     "repeticion_muestra", "replica_analitica", "nivel_observacion", "variable",
@@ -801,7 +804,10 @@ def extract_lasa_normalized(source: Dict[str, object], project_root: Path) -> Li
     sample_date_match = re.search(r"Muestreo\s+(\d{1,2}/\d{1,2}/\d{4})", text, flags=re.IGNORECASE)
     reception_match = re.search(r"Fecha de recepción:\s*(\d{1,2}/\d{1,2}/\d{2,4})", text, flags=re.IGNORECASE)
     analysis_match = re.search(r"Fecha de análisis:\s*(.+?\d{4})", text, flags=re.IGNORECASE)
-    report_match = re.search(r"Informe de Analisis\s+N\S*\s*([0-9]+-[0-9]+(?:[ \t]+[A-Z]\b)?)", ascii_fold(text), flags=re.IGNORECASE)
+    report_match = re.search(
+        r"Informe de Analisis\s+N\S*\s*([0-9]+-[0-9]+(?:[ \t]+[A-Z]\b)?(?:[ \t]+v\d+\b)?)",
+        ascii_fold(text), flags=re.IGNORECASE,
+    )
     results_text = text.split("Cuadro I.", 1)[-1].split("Descripción del procedimiento", 1)[0]
     starts = list(re.finditer(r"(?:^|\s)([ABC])\s+(?=(?:Contenido|1\s+\d))", results_text, flags=re.IGNORECASE))
     records: List[Dict[str, object]] = []
@@ -858,6 +864,9 @@ def extract_lasa_normalized(source: Dict[str, object], project_root: Path) -> Li
                 "uso_modelo": source["uso_modelo"], "motivo_uso_modelo": source["motivo_uso"],
                 "bandera_calidad": " | ".join(flags),
             })
+    if source.get("revision_documental") == "LASA_M3_v2":
+        from sampling_observation_decisions import apply_lasa_revision
+        return apply_lasa_revision(records, path)
     return records
 
 

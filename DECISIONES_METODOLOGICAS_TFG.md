@@ -635,3 +635,37 @@ Los resultados actuales conservan la identificación **PROVISIONAL M1–M2**. Un
 umbral calculado es una propiedad determinística del modelo bajo las demás
 entradas fijas; no es un intervalo de confianza, una probabilidad de inversión
 ni evidencia de robustez empírica. La evaluación debe repetirse después de M3.
+
+## Decisión M3-04B — Elegibilidad gravimétrica y corrección documental LASA
+
+Mateo y ChatGPT aprobaron excluir selectivamente BI31 y BI32 de los
+estimadores de cenizas y sólidos volátiles porque las porciones incineradas
+exceden la masa seca disponible de sus respectivas réplicas. Los originales y
+las nueve determinaciones normalizadas por variable se conservan. B31/B32
+siguen siendo elegibles para humedad y materia seca. BI33 conserva elegibilidad
+y representa la tercera muestra compuesta mediante una única determinación de
+incineración. Las otras dos compuestas mantienen tres réplicas elegibles cada
+una. Se promedian primero las réplicas elegibles por compuesta y después las
+tres compuestas con igual peso; las jornadas mantienen igual peso temporal.
+La excepción queda acotada al hash de la fuente aprobada y no autoriza exclusión
+automática ante futuras anomalías. La falta de replicación de incineración en
+la tercera compuesta es una limitación que deberá comunicarse en el manuscrito.
+
+La revisión LASA v2 corrige únicamente incertidumbre B y mediana C, conservando
+las nueve mediciones individuales. Se autoriza reproducirla desde el informe
+original público y `Academic_documents/correcciones_documentales_m3.json`,
+vinculado por SHA-256 a original y revisión. El PDF v2 y los correos permanecen
+en custodia restringida. La lectura original conserva los antecedentes; la
+lectura científica conserva la procedencia documental y no duplica la fuente.
+
+Las confirmaciones retrospectivas del investigador cierran el enlace físico,
+las fechas de campañas líquidas y la continuidad operativa M2. J22 es residuo
+de plantilla sin valor experimental. Se mantiene secado a 105 °C por 16 h,
+incineración a 575 °C por 4 h y enfriamiento en desecador. Las 26 h 20 min
+corresponden aproximadamente a conservación de muestras secas en desecador,
+sin hora exacta de retirada del horno ni verificación de masa constante. Esta
+limitación no demuestra causalidad de las anomalías. Densidades complementarias
+M3 siguen siendo exclusivamente descriptivas y no cambian masas ni N húmedo.
+
+M3 queda científicamente elegible con estas decisiones y limitaciones. La
+configuración productiva permanece sin activar hasta M3-05 y sus validaciones.

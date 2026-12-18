@@ -1,0 +1,22 @@
+{
+  "decision": "M3-04B aprobada por Mateo y ChatGPT",
+  "lasa": {
+    "id_original": "043-26 B",
+    "id_revisado": "043-26 B v2",
+    "sha256_original": "16140b73eb7233a7ea1d28bf50e3cdd011567316d3662b0f5d132ffa866a71ea",
+    "sha256_revision": "93d709e51af872e38e847ee21f5c48fef2a935aae022c6298a18ed46ee1aeda3",
+    "fecha_comunicacion": "2026-12-04",
+    "valores_por_muestra": [[0.90, 0.84, 1.00], [1.01, 0.93, 0.93], [1.24, 1.38, 1.27]],
+    "incertidumbre_B": 0.08,
+    "mediana_C": 1.27,
+    "unidad": "% masa"
+  },
+  "gravimetria": {
+    "sha256_original": "7794a3128967a6c0894745b033343043edaee8dce15640a0353ab46ab3157eba",
+    "jornada": "M3",
+    "origenes_secado": ["B31", "B32"],
+    "determinaciones_excluidas": ["BI31", "BI32"],
+    "variables": ["cenizas", "sólidos volátiles"],
+    "motivo": "La porción incinerada excede la masa seca disponible de su réplica; exclusión selectiva aprobada en M3-04B."
+  }
+}

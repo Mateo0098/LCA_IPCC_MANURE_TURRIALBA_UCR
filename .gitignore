@@ -33,6 +33,10 @@ env/
 .env
 .env.*
 
+# Evidencia primaria restringida, conservada localmente con hashes documentados
+/dudas_m3_labs/
+/Academic_documents/evidencia_restringida/
+
 # Generated outputs (reproducibles)
 graphics_results/
 processed/acv_impacto_por_etapa_escenario.csv
