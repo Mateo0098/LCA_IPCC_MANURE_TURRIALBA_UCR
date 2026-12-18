@@ -609,6 +609,7 @@ def extract_gravimetric_normalized(source: Dict[str, object], project_root: Path
                 "motivo_elegibilidad": eligibility_rule["motivo"] if excluded else "",
                 "decision_elegibilidad": "M3-04B" if excluded else "",
                 "jornada_muestreo": source["jornada"], "fecha_muestreo": source.get("sampling_date", ""),
+                "inicio_secado": source.get("drying_started_at", ""),
                 "fecha_recepcion": "", "fecha_analisis": "", "tipo_material": material,
                 "identificador_muestra": normalized_id, "identificador_muestra_origen": sample_id,
                 "repeticion_muestra": sample_number, "replica_analitica": replica,

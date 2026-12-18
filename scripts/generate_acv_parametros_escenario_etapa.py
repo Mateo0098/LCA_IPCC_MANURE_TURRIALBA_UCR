@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 from typing import Dict, List
 
-from sampling_integration_rules import FUTURE_JOURNEY, RULES_BY_KEY
+from sampling_integration_rules import INTEGRATION_FILENAME, RULES_BY_KEY, require_acv_promotion_ready
 
 
 STAGE_MATERIALS = [
@@ -49,7 +49,7 @@ def load_integration(path: Path) -> Dict[tuple[str, str], Dict[str, str]]:
 
 
 def validate_integration_metadata(row: Dict[str, str], material: str, variable: str) -> None:
-    """Valida una integración provisional o final contra la regla metodológica."""
+    """Valida las jornadas requeridas para la integración experimental definitiva."""
     key = (material, variable)
     rule = RULES_BY_KEY.get(key)
     if rule is None:
@@ -60,22 +60,18 @@ def validate_integration_metadata(row: Dict[str, str], material: str, variable: 
         for journey in rule["jornadas"]
         if journey["elegibilidad_temporal"]
     ]
-    provisional = [journey for journey in configured if journey != FUTURE_JOURNEY]
     observed = [item for item in str(row.get("jornadas_elegibles", "")).split(";") if item]
-    if observed not in (provisional, configured):
+    if observed != configured:
         raise ValueError(
             f"Jornadas elegibles incoherentes para {key}: {observed}; "
-            f"se esperaba {provisional} (provisional) o {configured} (final)"
+            f"se esperaba {configured}"
         )
     if len(observed) != int(str(row.get("numero_jornadas_elegibles", "")).strip()):
         raise ValueError(f"Número de jornadas incoherente para {key}: {observed}")
 
     state = str(row.get("estado_integracion", "")).strip()
-    if observed == configured:
-        if state != "final":
-            raise ValueError(f"La integración completa de {key} debe tener estado final, no {state}")
-    elif not state.startswith("provisional_"):
-        raise ValueError(f"La integración incompleta válida de {key} debe ser provisional, no {state}")
+    if state != "final":
+        raise ValueError(f"Parámetros: se requiere el estado final, se encontró {state}")
 
 
 def require_value(indexed: Dict[tuple[str, str], Dict[str, str]], material: str, variable: str) -> Dict[str, str]:
@@ -84,7 +80,7 @@ def require_value(indexed: Dict[tuple[str, str], Dict[str, str]], material: str,
         raise KeyError(f"Falta el parámetro integrado obligatorio: material={material}, variable={variable}")
     row = indexed[key]
     validate_integration_metadata(row, material, variable)
-    raw = str(row.get("valor_integrado_provisional", "")).strip()
+    raw = str(row.get("valor_integrado", "")).strip()
     if raw == "":
         raise ValueError(f"Valor integrado vacío para {key}")
     value = float(raw)
@@ -112,9 +108,9 @@ def build_rows(indexed: Dict[tuple[str, str], Dict[str, str]], source_name: str)
             "etapa": str(etapa),
             "tratamiento": tratamiento,
             "material_integrado": material,
-            "n_ex_pct": n_row["valor_integrado_provisional"],
-            "vs_t_pct": "" if vs_row is None else vs_row["valor_integrado_provisional"],
-            "materia_seca_pct": "" if dm_row is None else dm_row["valor_integrado_provisional"],
+            "n_ex_pct": n_row["valor_integrado"],
+            "vs_t_pct": "" if vs_row is None else vs_row["valor_integrado"],
+            "materia_seca_pct": "" if dm_row is None else dm_row["valor_integrado"],
             "base_analitica_n_ex": n_basis,
             "transformacion_n_acv": n_transformation,
             "unidad_n_ex": "% N total",
@@ -141,8 +137,9 @@ def write_rows(rows: List[Dict[str, str]], output_path: Path) -> None:
 
 
 def main() -> None:
+    require_acv_promotion_ready()
     root = Path(__file__).resolve().parent.parent
-    source = root / "processed" / "muestreos_integracion_interjornada_provisional.csv"
+    source = root / "processed" / INTEGRATION_FILENAME
     output = root / "processed" / "acv_parametros_escenario_etapa.csv"
     rows = build_rows(load_integration(source), source.name)
     write_rows(rows, output)

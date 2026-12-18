@@ -37,11 +37,15 @@ documentos académicos para el TFG.
 
 ## Estado actual
 
-La corrida vigente es **ACV PROVISIONAL M1–M2**:
+La integración experimental definitiva de M3 está completada en M3-05. Los
+sólidos y la transformación de masa integran M1, M2 y M3, mientras que el
+nitrógeno total de aguas verdes y purines integra M2 y M3 por Kjeldahl. Cada
+jornada elegible recibe igual peso.
 
-- las variables comparables de los sólidos integran M1 y M2 con igual peso temporal;
-- el N total de aguas verdes y purines procede únicamente de M2, determinado mediante Kjeldahl;
-- la transformación de estiércol fresco a precompostado integra los factores calculados primero para M1 y M2 por separado.
+La corrida del ACV y el manuscrito corresponden a **PROVISIONAL M1–M2**. La
+promoción y regeneración conjunta del ACV quedan pendientes para M3-06. La
+actualización del manuscrito depende de los resultados y la validación cruzada
+de la nueva corrida.
 
 En M1, cada sólido tuvo dos muestras compuestas de Bioenergía y otras dos
 muestras independientes del laboratorio externo. En M2, tres muestras por
@@ -51,10 +55,6 @@ determinado por Dumas sobre muestra seca/acondicionada por CIA a 80 °C durante
 48 h; su conversión con la materia seca de Bioenergía a 105 °C durante 16 h
 construye un benchmark húmedo de A2, no una reinicialización del ledger. C y C/N
 permanecen exclusivamente como caracterización descriptiva.
-
-Cuando exista una M3 metodológicamente compatible, el mismo pipeline integrará
-M1+M2+M3 para sólidos y transformación de masa, y M2+M3 para N líquido. No hay
-perfiles históricos, snapshots del modelo ni pipelines paralelos activos.
 
 Las decisiones metodológicas aprobadas se registran en
 `DECISIONES_METODOLOGICAS_TFG.md`. No deben reinterpretarse ni modificarse al
@@ -86,29 +86,19 @@ pip install -r requirements.txt
 
 ## Pipeline canónico
 
-Cuando cambien los datos experimentales, debe ejecutarse la secuencia completa
-en este orden:
+La capa experimental activa se reproduce con estos comandos:
 
 ```powershell
 .venv\Scripts\python.exe scripts\build_sampling_ingestion.py
 .venv\Scripts\python.exe scripts\validate_sampling_ingestion.py
 .venv\Scripts\python.exe scripts\build_sampling_integration.py
 .venv\Scripts\python.exe scripts\validate_sampling_integration.py
-.venv\Scripts\python.exe ACV_orquestador.py
-.venv\Scripts\python.exe scripts\generate_thesis_tables.py
-.venv\Scripts\python.exe scripts\generate_thesis_graphics.py
-.venv\Scripts\python.exe scripts\generate_methodology_docx.py
-.venv\Scripts\python.exe scripts\generate_results_docx.py
-.venv\Scripts\python.exe scripts\generate_conclusions_docx.py
-.venv\Scripts\python.exe scripts\generate_integral_tfg_docx.py
-.venv\Scripts\python.exe scripts\validate_provisional_m1_m2_outputs.py
 ```
 
-La validación cruzada reconstruye también las comparaciones narrativas desde las
-fuentes canónicas: comprueba mayor/menor, signo de B menos A, porcentaje relativo,
-unidad, etapa dominante y ambigüedad causada por el redondeo visible. Los
-generadores deben obtener estas direcciones y porcentajes de los datos, no de
-afirmaciones manuales sobre A o B.
+La corrida posterior sigue el orden ACV, tablas, gráficos, documentos y
+validación cruzada. Durante M3-05, la promoción de parámetros y masas y las
+entradas que combinan la nueva integración con productos provisionales se
+bloquean con un mensaje de continuidad hacia M3-06.
 
 La presentación numérica de prosa, tablas y figuras se centraliza en
 `scripts/scientific_numeric_presentation.py`. Los cálculos y archivos canónicos
@@ -126,13 +116,9 @@ inventario ni los impactos oficiales. No
 ejecuta la ingestión, la integración estadística, los generadores académicos ni
 la validación cruzada final.
 
-El orquestador solo puede ejecutarse de forma abreviada cuando la ingestión y la
-integración vigentes ya estén actualizadas y hayan superado sus validadores. Si
-existe duda sobre su vigencia, debe ejecutarse la secuencia completa.
-
 ## Fronteras activas
 
-- `processed/muestreos_integracion_interjornada_provisional.csv` contiene la integración experimental vigente.
+- `processed/muestreos_integracion_interjornada.csv` contiene los estimadores experimentales definitivos y los resúmenes descriptivos.
 - `processed/acv_parametros_escenario_etapa.csv` promueve N total, sólidos volátiles y materia seca hacia el ACV según las necesidades de cada etapa.
 - `processed/muestreos_transformacion_masa_interjornada.csv` contiene los factores por jornada y el factor integrado fresco→precompostado.
 - `processed/masa_total_escenario_etapa.csv` contiene las masas activas por etapa.
@@ -204,18 +190,13 @@ mínimo respaldado por los dos PDF de la sesión. Esta dependencia pertenece sol
 a la generación de la sección documental de verificación; no forma parte del
 pipeline científico ni alimenta los resultados canónicos.
 
-## Incorporación futura de M3
+## Incorporación experimental de M3
 
-M3 seguirá el mismo flujo: ingestión → validación de ingestión → integración
-final → validación de integración → mismo ACV → tablas → gráficos → metodología
-→ resultados → conclusiones → validación cruzada. Una integración incompleta no
-debe presentarse como resultado experimental final.
-
-El diseño, los identificadores, los datos irrepetibles, los criterios de
-completitud y el checklist de campo y laboratorio se mantienen en
-`docs/CONTRATO_EXPERIMENTAL_M3.md`. La configuración distingue M3 no disponible,
-declarada pero incompleta y completa; una declaración parcial bloquea la
-ingestión y no genera una integración parcial.
+El diseño y los criterios de completitud se conservan en
+`docs/CONTRATO_EXPERIMENTAL_M3.md`. Las cinco fuentes declaradas mediante
+`scripts/sampling_ingestion_config.py` están completas. El registro primario
+contiene las confirmaciones y limitaciones experimentales. La auditoría
+generada se consulta en `auditoria_integracion_estadistica_interjornada.md`.
 
 ## Salidas principales
 

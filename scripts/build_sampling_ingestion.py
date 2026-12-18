@@ -44,8 +44,6 @@ def ingest_all() -> List[Dict[str, object]]:
         "gravimetric_xlsx": extract_gravimetric_normalized,
     }
     for source in configured_sources():
-        if source["jornada"] == "M3" and source["kind"] == "lasa_pdf":
-            source = {**source, "revision_documental": "LASA_M3_v2"}
         path = Path(source["absolute_path"])
         if not path.exists():
             raise FileNotFoundError(path)
@@ -57,9 +55,21 @@ def _float(value: object) -> float:
     return float(str(value).replace(",", "."))
 
 
+def observation_key(row: dict) -> tuple:
+    return tuple(str(row[field]) for field in (
+        "jornada_muestreo", "tipo_material", "identificador_muestra",
+        "replica_analitica", "variable", "laboratorio",
+    ))
+
+
 def summarize_intrajornada(observations: Iterable[Dict[str, object]]) -> List[Dict[str, object]]:
     groups: Dict[Tuple[str, ...], List[Dict[str, object]]] = defaultdict(list)
+    seen = set()
     for row in observations:
+        identity = observation_key(row)
+        if identity in seen:
+            raise ValueError(f"Identificador de observación duplicado: {identity}")
+        seen.add(identity)
         key = (
             str(row["jornada_muestreo"]), str(row["tipo_material"]), str(row["variable"]),
             str(row["unidad"]), str(row["metodo_analitico"]), str(row["uso_modelo"]),

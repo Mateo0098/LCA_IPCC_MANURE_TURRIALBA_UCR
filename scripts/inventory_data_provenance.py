@@ -8,13 +8,14 @@ genera una vista por familias para los documentos académicos.
 from __future__ import annotations
 
 import csv
+from sampling_integration_rules import INTEGRATION_FILENAME, require_acv_promotion_ready
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 ACTIVE_SOURCES = {
-    "integration": ROOT / "processed" / "muestreos_integracion_interjornada_provisional.csv",
+    "integration": ROOT / "processed" / INTEGRATION_FILENAME,
     "mass_transformation": ROOT / "processed" / "muestreos_transformacion_masa_interjornada.csv",
     "active_parameters": ROOT / "processed" / "acv_parametros_escenario_etapa.csv",
     "active_masses": ROOT / "processed" / "masa_total_escenario_etapa.csv",
@@ -111,6 +112,7 @@ def _read_csv(path: Path) -> list[dict[str, str]]:
 
 
 def _require_sources() -> None:
+    require_acv_promotion_ready()
     missing = [path.relative_to(ROOT).as_posix() for path in ACTIVE_SOURCES.values() if not path.exists()]
     if missing:
         raise FileNotFoundError("Faltan fuentes vigentes de procedencia:\n" + "\n".join(missing))

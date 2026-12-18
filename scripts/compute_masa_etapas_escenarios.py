@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List
 
-from sampling_integration_rules import FUTURE_JOURNEY, MASS_TRANSFORMATION_RULE
+from sampling_integration_rules import MASS_TRANSFORMATION_RULE, require_acv_promotion_ready
 
 
 @dataclass(frozen=True)
@@ -96,20 +96,16 @@ def load_mass_ratio(csv_path: Path) -> float:
         )
     row = integrations[0]
     configured = list(MASS_TRANSFORMATION_RULE["jornadas_esperadas"])
-    provisional = [journey for journey in configured if journey != FUTURE_JOURNEY]
     observed = [item for item in str(row.get("jornadas_elegibles", "")).split(";") if item]
-    if observed not in (provisional, configured):
+    if observed != configured:
         raise ValueError(
             f"Jornadas vigentes incompatibles con MASS_TRANSFORMATION_RULE en {csv_path}: {observed}"
         )
     if len(observed) != int(str(row.get("numero_jornadas", "")).strip()):
         raise ValueError(f"Número de jornadas incoherente en {csv_path}: {observed}")
     state = str(row.get("estado_integracion", "")).strip()
-    if observed == configured:
-        if state != "final":
-            raise ValueError(f"La transformación completa debe tener estado final en {csv_path}: {state}")
-    elif not state.startswith("provisional_"):
-        raise ValueError(f"La transformación incompleta válida debe ser provisional en {csv_path}: {state}")
+    if state != "final":
+        raise ValueError(f"Transformación: se requiere el estado final, se encontró {state}")
     raw = row.get("mass_ratio_integrado")
     if raw in (None, ""):
         raise ValueError(f"Columna mass_ratio_integrado vacía en {csv_path}")
@@ -363,6 +359,7 @@ def write_output(
 
 
 def main() -> None:
+    require_acv_promotion_ready()
     project_root = Path(__file__).resolve().parent.parent
     processed = project_root / "processed"
 

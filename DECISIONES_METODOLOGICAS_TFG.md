@@ -518,7 +518,11 @@ En la aplicación al suelo, `N_returned_EMEP = N_applic - NH3-N_application` rep
 
 ## 9. Estado provisional
 
-La caracterización experimental activa es provisional: las variables sólidas metodológicamente comparables integran M1 y M2 con igual peso temporal; el N total de aguas verdes y purines procede únicamente de M2 mediante Kjeldahl; y la transformación de masa de estiércol fresco a precompostado integra los factores calculados primero para M1 y M2 por separado. La corrida del ACV fue regenerada con estos estimadores y se identifica expresamente como **PROVISIONAL M1–M2**. M3 permanece pendiente para completar la integración final según las reglas de la sección 12.
+La caracterización experimental definitiva incorpora M3 según la sección 12.
+Los parámetros activos, las masas, los resultados del ACV y el manuscrito
+conservan el alcance **PROVISIONAL M1–M2** durante M3-05. La promoción y
+regeneración del ACV se realizarán desde ambas fronteras experimentales en
+M3-06. La actualización académica seguirá a la validación de esa corrida.
 
 ## 10. Regla para futuras regeneraciones
 
@@ -555,27 +559,30 @@ Para variables metodológicamente comparables, cada jornada aporta su promedio d
 
 ### Variables sólidas
 
-Para N total, humedad, materia seca, cenizas y sólidos volátiles del estiércol fresco y del estiércol precompostado, M1, M2 y la futura M3 son integrables si mantienen compatibilidad metodológica. Actualmente, el valor provisional corresponde a la media de los promedios de M1 y M2.
-
-El valor final requerirá obligatoriamente M1, M2 y M3 con métodos compatibles. Una combinación incompleta, como M1 + M3 o M2 + M3, no podrá considerarse final.
+Para el N total, humedad, materia seca, cenizas y sólidos volátiles de ambos
+sólidos se requieren M1, M2 y M3 con métodos compatibles. El estimador final
+es la media de sus tres promedios de jornada.
 
 ### N de aguas verdes y purines
 
-En M1, el N de aguas verdes y purines corresponde a especiación, se conserva únicamente para trazabilidad y se excluye del estimador de N total. M2, determinado mediante Kjeldahl, es elegible. M3 será elegible si utiliza una metodología Kjeldahl compatible.
-
-El valor final será la media de los promedios de M2 y M3; M1 no se incorporará. Hasta disponer de M3, el N líquido permanecerá en estado `pendiente_M3`.
+La especiación de M1 se conserva como trazabilidad. El N total líquido
+definitivo es la media de los promedios Kjeldahl de M2 y M3, ambos obligatorios
+y con igual peso. Los resultados se conservan en base húmeda.
 
 ### Variabilidad e inferencia estadística
 
 La variabilidad intrajornada, calculada entre muestras compuestas, debe mantenerse separada de la variabilidad interjornada, calculada entre promedios de jornada. La desviación estándar interjornada no debe combinarse automáticamente con la desviación estándar intrajornada.
 
-Con las jornadas actuales no se realizarán automáticamente ANOVA, pruebas t, pruebas de normalidad, modelos mixtos ni declaraciones de diferencia estadísticamente significativa. Las diferencias entre M1 y M2 tienen carácter exclusivamente descriptivo.
+Con las jornadas actuales no se realizarán automáticamente ANOVA, pruebas t, pruebas de normalidad, modelos mixtos ni declaraciones de diferencia estadísticamente significativa. Las diferencias entre jornadas tienen carácter exclusivamente descriptivo.
 
 ### Estado actual y relación con el ACV
 
-La integración M1–M2 constituye la caracterización experimental provisional activa. Los parámetros elegibles se promueven hacia el ACV y la corrida resultante se identifica expresamente como **PROVISIONAL M1–M2**. Cuando exista M3 metodológicamente compatible, se actualizará la integración y se regenerará el mismo pipeline. No deben crearse perfiles históricos, snapshots del modelo ni pipelines paralelos para incorporar M3.
+M3-05 declara las fuentes reales e integra los estimadores experimentales con
+las reglas aprobadas, incluidas las exclusiones M3-04B. La capa experimental
+canónica entrega una integración única. Su uso en el ACV queda pendiente de la
+promoción y regeneración M3-06.
 
-El factor de transformación de masa de estiércol fresco a estiércol precompostado se calcula primero de forma independiente para cada jornada a partir de sus promedios gravimétricos validados. Los factores de jornada reciben igual peso temporal y el parámetro integrado principal es `mass_ratio_precomp_over_fresh`. La pérdida porcentual integrada se deriva de ese factor mediante `(1 - mass_ratio_precomp_over_fresh) × 100`; no se promedia por una ruta independiente. El resultado M1–M2 es provisional y el valor definitivo requerirá M1, M2 y M3 metodológicamente elegibles.
+El factor de transformación de masa de estiércol fresco a estiércol precompostado se calcula primero de forma independiente para cada jornada a partir de sus promedios gravimétricos validados. Los factores de jornada reciben igual peso temporal y el parámetro integrado principal es `mass_ratio_precomp_over_fresh`. La pérdida porcentual integrada se deriva de ese factor mediante `(1 - mass_ratio_precomp_over_fresh) × 100`; no se promedia por una ruta independiente. El estimador experimental definitivo integra los factores de M1, M2 y M3.
 
 ## 16. Procedencia y tratamiento de los datos del inventario
 
@@ -668,4 +675,4 @@ limitación no demuestra causalidad de las anomalías. Densidades complementaria
 M3 siguen siendo exclusivamente descriptivas y no cambian masas ni N húmedo.
 
 M3 queda científicamente elegible con estas decisiones y limitaciones. La
-configuración productiva permanece sin activar hasta M3-05 y sus validaciones.
+configuración productiva de ingestión aplica estas decisiones desde M3-05.

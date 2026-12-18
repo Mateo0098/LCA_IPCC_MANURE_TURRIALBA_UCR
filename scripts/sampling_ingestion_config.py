@@ -17,9 +17,7 @@ SOURCE_STATE_NOT_AVAILABLE = "no_disponible"
 SOURCE_STATE_DECLARED_INCOMPLETE = "declarada_incompleta"
 SOURCE_STATE_COMPLETE = "completa"
 
-# Contrato de fuentes de una jornada con el diseño físico de M2. No contiene
-# rutas ni resultados ficticios: sirve para distinguir una jornada todavía no
-# disponible de una declaración parcial y de un conjunto real completo.
+# Contrato de fuentes de M3 con el diseño físico de M2.
 M3_SOURCE_CONTRACT = (
     {
         "kind": "lasa_pdf",
@@ -229,6 +227,53 @@ SOURCES = [
 ]
 
 
+M3_DIRECTORY = "Academic_documents/resultados CIA y LASA muestreo 3"
+M3_METADATA = (
+    {
+        "filename": "043-26 B Contenido de nitrógeno.pdf",
+        "fuente_metodo": "Informe LASA 043-26 B en base húmeda y aclaración documental v2. LASA confirmó la congelación en custodia y la comparabilidad del titulante.",
+        "motivo_uso": "N total Kjeldahl en las nueve determinaciones originales; correcciones documentales aprobadas en M3-04B.",
+    },
+    {
+        "filename": "AO-00432-00434 (101875) SEDE DEL ATLANTICO.xlsx",
+        "fuente_metodo": CIA_SOLID_CN_METHOD_SOURCE,
+        "condicion_muestra": "Muestra secada a 80 °C durante 48 h; el CIA no determinó humedad a 105 °C porque no fue solicitada.",
+        "motivo_uso": "N total sobre muestra acondicionada; referencia experimental de A2.",
+    },
+    {
+        "filename": "AO-00429-00431 (101874) SEDE DEL ATLANTICO.xlsx",
+        "sampling_date": "2026-10-05",
+        "fuente_metodo": CIA_LIQUID_N_METHOD_SOURCE,
+        "nota_precision": CIA_LIQUID_REPORTING_CLARIFICATION,
+        "motivo_uso": "N total en base húmeda; dilución incluida en el resultado CIA.",
+    },
+    {
+        "filename": "AO-00441-00443 (101912) SEDE DEL ATLANTICO (1).xlsx",
+        "sampling_date": "2026-10-12",
+        "fuente_metodo": CIA_LIQUID_N_METHOD_SOURCE,
+        "nota_precision": CIA_LIQUID_REPORTING_CLARIFICATION,
+        "motivo_uso": "N total en base húmeda; dilución incluida en el resultado CIA.",
+    },
+    {
+        "filename": "muestreo3_solidos_volatiles.xlsx",
+        "drying_started_at": "2026-10-05T16:35",
+        "fuente_metodo": "Bioenergía: masas primarias de Data, inicio del secado en Procedure y condiciones térmicas confirmadas en M3-04B.",
+        "motivo_uso": "Caracterización gravimétrica; elegibilidad por determinación según M3-04B.",
+    },
+)
+
+SOURCES.extend(
+    {
+        **contract,
+        **{key: value for key, value in metadata.items() if key != "filename"},
+        "jornada": "M3",
+        "path": f"{M3_DIRECTORY}/{metadata['filename']}",
+        "uso_modelo": "elegible",
+    }
+    for contract, metadata in zip(M3_SOURCE_CONTRACT, M3_METADATA, strict=True)
+)
+
+
 def _source_slot(source: dict) -> tuple[str, str]:
     return str(source.get("kind", "")), str(source.get("material", ""))
 
@@ -333,10 +378,12 @@ def journey_source_status(
             if slot[0] == "cia_xlsx" and slot[1] in {"aguas verdes", "purines"}:
                 if not str(source.get("nota_precision", "")).strip():
                     errors.append(f"M3 {slot}: falta nota_precision")
+                if not str(source.get("sampling_date", "")).strip():
+                    errors.append(f"M3 {slot}: falta sampling_date confirmada")
             if slot == ("gravimetric_xlsx", "") and not str(
-                source.get("sampling_date", "")
+                source.get("drying_started_at", "")
             ).strip():
-                errors.append("M3 gravimétrica requiere sampling_date real")
+                errors.append("M3 gravimétrica requiere el inicio de secado documentado")
 
     return {
         "jornada": jornada,
@@ -347,17 +394,12 @@ def journey_source_status(
 
 
 def assert_configured_journeys_ready() -> None:
-    """Impide ingerir jornadas activas incompletas o una M3 parcial."""
+    """Impide regenerar la ingestión vigente con alguna jornada incompleta."""
     errors: list[str] = []
     for jornada in ("M1", "M2", "M3"):
         status = journey_source_status(jornada)
-        if jornada in {"M1", "M2"} and status["estado"] != SOURCE_STATE_COMPLETE:
+        if status["estado"] != SOURCE_STATE_COMPLETE:
             errors.extend(status["errores"] or [f"{jornada} no está completa"])
-        elif status["estado"] == SOURCE_STATE_DECLARED_INCOMPLETE:
-            errors.extend(
-                status["errores"]
-                or [f"{jornada} está declarada de forma incompleta"]
-            )
     if errors:
         raise ValueError("Configuración de fuentes no apta para ingestión:\n- " + "\n- ".join(errors))
 

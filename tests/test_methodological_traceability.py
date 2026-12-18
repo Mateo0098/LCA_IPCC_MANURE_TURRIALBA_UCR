@@ -3,6 +3,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -14,6 +16,9 @@ from methodological_traceability import (  # noqa: E402
     build_detailed_rows,
     build_summary_rows,
 )
+
+
+pytestmark = pytest.mark.usefixtures("provisional_m1_m2_sources")
 
 
 def rows_by_key() -> dict[tuple[str, str], dict[str, str]]:
@@ -115,7 +120,7 @@ def test_summary_is_derived_and_preserves_semantic_caveats() -> None:
         assert "IMN → emisiones físicas del diésel → EF 3.1" in text
 
 
-def test_incomplete_m3_is_absent_from_methodological_view() -> None:
+def test_m3_is_absent_from_the_provisional_m1_m2_methodological_view() -> None:
     text = "\n".join(" | ".join(row.values()) for row in build_detailed_rows())
     assert "M3" not in text
     assert "resultados CIA y LASA muestreo 3" not in text

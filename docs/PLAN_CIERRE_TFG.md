@@ -2,29 +2,13 @@
 
 ## Estado
 
-Existe una corrida científica **PROVISIONAL M1–M2** y un documento integral
-provisional. La preparación académica del manuscrito previa a M3 quedó cerrada
-en la Unidad 6 tras la auditoría integral y la corrección supervisada de sus
-hallazgos editoriales y documentales. Este cierre no finaliza el TFG ni retira
-su carácter provisional. M3 dispone del libro gravimétrico y los cuatro
-informes originales CIA/LASA. Los extractores se adecuaron para su lectura,
-con checkpoint técnico validado y revisión de las aclaraciones científicas.
-LASA v2 y los correos CIA/LASA se conservan localmente con trazabilidad pública
-mínima. Las dudas analíticas LASA se resolvieron y las aclaraciones CIA se
-documentaron. M3-04B incorpora la exclusión selectiva aprobada de BI31/BI32,
-confirma J22 como residuo e incorpora identidad física y operación M3.
-La cronología térmica corregida distingue secado metodológico y permanencia
-aproximada en desecador. El dictamen por variable y sus limitaciones constan en
-el registro primario. No queda un bloqueo científico material para M3-05;
-esa unidad deberá declarar fuentes, integrar y validar por la ruta canónica.
-M3 permanece sin declarar ni activar. La integración definitiva M3 → SimaPro permanece
-pendiente.
-
-El pipeline científico y computacional conserva su estado provisional validado.
-La sesión Python–SimaPro PROVISIONAL M1–M2 ya fue ejecutada y deberá repetirse
-después de integrar M3. Las revisiones posteriores pueden identificar mejoras
-menores de procedencia, presentación o interpretación sin que ello implique
-modificar automáticamente el modelo o sus resultados.
+La integración experimental definitiva de M3 está completada técnicamente en
+M3-05, con revisión supervisora pendiente. Sus fuentes, exclusiones y
+limitaciones están documentadas en el registro primario. El ACV y el
+documento integral conservan el estado **PROVISIONAL M1–M2**. La siguiente
+dependencia es promover los estimadores y regenerar el ACV como una corrida
+coherente. La actualización del manuscrito y la repetición Python–SimaPro
+dependen de la corrida nueva validada.
 
 La primera evaluación determinística de sensibilidad del MCF del almacenamiento
 líquido y de B₀ quedó implementada sobre la corrida **PROVISIONAL M1–M2**. Esta
@@ -60,18 +44,13 @@ PROVISIONAL M1–M2 ni anticipan resultados de M3 o de la repetición de SimaPro
 | OBS-15 | Unidad 4B | Cerrada tras revisión supervisora en la Unidad 6 | Registro bibliográfico, factores IMN y generadores académicos |
 | OBS-16 | Unidades 5A–5B y unidad de incorporación académica | Contraste provisional M1–M2 incorporado y validado técnicamente en metodología, resultados, discusión y conclusiones; revisión supervisora pendiente. La actualización científica definitiva permanece pendiente después de M3 | Generador integral, decisiones metodológicas, ledger de N, salidas auxiliares QA/QC y fuentes experimentales |
 
-## Unidad preparatoria de M3
+## Integración experimental de M3
 
-El diseño experimental, los datos irrepetibles, las fuentes futuras y los
-criterios de completitud se documentan en `docs/CONTRATO_EXPERIMENTAL_M3.md`.
-La preparación no declara M3 disponible ni modifica resultados. La ingestión
-queda protegida contra una declaración parcial de fuentes.
-
-M3 continúa `no_disponible` para el pipeline porque no se ha declarado el
-conjunto completo de fuentes en la configuración. La disponibilidad física y
-la extracción técnica están separadas de la elegibilidad científica. Los
-controles de calidad y los pendientes concretos constan en el contrato y el
-registro de evidencia primaria. La corrida permanece **PROVISIONAL M1–M2**.
+El contrato conserva el diseño y las comprobaciones de completitud. El
+registro primario contiene la evidencia de ejecución. M3-05 declaró las cinco
+fuentes, validó la ingestión y completó la integración experimental de sólidos,
+nitrógeno líquido y transformación de masa. La promoción al ACV está
+bloqueada hasta adecuar sus consumidores en M3-06.
 
 ## Incorporación académica Python–SimaPro de EF 3.1
 
@@ -87,28 +66,25 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-Con la preparación académica pre-M3 cerrada, la incorporación de M3 utilizará
-exclusivamente las fuentes reales completas del pipeline
-canónico, comprobará su compatibilidad y regenerará en secuencia todas las
-capas. La unidad académica que siga a la presente será definida por Mateo y
-ChatGPT conforme al flujo de coordinación; este plan no inicia esa transición.
+M3-06 debe adecuar y verificar la promoción conjunta de parámetros y masas, la
+trazabilidad de fuentes y la validación transversal. La regeneración del ACV
+debe usar los estimadores definitivos validados para ambas fronteras.
 
 ## Dependencias y bloqueos
 
-- Dependencia principal: resultados analíticos de M3.
-- La caracterización definitiva, la discusión completa y las conclusiones finales permanecen bloqueadas hasta integrar y validar M3.
+- Dependencia principal: promoción y regeneración coherente del ACV desde M3.
+- La discusión completa y las conclusiones finales requieren la nueva corrida y su revisión.
 - La trazabilidad final objetivos–resultados–conclusiones se realizará después de M3 sobre la corrida definitiva.
 - La verificación bibliográfica restante se limita a las fuentes activas aún
   marcadas de forma específica en `docs/REFERENCIAS_TFG.md`; no reabre las
   referencias ya cotejadas ni impide el cierre académico provisional pre-M3.
-- La repetición definitiva de la verificación EF 3.1 requiere primero integrar
-  y validar M3 y después acceder nuevamente a la instalación UCR de SimaPro.
+- La repetición definitiva de la verificación EF 3.1 requiere primero regenerar
+  y validar el ACV con M3 y después acceder nuevamente a la instalación UCR de SimaPro.
 
 ## Próximos hitos
 
-1. Completar y documentar las actividades experimentales pendientes de M3,
-   reunir el paquete analítico requerido y verificar su suficiencia y compatibilidad.
-2. Incorporar las fuentes reales M3 mediante el pipeline vigente.
+1. Obtener la revisión supervisora de la integración experimental M3-05.
+2. Adecuar, regenerar y validar la corrida del ACV desde M3 en M3-06.
 3. Completar la trazabilidad final entre objetivos, resultados y conclusiones.
 4. Completar, antes de la versión definitiva, los pendientes bibliográficos
    específicos conservados en `docs/REFERENCIAS_TFG.md`.
@@ -122,6 +98,6 @@ ChatGPT conforme al flujo de coordinación; este plan no inicia esa transición.
 
 ## Paso de provisional a definitivo
 
-Después de M3: integración estadística final → ACV → tablas y gráficos → metodología, resultados y conclusiones definitivos → actualización del documento integral → evaluación acotada de sensibilidad y consistencia → revisión académica → PDF.
+Con la integración estadística final completada, la secuencia continúa con ACV → tablas y gráficos → metodología, resultados y conclusiones definitivos → actualización del documento integral → evaluación acotada de sensibilidad y consistencia → revisión académica → PDF.
 
 La etiqueta **PROVISIONAL M1–M2** solo podrá retirarse cuando la corrida final incluya M3, las validaciones cruzadas hayan superado sus controles y la revisión académica confirme el cierre de resultados, discusión, conclusiones y referencias.

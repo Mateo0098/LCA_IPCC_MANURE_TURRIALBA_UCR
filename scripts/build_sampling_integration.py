@@ -3,24 +3,31 @@
 from __future__ import annotations
 
 import csv
+import math
 import statistics
 from pathlib import Path
 
-from sampling_integration_rules import INTEGRATION_RULES, MASS_TRANSFORMATION_RULE
+from sampling_integration_rules import (
+    INTEGRATION_FILENAME,
+    INTEGRATION_RULES,
+    MASS_TRANSFORMATION_RULE,
+    RULES_BY_KEY,
+    SOLID_JOURNEYS,
+)
+from scientific_numeric_presentation import estimate_with_uncertainty, significant
 
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "processed" / "muestreos_resumen_intrajornada.csv"
-OUTPUT = ROOT / "processed" / "muestreos_integracion_interjornada_provisional.csv"
-REPORT = ROOT / "auditoria_integracion_estadistica_m1_m2.md"
+OUTPUT = ROOT / "processed" / INTEGRATION_FILENAME
+REPORT = ROOT / "auditoria_integracion_estadistica_interjornada.md"
 MASS_TRANSFORMATION_OUTPUT = ROOT / "processed" / "muestreos_transformacion_masa_interjornada.csv"
 
 FIELDNAMES = [
     "material", "variable", "unidad", "metodo_o_compatibilidad", "jornadas_disponibles",
     "jornadas_elegibles", "numero_jornadas_elegibles", "promedios_jornada",
-    "valor_integrado_provisional", "desviacion_estandar_entre_jornadas",
-    "minimo_entre_jornadas", "maximo_entre_jornadas", "diferencia_M2_M1",
-    "diferencia_pct_M2_vs_M1", "estado_integracion", "uso_previsto",
+    "valor_integrado", "desviacion_estandar_entre_jornadas",
+    "minimo_entre_jornadas", "maximo_entre_jornadas", "estado_integracion", "uso_previsto",
     "regla_integracion", "observacion_metodologica",
 ]
 
@@ -40,134 +47,100 @@ def _fmt(value: float | None) -> str:
 def _read_source() -> list[dict]:
     with SOURCE.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
-    seen: set[tuple[str, str, str]] = set()
-    for row in rows:
-        key = (row["jornada"], row["material"], row["variable"])
-        if key in seen:
-            raise ValueError(f"Jornada duplicada para {key}")
-        seen.add(key)
+    identities = [(row["jornada"], row["material"], row["variable"]) for row in rows]
+    if len(identities) != len(set(identities)):
+        raise ValueError("La fuente contiene identificadores intrajornada duplicados")
     return rows
 
 
+def _index_journeys(rows: list[dict]) -> dict[str, dict]:
+    indexed = {}
+    for row in rows:
+        jornada = row["jornada"]
+        if jornada not in SOLID_JOURNEYS:
+            raise ValueError(f"Jornada desconocida: {jornada}")
+        if jornada in indexed:
+            raise ValueError(f"Jornada duplicada para {row['material']}/{row['variable']}: {jornada}")
+        indexed[jornada] = row
+    return indexed
+
+
+def _eligible_values(rule: dict, available: dict[str, dict]) -> tuple[dict[str, float], str]:
+    key = (rule["material"], rule["variable"])
+    descriptive = rule["tipo_regla"] == "solo_caracterizacion"
+    expected_usage = "solo_caracterizacion" if descriptive else "elegible"
+    values = {}
+    units = set()
+    for requirement in rule["jornadas"]:
+        jornada = requirement["jornada"]
+        row = available.get(jornada)
+        if not requirement["elegibilidad_temporal"]:
+            if row is not None:
+                raise ValueError(f"{key}: {jornada} corresponde a especiación, no a N total")
+            continue
+        if row is None:
+            if descriptive:
+                continue
+            raise ValueError(f"{key}: falta la jornada obligatoria {jornada}")
+        if row["metodo"] != requirement["metodo_requerido"] or row["uso_modelo"] != expected_usage:
+            raise ValueError(f"{key}: método o uso incompatible en {jornada}: {row['metodo']}, {row['uso_modelo']}")
+        value = float(row["promedio_jornada"])
+        if not math.isfinite(value):
+            raise ValueError(f"{key}: promedio no finito en {jornada}")
+        values[jornada] = value
+        unit = row["unidad"]
+        units.add("% masa" if unit == "%" and rule["variable"] in {"N total", "carbono"} else unit)
+    expected_unit = {"N total": "% masa", "carbono": "% masa",
+                     "relación C/N": "Relación", "densidad": "g/mL"}.get(rule["variable"], "%")
+    if values and units != {expected_unit}:
+        raise ValueError(f"{key}: unidades incompatibles: {sorted(units)}")
+    return values, ("adimensional" if expected_unit == "Relación" else expected_unit)
+
+
 def _build_row(rule: dict, source_rows: list[dict]) -> dict:
-    matching = [r for r in source_rows if (r["material"], r["variable"]) == (rule["material"], rule["variable"])]
-    available = {r["jornada"]: r for r in matching}
-    journey_rules = {r["jornada"]: r for r in rule["jornadas"]}
-    eligible = {
-        jornada: row for jornada, row in available.items()
-        if jornada in journey_rules
-        and journey_rules[jornada]["elegibilidad_temporal"]
-        and row["metodo"] == journey_rules[jornada]["metodo_requerido"]
-    }
-    ordered_available = sorted(available)
-    ordered_eligible = sorted(eligible)
-    values = {j: float(eligible[j]["promedio_jornada"]) for j in ordered_eligible}
-    numeric = list(values.values())
-    m1 = values.get("M1")
-    m2 = values.get("M2")
-    difference = m2 - m1 if m1 is not None and m2 is not None else None
-    difference_pct = difference / m1 * 100 if difference is not None and m1 != 0 else None
-    enough = len(values) >= rule["minimo_jornadas_necesarias"]
-    eligible_journeys = set(values)
-    if rule["tipo_regla"] == "solido_integrable" and enough:
-        expected_final = {
-            journey["jornada"] for journey in rule["jornadas"]
-            if journey["elegibilidad_temporal"]
-        }
-        final_complete = (
-            len(eligible_journeys) == rule["numero_jornadas_final_esperado"]
-            and eligible_journeys == expected_final
-        )
-        if final_complete:
-            state = "final"
-        elif eligible_journeys == {"M1", "M2"}:
-            state = "provisional_M1_M2"
-        else:
-            state = "provisional_incompleto"
-        integrated = statistics.fmean(numeric)
-    elif rule["tipo_regla"] == "liquido_n_provisional":
-        expected_final = {
-            journey["jornada"] for journey in rule["jornadas"]
-            if journey["elegibilidad_temporal"]
-        }
-        final_complete = (
-            len(eligible_journeys) == rule["numero_jornadas_final_esperado"]
-            and eligible_journeys == expected_final
-        )
-        if final_complete:
-            state, integrated = "final", statistics.fmean(numeric)
-        elif eligible_journeys == {"M2"}:
-            state, integrated = "provisional_M2_pendiente_M3", values["M2"]
-        else:
-            state, integrated = "provisional_incompleto", None
-    elif rule["tipo_regla"] == "solo_caracterizacion":
-        state, integrated = "solo_caracterizacion", statistics.fmean(numeric) if numeric else None
-    else:
-        state, integrated = "no_integrable", None
-    methods = sorted({r["metodo"] for r in matching})
-    notes = [rule["observacion_metodologica"]]
-    excluded = [j for j in ordered_available if j in journey_rules and not journey_rules[j]["elegibilidad_temporal"]]
-    if excluded:
-        notes.append("Jornadas excluidas: " + ", ".join(f"{j} ({journey_rules[j]['motivo']})" for j in excluded))
-    incompatible = [
-        j for j in ordered_available
-        if journey_rules[j]["elegibilidad_temporal"]
-        and available[j]["metodo"] != journey_rules[j]["metodo_requerido"]
+    matching = [
+        row for row in source_rows
+        if (row["material"], row["variable"]) == (rule["material"], rule["variable"])
     ]
-    if incompatible:
-        notes.append(
-            "Jornadas metodológicamente incompatibles: "
-            + ", ".join(
-                f"{j} (observado: {available[j]['metodo']}; requerido: {journey_rules[j]['metodo_requerido']})"
-                for j in incompatible
-            )
-        )
+    available = _index_journeys(matching)
+    values, unit = _eligible_values(rule, available)
+    numeric = list(values.values())
     return {
-        "material": rule["material"], "variable": rule["variable"],
-        "unidad": next((r["unidad"] for r in matching), ""),
-        "metodo_o_compatibilidad": "; ".join(methods),
-        "jornadas_disponibles": ";".join(ordered_available),
-        "jornadas_elegibles": ";".join(ordered_eligible),
+        "material": rule["material"], "variable": rule["variable"], "unidad": unit,
+        "metodo_o_compatibilidad": "; ".join(sorted({r["metodo"] for r in matching})),
+        "jornadas_disponibles": ";".join(sorted(available)),
+        "jornadas_elegibles": ";".join(values),
         "numero_jornadas_elegibles": str(len(values)),
-        "promedios_jornada": ";".join(f"{j}={_fmt(values[j])}" for j in ordered_eligible),
-        "valor_integrado_provisional": _fmt(integrated),
+        "promedios_jornada": ";".join(f"{j}={_fmt(value)}" for j, value in values.items()),
+        "valor_integrado": _fmt(statistics.fmean(numeric) if numeric else None),
         "desviacion_estandar_entre_jornadas": _fmt(statistics.stdev(numeric) if len(numeric) >= 2 else None),
         "minimo_entre_jornadas": _fmt(min(numeric) if numeric else None),
         "maximo_entre_jornadas": _fmt(max(numeric) if numeric else None),
-        "diferencia_M2_M1": _fmt(difference),
-        "diferencia_pct_M2_vs_M1": _fmt(difference_pct),
-        "estado_integracion": state, "uso_previsto": rule["uso_previsto"],
+        "estado_integracion": "solo_caracterizacion" if rule["tipo_regla"] == "solo_caracterizacion" else "final",
+        "uso_previsto": rule["uso_previsto"],
         "regla_integracion": rule["politica_integracion"],
-        "observacion_metodologica": " ".join(note for note in notes if note),
+        "observacion_metodologica": rule["observacion_metodologica"],
     }
 
 
 def build_mass_transformation_rows(source_rows: list[dict]) -> list[dict]:
     """Estima razones húmedas por ceniza conservada; no mide una salida ni cierra el agua."""
-    indexed = {
-        (row["jornada"], row["material"], row["variable"]): row
-        for row in source_rows
-    }
+    variables = {}
+    for key in MASS_TRANSFORMATION_RULE["variables_requeridas"]:
+        available = _index_journeys([
+            row for row in source_rows if (row["material"], row["variable"]) == key
+        ])
+        variables[key], _ = _eligible_values(RULES_BY_KEY[key], available)
+
     journey_rows: list[dict] = []
     for jornada in MASS_TRANSFORMATION_RULE["jornadas_esperadas"]:
-        required = [
-            indexed.get((jornada, material, variable))
-            for material, variable in MASS_TRANSFORMATION_RULE["variables_requeridas"]
-        ]
-        if any(row is None for row in required):
-            continue
-        if any(row["metodo"] != MASS_TRANSFORMATION_RULE["metodo_requerido"] for row in required):
-            continue
-        values = {
-            (row["material"], row["variable"]): float(row["promedio_jornada"])
-            for row in required
-        }
+        values = {key: series[jornada] for key, series in variables.items()}
         dm_fresh = values[("estiércol fresco", "materia seca")]
         dm_precomp = values[("estiércol precompostado", "materia seca")]
         ash_fresh = values[("estiércol fresco", "cenizas")]
         ash_precomp = values[("estiércol precompostado", "cenizas")]
-        if dm_precomp == 0 or ash_precomp == 0:
-            raise ValueError(f"Denominador cero en la transformación de masa de {jornada}")
+        if not all(0 < value <= 100 for value in (dm_fresh, dm_precomp, ash_fresh, ash_precomp)):
+            raise ValueError(f"Materia seca o cenizas fuera del intervalo físico en {jornada}")
         retention = ash_fresh / ash_precomp
         mass_ratio = retention * (dm_fresh / dm_precomp)
         journey_rows.append({
@@ -183,79 +156,80 @@ def build_mass_transformation_rows(source_rows: list[dict]) -> list[dict]:
             "mass_ratio_integrado": "", "mass_loss_pct_integrado": "",
             "estado_integracion": "",
         })
-    eligible = {row["jornada"] for row in journey_rows}
-    expected = set(MASS_TRANSFORMATION_RULE["jornadas_esperadas"])
     factors = [float(row["mass_ratio_precomp_over_fresh"]) for row in journey_rows]
-    integrated = statistics.fmean(factors) if factors else None
-    if eligible == expected and len(eligible) == MASS_TRANSFORMATION_RULE["numero_jornadas_final_esperado"]:
-        state = "final"
-    elif eligible == {"M1", "M2"}:
-        state = "provisional_M1_M2"
-    elif eligible:
-        state = "provisional_incompleto"
-    else:
-        state = "no_integrable"
+    integrated = statistics.fmean(factors)
     summary = {
         "tipo_fila": "integracion", "jornada": "", "materia_seca_fresco": "",
         "materia_seca_precompostado": "", "cenizas_fresco": "",
         "cenizas_precompostado": "", "dry_matter_retention_ratio": "",
         "mass_ratio_precomp_over_fresh": "", "mass_loss_pct": "", "estado": "",
-        "jornadas_elegibles": ";".join(sorted(eligible)),
-        "numero_jornadas": str(len(eligible)), "mass_ratio_integrado": _fmt(integrated),
-        "mass_loss_pct_integrado": _fmt((1.0 - integrated) * 100.0 if integrated is not None else None),
-        "estado_integracion": state,
+        "jornadas_elegibles": ";".join(row["jornada"] for row in journey_rows),
+        "numero_jornadas": str(len(journey_rows)), "mass_ratio_integrado": _fmt(integrated),
+        "mass_loss_pct_integrado": _fmt((1.0 - integrated) * 100.0),
+        "estado_integracion": "final",
     }
     return journey_rows + [summary]
 
 
-def _report(rows: list[dict]) -> str:
-    provisional = [r for r in rows if r["estado_integracion"] == "provisional_M1_M2"]
-    pending = [r for r in rows if r["estado_integracion"] == "provisional_M2_pendiente_M3"]
-    characterization = [r for r in rows if r["estado_integracion"] == "solo_caracterizacion"]
+def _report(rows: list[dict], mass_rows: list[dict]) -> str:
     lines = [
-        "# Auditoría de integración estadística provisional M1–M2", "",
-        "## Alcance y reglas aplicadas", "",
-        "La integración se construyó exclusivamente desde los promedios de jornada de `processed/muestreos_resumen_intrajornada.csv`. M1 y M2 reciben igual peso temporal; el número de muestras compuestas y de réplicas analíticas no modifica ese peso. La desviación estándar presentada es la desviación entre promedios de jornada y permanece separada de la variabilidad intrajornada.", "",
-        "No se aplicaron pruebas inferenciales ni se conectaron los resultados al modelo ACV. Toda integración M1–M2 es provisional.", "",
-        "## Variables comparables e integración provisional", "",
-        "| Material | Variable | Unidad | M1 | M2 | Promedio provisional | DE entre jornadas | M2 − M1 | Diferencia M2 vs M1 (%) |", "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        "# Auditoría de integración estadística experimental M1–M3", "",
+        "Los estimadores definitivos de los sólidos integran M1, M2 y M3. El nitrógeno total Kjeldahl de aguas verdes y purines integra M2 y M3. La especiación de M1 se conserva en la ingestión para trazabilidad.", "",
+        "Cada jornada elegible aporta el mismo peso temporal. La desviación estándar (DE) entre jornadas describe la dispersión de sus promedios, separada de la variabilidad intrajornada. Las comparaciones son descriptivas.", "",
+        "El ACV y el manuscrito corresponden todavía a la corrida provisional M1–M2.", "",
+        "| Material | Variable | Unidad | M1 | M2 | M3 | Estimador integrado | DE entre jornadas | Estado |",
+        "|---|---|---|---:|---:|---:|---:|---:|---|",
     ]
-    for row in provisional:
+    for row in rows:
         values = dict(item.split("=", 1) for item in row["promedios_jornada"].split(";") if item)
-        lines.append("| {material} | {variable} | {unidad} | {m1} | {m2} | {avg} | {sd} | {diff} | {pct} |".format(
-            **row, m1=values.get("M1", "—"), m2=values.get("M2", "—"), avg=row["valor_integrado_provisional"],
-            sd=row["desviacion_estandar_entre_jornadas"], diff=row["diferencia_M2_M1"], pct=row["diferencia_pct_M2_vs_M1"]))
-    lines += ["", "La diferencia porcentual es descriptiva y no constituye evidencia de diferencia estadísticamente significativa.", "", "## Variables no comparables y pendientes de M3", ""]
-    for row in pending:
-        lines.append(f"- **{row['material']} — N total:** M1 corresponde a especiación y se excluye; M2 ({row['promedios_jornada']}) es el único estimador Kjeldahl elegible. Estado: `pendiente_M3`.")
-    lines += ["", "Las fracciones de N amoniacal, nítrico y ureico de M1 permanecen en la fuente intrajornada únicamente como trazabilidad; no se suman ni se comparan con N total Kjeldahl.", "", "## Variables de solo caracterización", ""]
-    for row in characterization:
-        lines.append(f"- **{row['material']} — {row['variable']}:** {row['promedios_jornada'] or 'sin estimador elegible disponible'}; no es un parámetro actual del modelo ACV.")
-    lines += ["", "## Observaciones metodológicas y anomalías", "",
-        "- El N total precompostado se conserva sin alterar en la integración. La conversión aprobada a base húmeda se aplica posteriormente y solo en A2 mediante la materia seca gravimétrica del TFG.",
-        "- Carbono y relación C/N precompostados se mantienen como caracterización descriptiva.",
-        "- La relación C/N precompostada no está disponible como fila independiente en M1; por ello su resumen descriptivo actual contiene únicamente M2.",
-        "- No se detectaron duplicados de jornada por material y variable en la fuente.",
-        "- Con M3, las reglas incorporarán automáticamente M1+M2+M3 para sólidos y M2+M3 para N de líquidos, sujeto a compatibilidad metodológica.", ""]
+        by_journey = [significant(float(values[j]), 4) if j in values else "—" for j in SOLID_JOURNEYS]
+        value = row["valor_integrado"]
+        sd = row["desviacion_estandar_entre_jornadas"]
+        if value and sd and float(sd) > 0:
+            estimate, dispersion = estimate_with_uncertainty(float(value), float(sd)).split(" ± ")
+        else:
+            estimate = significant(float(value), 4) if value else "—"
+            dispersion = significant(float(sd), 2) if sd else "—"
+        status = "Descriptivo" if row["estado_integracion"] == "solo_caracterizacion" else "Definitivo"
+        lines.append("| " + " | ".join([
+            row["material"], row["variable"], row["unidad"], *by_journey, estimate, dispersion, status,
+        ]) + " |")
+
+    for label, journey_field, integrated_field in (
+        ("Razón de masa húmeda (kg/kg)", "mass_ratio_precomp_over_fresh", "mass_ratio_integrado"),
+        ("Pérdida de masa húmeda (%)", "mass_loss_pct", "mass_loss_pct_integrado"),
+    ):
+        values = [float(row[journey_field]) for row in mass_rows[:-1]]
+        estimate, dispersion = estimate_with_uncertainty(
+            float(mass_rows[-1][integrated_field]), statistics.stdev(values)
+        ).split(" ± ")
+        lines.append("| " + " | ".join([
+            "Fresco → precompostado", label, "—",
+            *(significant(value, 4) for value in values), estimate, dispersion, "Definitivo",
+        ]) + " |")
+    lines += [
+        "", "El factor de masa se calcula por jornada a partir de materia seca y cenizas. La pérdida integrada se deriva del promedio de los factores.", "",
+        "En M3 se conservaron en la ingestión las observaciones de BI31 y BI32 y se excluyeron del promedio de cenizas y sólidos volátiles. La tercera compuesta de precompostado aporta BI33 con el mismo peso que las otras dos compuestas.", "",
+        "El N del precompostado conserva su base analítica de material acondicionado por CIA a 80 °C durante 48 h. Su uso previsto es el contraste experimental en A2. Densidad, carbono y relación C/N se presentan como caracterización descriptiva.", "",
+    ]
     return "\n".join(lines)
+
+
+def _write(path: Path, fields: list[str], rows: list[dict]) -> None:
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def main() -> None:
     source_rows = _read_source()
     rows = [_build_row(rule, source_rows) for rule in INTEGRATION_RULES]
-    source_has_m3 = any(row["jornada"] == "M3" for row in source_rows)
-    if not source_has_m3 and any(row["estado_integracion"] == "final" for row in rows):
-        raise ValueError("No se permite estado final mientras M3 no esté disponible")
-    with OUTPUT.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDNAMES, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
     mass_rows = build_mass_transformation_rows(source_rows)
-    with MASS_TRANSFORMATION_OUTPUT.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=MASS_TRANSFORMATION_FIELDS, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(mass_rows)
-    REPORT.write_text(_report(rows), encoding="utf-8")
+    report = _report(rows, mass_rows)
+    _write(OUTPUT, FIELDNAMES, rows)
+    _write(MASS_TRANSFORMATION_OUTPUT, MASS_TRANSFORMATION_FIELDS, mass_rows)
+    REPORT.write_text(report, encoding="utf-8", newline="\n")
     print(f"Generadas {len(rows)} filas en {OUTPUT.relative_to(ROOT)}")
     print(f"Generadas {len(mass_rows)} filas en {MASS_TRANSFORMATION_OUTPUT.relative_to(ROOT)}")
 

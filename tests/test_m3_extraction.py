@@ -91,6 +91,27 @@ class M3ExtractionTests(unittest.TestCase):
             workbook.close()
         self.assertEqual([r["identificador_muestra"] for r in self.cia[2] if r["variable"] == "N total"], ["M3-AV-3", "M3-AV-1", "M3-AV-2"])
 
+    def test_active_m3_keeps_cia_sample_ids_and_distinct_date_roles(self):
+        selected = [row for row in self.active if row["jornada_muestreo"] == "M3"]
+        by_report = {
+            "101875": ("", {"M3-EP-1": "00432", "M3-EP-2": "00433", "M3-EP-3": "00434"}),
+            "101874": ("2026-10-05", {"M3-AV-3": "00429", "M3-AV-1": "00430", "M3-AV-2": "00431"}),
+            "101912": ("2026-10-12", {"M3-PU-1": "00441", "M3-PU-2": "00442", "M3-PU-3": "00443"}),
+        }
+        for row in selected:
+            if row["laboratorio"] == "CIA":
+                sampling, lab_ids = by_report[row["id_reporte_laboratorio"]]
+                self.assertEqual(row["fecha_muestreo"], sampling)
+                self.assertEqual(row["fecha_analisis"], "")
+                self.assertEqual(row["id_muestra_laboratorio"], "AO-26-" + lab_ids[row["identificador_muestra"]])
+            elif row["laboratorio"] == "LASA":
+                self.assertEqual(row["fecha_revision_documental"], "2026-12-04")
+                self.assertEqual(row["fecha_emision"], "24/11/2026")
+                self.assertEqual(row["fecha_muestreo"], "")
+            else:
+                self.assertEqual(row["inicio_secado"], "2026-10-05T16:35")
+                self.assertEqual(row["fecha_muestreo"], "")
+
     def test_gravimetry_uses_primary_masses_and_retains_flagged_rows(self):
         self.assertEqual(len(self.bio), 72)
         flagged = {r["identificador_muestra_origen"] for r in self.bio if r["bandera_calidad"]}
@@ -106,22 +127,24 @@ class M3ExtractionTests(unittest.TestCase):
             "bd4804e34647d0fa4ff125c8c3d3f052959f1bd3:processed/muestreos_observaciones_normalizadas.csv",
         ], cwd=ROOT).decode("utf-8")
         previous = list(csv.DictReader(io.StringIO(baseline)))
-        self.assertEqual(len(previous), len(self.active))
-        for old, new in zip(previous, self.active):
+        historical = [row for row in self.active if row["jornada_muestreo"] in {"M1", "M2"}]
+        self.assertEqual(len(previous), len(historical))
+        self.assertEqual(len(self.active) - len(historical), 102)
+        for old, new in zip(previous, historical, strict=True):
             for field in set(old) - {"fecha_analisis"}:
                 self.assertEqual(old[field], str(new.get(field, "")))
             if old["laboratorio"] == "CIA":
                 self.assertEqual(old["fecha_analisis"], new["fecha_emision"])
             else:
                 self.assertEqual(old["fecha_analisis"], new["fecha_analisis"])
-        self.assertFalse(any(r["jornada_muestreo"] == "M3" for r in self.active))
-        self.assertEqual(journey_source_status("M3")["estado"], "no_disponible")
+        self.assertEqual(journey_source_status("M3")["estado"], "completa")
         self.assertTrue(all(r["fecha_analisis"] == "" and r["fecha_emision"] for r in self.active if r["laboratorio"] == "CIA"))
 
     def test_gravimetric_auxiliary_formulas_are_ignored(self):
         source = m3_source(4)
         workbook = openpyxl.load_workbook(source["absolute_path"])
         workbook["Data"]["E29"] = "=1/0"
+        workbook["Data"]["J22"] = 999
         with patch("compute_sample_parameters.openpyxl.load_workbook", return_value=workbook):
             self.assertEqual(extract_gravimetric_normalized(source, ROOT), self.bio)
         workbook.close()

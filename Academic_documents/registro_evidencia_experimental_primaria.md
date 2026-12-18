@@ -158,18 +158,13 @@ En M2, la metadata EXIF documenta la preparación de campo el 20 de julio de 202
 
 ## Estado documental de M3
 
-En octubre de 2026 se realizaron actividades asociadas con M3. El libro
-`muestreo3_solidos_volatiles.xlsx` conserva evidencia gravimétrica parcial del
-estiércol fresco y el precompostado, y las fotografías F039–F046 documentan el
-periodo de trabajo experimental sin permitir atribuir resultados o etapas
-térmicas concretas. Los informes originales del CIA y LASA también están
-disponibles en la carpeta M3. Su extracción técnica permite revisar los
-resultados, con las aclaraciones analíticas y decisiones cerradas en M3-04B. M3 continúa sin fuentes
-declaradas en la ingestión productiva y no forma parte de la corrida
-PROVISIONAL M1–M2.
+En octubre de 2026 se ejecutó M3. El libro de Bioenergía conserva las masas
+primarias de ambos sólidos y las fotografías F039–F046 documentan jornadas de
+trabajo experimental. Los informes originales del CIA y LASA se conservan en
+la carpeta M3. Desde M3-05 las cinco fuentes declaradas alimentan la ingestión
+y la integración experimental definitiva, con las decisiones de M3-04B.
+El ACV y el manuscrito corresponden a la corrida PROVISIONAL M1–M2.
 
-- Declarar las fuentes e integrar M3 en la unidad autorizada M3-05, aplicando
-  las decisiones y criterios de `docs/CONTRATO_EXPERIMENTAL_M3.md`.
 - Confirmar únicamente si aparece evidencia documental independiente sobre el fabricante o el modelo formal del horno con inscripción `OF-22`; no es un requisito para integrar los resultados M3.
 - Mantener explícita la incertidumbre fotográfica de F031: no se recuerda si esa bandeja concreta corresponde al secado o a la determinación de sólidos volátiles.
 - Mantener explícita la ausencia de zona horaria EXIF en F001–F013; no corregirla por inferencia.
@@ -372,8 +367,8 @@ ambos hashes. La lectura científica usa el original público más esa correcci�
 no añade otra fuente independiente ni sustituye réplicas por medianas. El modo
 de lectura original sigue disponible para revisar antecedentes. La evidencia
 restringida permite cotejo local opcional, sin ser dependencia de la ingestión.
-M3 es científicamente elegible con las decisiones documentadas y permanece
-inactiva hasta la unidad autorizada M3-05.
+M3-05 aplica esta corrección en la ingestión canónica. El inicio de secado se
+registra por separado y la fecha de toma de los sólidos queda sin consignar.
 
 ## Fuentes relacionadas
 

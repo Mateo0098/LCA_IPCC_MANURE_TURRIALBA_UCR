@@ -37,6 +37,7 @@ def apply_lasa_revision(records, path):
         sample = int(row["repeticion_muestra"])
         row["id_reporte_laboratorio_original"] = rule["id_original"]
         row["id_reporte_laboratorio"] = rule["id_revisado"]
+        row["fecha_revision_documental"] = rule["fecha_comunicacion"]
         row["fuente_correccion_documental"] = "Academic_documents/correcciones_documentales_m3.json"
         row["sha256_revision_documental"] = rule["sha256_revision"]
         row["mediana_original"] = row["mediana_reportada"]

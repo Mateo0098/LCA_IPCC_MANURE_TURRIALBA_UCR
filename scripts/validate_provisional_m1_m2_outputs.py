@@ -29,6 +29,7 @@ from quantitative_comparison import (
     format_spanish_number,
     rounded_direction,
 )
+from sampling_integration_rules import INTEGRATION_FILENAME, require_acv_promotion_ready
 from scientific_numeric_presentation import significant
 
 
@@ -172,8 +173,8 @@ def fmt_es(value: float, decimals: int) -> str:
 def validate_characterization() -> None:
     integration = {
         (row["material"], row["variable"]): row
-        for row in read_rows(PROCESSED / "muestreos_integracion_interjornada_provisional.csv")
-        if row["valor_integrado_provisional"]
+        for row in read_rows(PROCESSED / INTEGRATION_FILENAME)
+        if row["valor_integrado"]
     }
     labels = {
         "Estiércol fresco": "estiércol fresco",
@@ -194,7 +195,7 @@ def validate_characterization() -> None:
     table = read_rows(TABLES / "tabla_02_caracterizacion_muestras.csv")
     for row in table:
         source = integration[(labels[row["tipo_muestra"]], variables[row["variable"]])]
-        assert close(row["valor"], source["valor_integrado_provisional"])
+        assert close(row["valor"], source["valor_integrado"])
         assert row["jornada_muestreo"] == source["jornadas_elegibles"]
         assert row["estado_integracion"] == source["estado_integracion"]
     active = read_rows(PROCESSED / "acv_parametros_escenario_etapa.csv")
@@ -229,10 +230,10 @@ def validate_a2_nitrogen_basis() -> None:
     }
     a2 = params[("A", "2")]
     integrated_n = next(
-        row for row in read_rows(PROCESSED / "muestreos_integracion_interjornada_provisional.csv")
+        row for row in read_rows(PROCESSED / INTEGRATION_FILENAME)
         if row["material"] == "estiércol precompostado" and row["variable"] == "N total"
     )
-    assert close(a2["n_ex_pct"], integrated_n["valor_integrado_provisional"])
+    assert close(a2["n_ex_pct"], integrated_n["valor_integrado"])
     assert a2["base_analitica_n_ex"] == "material preparado/seco por CIA a 80 °C durante 48 h"
     assert a2["transformacion_n_acv"] == "multiplicar_por_fraccion_materia_seca_gravimetrica_TFG_105C"
     effective_fraction = (float(a2["n_ex_pct"]) / 100.0) * (float(a2["materia_seca_pct"]) / 100.0)
@@ -248,7 +249,7 @@ def validate_a2_nitrogen_basis() -> None:
     assert close(a2_ledger["n_total_in_kg"], a1_ledger["n_total_out_kg"])
     assert close(a2_ledger["tan_in_kg"], a1_ledger["tan_out_kg"])
     assert not close(a2_ledger["n_total_in_kg"], annual_n)
-    integration = read_rows(PROCESSED / "muestreos_integracion_interjornada_provisional.csv")
+    integration = read_rows(PROCESSED / INTEGRATION_FILENAME)
     descriptive = [
         row for row in integration
         if row["material"] == "estiércol precompostado"
@@ -962,6 +963,7 @@ def validate_graph_sources_and_freshness(graphics_dir: Path = GRAPHICS) -> None:
 
 
 def main() -> None:
+    require_acv_promotion_ready()
     validate_authorized_numeric_baseline()
     validate_versioned_text_baseline()
     validate_ch4_parameters()

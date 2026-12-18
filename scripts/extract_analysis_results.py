@@ -579,6 +579,7 @@ NORMALIZED_COMMON_FIELDS = [
     "metodo_analitico", "fuente_metodo_analitico", "archivo_origen",
     "hoja_origen", "celda_o_fila_origen", "id_reporte_laboratorio",
     "uso_modelo", "motivo_uso_modelo", "nota_precision_reporte", "bandera_calidad",
+    "id_muestra_laboratorio", "fecha_revision_documental", "inicio_secado",
 ]
 
 
@@ -770,7 +771,7 @@ def extract_cia_normalized(source: Dict[str, object], project_root: Path) -> Lis
             )
             variable_usage, variable_usage_reason = _variable_usage(source, variable)
             records.append({
-                "jornada_muestreo": source["jornada"], "fecha_muestreo": "",
+                "jornada_muestreo": source["jornada"], "fecha_muestreo": source.get("sampling_date", ""),
                 "fecha_recepcion": reception, "fecha_analisis": analysis, "fecha_emision": emission,
                 "tipo_material": source["material"], "identificador_muestra": normalized_id,
                 "identificador_muestra_origen": origin_id, "repeticion_muestra": sample_number,
@@ -783,6 +784,7 @@ def extract_cia_normalized(source: Dict[str, object], project_root: Path) -> Lis
                 "archivo_origen": str(path.relative_to(project_root)).replace("\\", "/"),
                 "hoja_origen": worksheet.title, "celda_o_fila_origen": f"fila {row_num}",
                 "id_reporte_laboratorio": report_id or id_lab,
+                "id_muestra_laboratorio": id_lab,
                 "uso_modelo": variable_usage, "motivo_uso_modelo": variable_usage_reason,
                 "nota_precision_reporte": source.get("nota_precision", ""),
                 "bandera_calidad": "",

@@ -7,7 +7,7 @@ Environmental Footprint 3.1 aplicada por Python a los flujos elementales del
 inventario del TFG. La sesión presencial correspondiente a la corrida
 **PROVISIONAL M1–M2** se ejecutó el 2026-10-07 y su evidencia quedó integrada
 en `outputs/qa_qc_simapro_ef31/evidencia_sesion_2026-10-07/`. La comprobación
-deberá repetirse cuando M3 se encuentre incorporada y validada en el pipeline.
+deberá repetirse después de regenerar y validar el ACV con la integración experimental M3.
 
 Python continúa siendo la fuente de verdad del inventario, la caracterización,
 la agregación, la normalización y los resultados canónicos. SimaPro no sustituye
@@ -31,7 +31,7 @@ Quedan fuera del contraste:
   procesos SimaPro;
 - la normalización por unidad funcional, que permanece bajo responsabilidad del
   pipeline Python;
-- cualquier dato o resultado de M3, que permanece `no_disponible`.
+- los estimadores de M3, cuya promoción al ACV está pendiente.
 
 La comparación vigente corresponde exclusivamente a la corrida **PROVISIONAL
 M1–M2**.

@@ -378,7 +378,7 @@ Después de regenerar documentos, verificar:
 
 - Existe un único pipeline activo: datos experimentales → ingestión normalizada → resumen intrajornada → integración interjornada vigente → promoción a parámetros activos → ACV → tablas → gráficos → metodología → resultados → conclusiones → validación cruzada.
 - No utilizar tablas históricas de M1, incluidas las familias `CIA_samples_table*` y `volatile_solids_*`, como sustituto de las salidas multijornada vigentes.
-- Distinguir las fronteras activas: `processed/muestreos_integracion_interjornada_provisional.csv` contiene la integración de parámetros; `processed/muestreos_transformacion_masa_interjornada.csv` contiene la transformación de masa; `processed/acv_parametros_escenario_etapa.csv` contiene los parámetros activos del ACV; y `processed/masa_total_escenario_etapa.csv` contiene las masas activas.
+- Distinguir las fronteras activas: `processed/muestreos_integracion_interjornada.csv` contiene la integración de parámetros; `processed/muestreos_transformacion_masa_interjornada.csv` contiene la transformación de masa; `processed/acv_parametros_escenario_etapa.csv` contiene los parámetros activos del ACV; y `processed/masa_total_escenario_etapa.csv` contiene las masas activas.
 - No generar documentos contra una integración, parámetros, emisiones, tablas o gráficos pertenecientes a corridas diferentes. Cuando cambien datos experimentales, regenerar en orden todas las capas afectadas para evitar productos híbridos.
 - `ACV_orquestador.py` parte de la integración vigente; no ejecuta la ingestión ni la integración estadística.
 
@@ -387,14 +387,14 @@ Después de regenerar documentos, verificar:
 - La jerarquía es: réplica analítica → muestra compuesta → promedio de jornada → integración entre jornadas.
 - Las réplicas analíticas no son observaciones temporales independientes.
 - Las jornadas reciben igual peso temporal. No ponderar M2 más que M1 por contener más muestras compuestas o réplicas.
-- Para sólidos metodológicamente comparables, el estado provisional actual integra M1+M2. El estado final futuro requerirá M1+M2+M3 compatible.
+- Para sólidos metodológicamente comparables, la integración experimental definitiva exige M1+M2+M3 compatible.
 - En M1 existen, para cada sólido, dos muestras compuestas analizadas por Bioenergía y otras dos muestras compuestas independientes analizadas por LASA (estiércol fresco) o CIA (precompostado). Los conjuntos físicos entre fuentes son disjuntos.
 - En M2 existen tres muestras compuestas por sólido. Bioenergía realizó tres réplicas gravimétricas por muestra y el remanente de esas mismas muestras se remitió a LASA o CIA; la identidad física es compartida entre laboratorios.
 
 ### N líquido y precisión
 
 - En aguas verdes y purines, M1 corresponde a especiación y se conserva solo para trazabilidad. Nunca reconstruir N total M1 sumando especies.
-- El valor activo provisional de N total líquido procede de M2 mediante Kjeldahl. La integración final futura utilizará M2+M3 compatible y excluirá M1.
+- La integración experimental definitiva de N total líquido usa M2+M3 Kjeldahl y excluye M1. El valor activo del ACV sigue procediendo de M2 hasta la promoción M3-06.
 - Conservar para cálculo los decimales internos almacenados por el CIA. No interpretarlos como mayor precisión analítica formal y reservar el redondeo para la presentación; no redondear prematuramente.
 
 ### Ledger productivo de N total y TAN
@@ -417,13 +417,13 @@ Después de regenerar documentos, verificar:
 
 - Antes de cambiar la unidad funcional, sistemas IPCC, factores, adaptación de eutrofización, balance, integración estadística, tratamiento de N líquido o transformación de masa, consultar `DECISIONES_METODOLOGICAS_TFG.md`.
 - Ante una discrepancia: inspeccionar el código vigente, consultar la decisión metodológica, reportar al investigador y no reinterpretar ni cambiar cálculos automáticamente.
-- M3 debe incorporarse mediante el mismo pipeline: ingestión, validación, integración final, validación, ACV, productos académicos y validación cruzada. No crear perfiles históricos, snapshots del modelo ni pipelines paralelos.
+- M3 se incorpora mediante el mismo pipeline: ingestión, validación, integración final, validación, ACV, productos académicos y validación cruzada. No crear perfiles históricos, snapshots del modelo ni pipelines paralelos.
 
 ### Validaciones por capa
 
 - `scripts/validate_sampling_ingestion.py` valida estructura, fuentes y decisiones metodológicas de la ingestión y del resumen intrajornada.
 - `scripts/validate_sampling_integration.py` valida la integración estadística y confirma que su ejecución no modifica las salidas protegidas del ACV.
-- `scripts/validate_provisional_m1_m2_outputs.py` se ejecuta después de regenerar la corrida completa y comprueba la coherencia cruzada entre integración, masas, emisiones, impactos, tablas, gráficos, metodología, resultados, conclusiones y MASTER.
+- `scripts/validate_provisional_m1_m2_outputs.py` corresponde a la corrida histórica provisional M1–M2. En M3-06 debe adecuarse la validación cruzada antes de regenerar la corrida con M3.
 - No atribuir a un validador comprobaciones que corresponden a otra capa.
 
 

@@ -4,15 +4,14 @@
 from __future__ import annotations
 
 import csv
-import sys
+import math
 from collections import Counter, defaultdict
-from pathlib import Path
+
+from build_sampling_ingestion import observation_key
 
 from sampling_ingestion_config import (
     PROJECT_ROOT,
     SOURCE_STATE_COMPLETE,
-    SOURCE_STATE_DECLARED_INCOMPLETE,
-    SOURCE_STATE_NOT_AVAILABLE,
     configured_sources,
     journey_source_status,
 )
@@ -121,6 +120,13 @@ def _validate_source_cardinality(
     } and source["metodo"] == "Kjeldahl":
         required_variables = {"N total"}
 
+    if source["jornada"] == "M3" and source["kind"] == "cia_xlsx":
+        required_variables.add("relación C/N" if source["material"] == "estiércol precompostado" else "densidad")
+        expected = Counter({(sample, variable): 1 for sample in samples for variable in required_variables})
+        observed = Counter((row["identificador_muestra"], row["variable"]) for row in source_rows)
+        if observed != expected or any(row["replica_analitica"] for row in source_rows):
+            fail(errors, f"M3 {source['material']}: se requiere un resultado CIA por compuesta y variable")
+
     for variable in required_variables:
         variable_samples = {
             row["identificador_muestra"]
@@ -137,21 +143,36 @@ def _validate_source_cardinality(
 
 
 def _validate_m3_summary_eligibility(errors, rows, summaries):
-    from build_sampling_ingestion import summarize_intrajornada
-
-    m3 = [row for row in rows if row["jornada_muestreo"] == "M3"]
-    expected = summarize_intrajornada(m3)
+    groups = defaultdict(list)
+    for row in rows:
+        if row["jornada_muestreo"] == "M3":
+            groups[(row["tipo_material"], row["variable"], row["metodo_analitico"])].append(row)
     indexed = {(row["material"], row["variable"], row["metodo"]): row for row in summaries if row["jornada"] == "M3"}
-    fields = (
-        "numero_muestras_compuestas", "numero_replicas_analiticas", "numero_datos_validos",
-        "numero_observaciones_originales", "numero_observaciones_excluidas",
-    )
-    for row in expected:
-        key = (row["material"], row["variable"], row["metodo"])
-        actual = indexed.get(key, {})
-        for field in fields:
-            if str(actual.get(field, "")) != str(row[field]):
+    if groups.keys() != indexed.keys():
+        fail(errors, "Los grupos de observaciones y resúmenes M3 difieren")
+    for key in groups.keys() & indexed.keys():
+        originals = groups[key]
+        eligible = [row for row in originals if row.get("elegibilidad_observacion") != "excluida"]
+        by_sample = defaultdict(list)
+        for row in eligible:
+            by_sample[row["identificador_muestra"]].append(float(row["valor"]))
+        if not by_sample:
+            fail(errors, f"Grupo M3 sin observaciones elegibles: {key}")
+            continue
+        expected = {
+            "numero_muestras_compuestas": len(by_sample),
+            "numero_replicas_analiticas": sum(bool(row["replica_analitica"]) for row in eligible),
+            "numero_datos_validos": len(eligible),
+            "numero_observaciones_originales": len(originals),
+            "numero_observaciones_excluidas": len(originals) - len(eligible),
+        }
+        actual = indexed[key]
+        for field, value in expected.items():
+            if str(actual.get(field, "")) != str(value):
                 fail(errors, f"Conteo M3 incoherente en resumen {key}: {field}")
+        mean = math.fsum(math.fsum(values) / len(values) for values in by_sample.values()) / len(by_sample)
+        if not math.isclose(float(actual["promedio_jornada"]), mean, rel_tol=1e-13, abs_tol=1e-15):
+            fail(errors, f"Promedio M3 incoherente con el peso igual por compuesta: {key}")
 
 
 def main() -> int:
@@ -164,20 +185,12 @@ def main() -> int:
     source_states = {
         jornada: journey_source_status(jornada) for jornada in ("M1", "M2", "M3")
     }
-    for jornada in ("M1", "M2"):
+    for jornada in ("M1", "M2", "M3"):
         if source_states[jornada]["estado"] != SOURCE_STATE_COMPLETE:
             fail(errors, f"{jornada} no tiene una configuración completa de fuentes")
-    if source_states["M3"]["estado"] == SOURCE_STATE_DECLARED_INCOMPLETE:
-        fail(
-            errors,
-            "M3 está declarada pero incompleta: "
-            + "; ".join(source_states["M3"]["errores"]),
-        )
-    if (
-        source_states["M3"]["estado"] == SOURCE_STATE_NOT_AVAILABLE
-        and any(row["jornada_muestreo"] == "M3" for row in rows)
-    ):
-        fail(errors, "Existen observaciones M3 sin fuentes M3 declaradas")
+    counts_by_journey = Counter(row["jornada_muestreo"] for row in rows)
+    if counts_by_journey.get("M1", 0) + counts_by_journey.get("M2", 0) != 176 or counts_by_journey.get("M3") != 102 or len(rows) != 278:
+        fail(errors, f"Cardinalidad por jornada distinta de la referencia aprobada: {counts_by_journey}")
 
     required = {
         "jornada_muestreo", "tipo_material", "identificador_muestra",
@@ -190,35 +203,40 @@ def main() -> int:
     if missing_columns:
         fail(errors, f"Columnas obligatorias ausentes: {sorted(missing_columns)}")
 
-    duplicate_key = lambda row: (
-        row["jornada_muestreo"], row["tipo_material"], row["identificador_muestra"],
-        row["replica_analitica"], row["variable"], row["archivo_origen"],
-    )
-    counts = Counter(duplicate_key(row) for row in rows)
+    counts = Counter(observation_key(row) for row in rows)
     duplicates = [key for key, count in counts.items() if count > 1]
     if duplicates:
         fail(errors, f"Claves de observación duplicadas: {duplicates[:5]}")
 
     for row in rows:
+        identity = observation_key(row)
+        if row.get("elegibilidad_observacion") == "excluida" and (
+            row["jornada_muestreo"] != "M3" or row["laboratorio"] != "Bioenergía"
+        ):
+            fail(errors, f"Exclusión fuera de la gravimetría M3: {identity}")
         if row["laboratorio"] == "CIA":
             if not row.get("fecha_emision", ""):
-                fail(errors, f"Falta fecha de emisión CIA: {duplicate_key(row)}")
+                fail(errors, f"Falta fecha de emisión CIA: {identity}")
         for field in required - {"bandera_calidad"}:
             if field not in {"replica_analitica", "nota_precision_reporte", "condicion_muestra"} and not str(row.get(field, "")).strip():
-                fail(errors, f"Valor obligatorio vacío: {field} en {duplicate_key(row)}")
+                fail(errors, f"Valor obligatorio vacío: {field} en {identity}")
         try:
-            float(row["valor"])
+            if not math.isfinite(float(row["valor"])):
+                fail(errors, f"Valor no finito: {identity}")
         except ValueError:
-            fail(errors, f"Valor no numérico o fórmula consumida: {row['valor']!r} en {duplicate_key(row)}")
+            fail(errors, f"Valor no numérico o fórmula consumida: {row['valor']!r} en {identity}")
         if str(row["valor"]).lstrip().startswith("="):
-            fail(errors, f"Se consumió una fórmula de Excel: {duplicate_key(row)}")
+            fail(errors, f"Se consumió una fórmula de Excel: {identity}")
         if not str(row["identificador_muestra"]).startswith(f'{row["jornada_muestreo"]}-'):
-            fail(errors, f"Posible mezcla de jornadas: {duplicate_key(row)}")
+            fail(errors, f"Posible mezcla de jornadas: {identity}")
 
     rows_by_file = defaultdict(list)
     for row in rows:
         rows_by_file[row["archivo_origen"]].append(row)
-    for source in configured_sources():
+    sources = configured_sources()
+    if rows_by_file.keys() - {source["path"] for source in sources}:
+        fail(errors, "Hay observaciones procedentes de archivos sin declarar")
+    for source in sources:
         source_rows = rows_by_file[str(source["path"]).replace("\\", "/")]
         if not source_rows:
             fail(errors, f"Fuente sin observaciones: {source['path']}")
@@ -429,8 +447,8 @@ def main() -> int:
     print("M2: 3 muestras físicas compartidas entre Bioenergía y laboratorio externo por material")
     print("Bioenergía M2: 3 réplicas por muestra y 18 observaciones por variable gravimétrica")
     print(f"M3: {source_states['M3']['estado']}; una declaración parcial bloquea la ingestión")
-    print("Líquidos M1: especiación/solo_trazabilidad; líquidos M2: Kjeldahl/elegible")
-    print("Precompostado M1/M2: N/C por Dumas sobre muestra seca/acondicionada por CIA a 80 °C durante 48 h")
+    print("Líquidos M1: especiación/solo_trazabilidad; líquidos M2/M3: Kjeldahl/elegible")
+    print("Precompostado M1–M3: N/C por Dumas sobre muestra seca/acondicionada por CIA a 80 °C durante 48 h")
     print("Densidad, carbono y relación C/N: solo_caracterizacion, sin conversión húmeda ni consumidor productivo")
     print("N líquido M2: valores internos completos conservados; redondeo reservado para presentación")
     return 0

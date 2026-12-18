@@ -28,13 +28,13 @@ from validate_sampling_ingestion import _validate_source_cardinality  # noqa: E4
 
 
 class M3PreparationTests(unittest.TestCase):
-    def test_current_m3_is_explicitly_not_available(self) -> None:
+    def test_current_m3_declaration_is_complete(self) -> None:
         status = journey_source_status("M3")
-        self.assertEqual(status["estado"], SOURCE_STATE_NOT_AVAILABLE)
-        self.assertEqual(status["fuentes_declaradas"], 0)
+        self.assertEqual(status["estado"], SOURCE_STATE_COMPLETE)
+        self.assertEqual(status["fuentes_declaradas"], 5)
 
-    def test_current_configuration_has_no_fictitious_m3_paths(self) -> None:
-        self.assertFalse(any(source.get("jornada") == "M3" for source in SOURCES))
+    def test_contract_can_distinguish_unavailable_from_a_partial_declaration(self) -> None:
+        self.assertEqual(journey_source_status("M3", [s for s in SOURCES if s["jornada"] != "M3"])["estado"], SOURCE_STATE_NOT_AVAILABLE)
         self.assertTrue(all("path" not in source for source in M3_SOURCE_CONTRACT))
 
     def test_partial_m3_declaration_is_not_accepted_as_complete(self) -> None:
@@ -58,7 +58,7 @@ class M3PreparationTests(unittest.TestCase):
             "path": "fuente_parcial_que_no_debe_ingerirse.pdf",
         }
         with (
-            patch.object(sampling_ingestion_config, "SOURCES", [*SOURCES, partial]),
+            patch.object(sampling_ingestion_config, "SOURCES", [*(s for s in SOURCES if s["jornada"] != "M3"), partial]),
             patch.object(
                 build_sampling_ingestion,
                 "extract_cia_normalized",
@@ -94,6 +94,7 @@ class M3PreparationTests(unittest.TestCase):
                         "jornada": "M3",
                         "path": str(relative),
                         "sampling_date": "2026-10-05",
+                        "drying_started_at": "2026-10-05T16:35",
                         "fuente_metodo": "fuente metodológica real",
                         "uso_modelo": "elegible",
                         "motivo_uso": "fuente M3 compatible",

@@ -64,6 +64,7 @@ from reference_docx_utils import (  # noqa: E402
     sha256_file,
 )
 from quantitative_comparison import format_spanish_number, rounded_direction  # noqa: E402
+from sampling_integration_rules import INTEGRATION_FILENAME, require_acv_promotion_ready
 from scientific_numeric_presentation import (  # noqa: E402
     NumberFormat,
     estimate_with_uncertainty,
@@ -711,9 +712,10 @@ def experimental_campaign_table() -> pd.DataFrame:
 
 def experimental_parameter_table() -> pd.DataFrame:
     """Resultados intermedios esenciales recuperados de la integración vigente."""
+    require_acv_promotion_ready()
 
     integration = pd.read_csv(
-        ROOT / "processed" / "muestreos_integracion_interjornada_provisional.csv",
+        ROOT / "processed" / INTEGRATION_FILENAME,
         encoding="utf-8-sig",
     )
     selected = {
@@ -738,7 +740,7 @@ def experimental_parameter_table() -> pd.DataFrame:
         base = str(source["unidad"])
         if key == ("estiércol precompostado", "N total"):
             base = "% en material acondicionado a 80 °C durante 48 h"
-        value = float(source["valor_integrado_provisional"])
+        value = float(source["valor_integrado"])
         dispersion = source.get("desviacion_estandar_entre_jornadas", "")
         if pd.notna(dispersion) and str(dispersion).strip() and float(dispersion) > 0:
             visible_result = estimate_with_uncertainty(value, float(dispersion))
@@ -4635,6 +4637,7 @@ def validate_document(
 
 
 def main() -> None:
+    require_acv_promotion_ready()
     validate_inputs()
     master_hash_before = sha256_file(MASTER)
     table_count, figure_count, equation_count, reference_count = build_document()

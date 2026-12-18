@@ -3,6 +3,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -16,6 +18,9 @@ from inventory_data_provenance import (  # noqa: E402
     build_provenance_rows,
     build_provenance_summary_rows,
 )
+
+
+pytestmark = pytest.mark.usefixtures("provisional_m1_m2_sources")
 
 
 def rows_by_id() -> dict[str, dict[str, str]]:
@@ -61,7 +66,7 @@ def test_transformations_do_not_become_tertiary_sources() -> None:
         )
 
 
-def test_incomplete_m3_is_absent_from_active_provenance_matrix() -> None:
+def test_m3_is_absent_from_the_provisional_m1_m2_provenance_matrix() -> None:
     text = "\n".join(" | ".join(row.values()) for row in build_provenance_rows())
     assert "M3" not in text
     assert "resultados CIA y LASA muestreo 3" not in text

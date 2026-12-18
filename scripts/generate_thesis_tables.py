@@ -11,6 +11,7 @@ from methodological_traceability import (
     academic_columns as methodological_columns,
     build_detailed_rows as build_methodological_rows,
 )
+from sampling_integration_rules import INTEGRATION_FILENAME, require_acv_promotion_ready
 from quantitative_comparison import dominant
 
 
@@ -182,7 +183,7 @@ def tabla_00_unidad_funcional_y_supuestos() -> Path:
         {"tipo": "supuesto", "nombre": "Fracción de la corriente asignada al sistema de manejo (AWMS)", "valor": awms, "unidad": "adimensional", "descripcion": "AWMS se fija en 1 para la corriente de masa específica que ya fue asignada a cada etapa y a su sistema de manejo.", "fuente": "processed/reactive_n_ledger_parameters.csv; IPCC 2019, ecuación 10.23", "observaciones": "AWMS = 1 se aplica a la corriente de masa ya asignada a cada etapa; no significa que el 100 % del estiércol total de la finca ingrese a esa etapa."},
         {"tipo": "supuesto", "nombre": "Arquitectura híbrida de A2", "valor": "IPCC–EMEP–Komakech", "unidad": "modelo", "descripcion": "IPCC estima CH₄ y N₂O directo; Komakech aporta el proxy experimental aprobado de NH₃; EMEP/EEA aporta los proxies metodológicos aprobados provisionalmente de NO y N₂.", "fuente": "Decisión metodológica del TFG; IPCC 2019; EMEP/EEA 2023; Komakech et al. (2016)", "observaciones": "FracLeachMS efectivo es cero bajo las condiciones operativas modeladas; FracGasMS permanece como benchmark."},
         {"tipo": "supuesto", "nombre": "Fracción de lixiviación específica de A2", "valor": "0", "unidad": "adimensional", "descripcion": "No se modeló una pérdida de N hacia el ambiente por lixiviación durante A2.", "fuente": "processed/ipcc_factores_manejo_overrides_etapa.csv; Vargas Sarmiento (2023); observación directa del investigador", "observaciones": "No modifica el valor genérico de Composting – Passive Windrow."},
-        {"tipo": "advertencia", "nombre": "Unidad de n_ex_pct", "valor": "% N total", "unidad": "porcentaje", "descripcion": "n_ex_pct representa el nitrógeno total integrado en porcentaje, no una masa de N.", "fuente": "processed/muestreos_integracion_interjornada_provisional.csv; processed/acv_parametros_escenario_etapa.csv", "observaciones": "En A2 se conserva como benchmark experimental y no reinicializa el balance productivo."},
+        {"tipo": "advertencia", "nombre": "Unidad de n_ex_pct", "valor": "% N total", "unidad": "porcentaje", "descripcion": "n_ex_pct representa el nitrógeno total integrado en porcentaje, no una masa de N.", "fuente": f"processed/{INTEGRATION_FILENAME}; processed/acv_parametros_escenario_etapa.csv", "observaciones": "En A2 se conserva como benchmark experimental y no reinicializa el balance productivo."},
         {"tipo": "metodo", "nombre": "Caracterización de emisiones y recursos energéticos", "valor": "EF 3.1 e IMN", "unidad": "método de EICV", "descripcion": "Emisiones elementales del manejo y de combustión caracterizadas con EF 3.1; electricidad agregada IMN.", "fuente": "processed/acv_factores_equivalencia.csv; DECISIONES_METODOLOGICAS_TFG.md", "observaciones": "Total climático combinado; sin cadenas de fondo ecoinvent. SimaPro es verificación independiente opcional."},
         {"tipo": "supuesto", "nombre": "Período operativo representativo", "valor": "2026", "unidad": "año de observación", "descripcion": "Patrón observado el 25 de agosto de 2026, anualizado a 365 días; no medición continua anual.", "fuente": "Nota de campo del 25-08-2026", "observaciones": "Consumos conservados; escenarios alternativos."},
         {"tipo": "supuesto", "nombre": "Proxy temporal eléctrico", "valor": "2025", "unidad": "año de factor de consumo", "descripcion": "Último factor de consumo disponible en IMN; no representa actividad ocurrida en 2025.", "fuente": "IMN, portada 16.ª edición 2026; interiores 15a edición / 2025, p. 4", "observaciones": "0,0415 kg CO2-eq/kWh; no usar generación 2024 ni desagregar gases."},
@@ -227,7 +228,8 @@ def tabla_01_etapas_escenarios() -> Path:
 
 
 def tabla_02_caracterizacion_muestras() -> Path:
-    integration = _read_csv("muestreos_integracion_interjornada_provisional.csv")
+    require_acv_promotion_ready()
+    integration = _read_csv(INTEGRATION_FILENAME)
     material_labels = {
         "estiércol fresco": "Estiércol fresco",
         "estiércol precompostado": "Estiércol precompostado",
@@ -246,7 +248,7 @@ def tabla_02_caracterizacion_muestras() -> Path:
     }
     rows: list[dict[str, object]] = []
     for _, row in integration.iterrows():
-        value = row.get("valor_integrado_provisional", "")
+        value = row.get("valor_integrado", "")
         if pd.isna(value) or str(value).strip() == "":
             continue
         material = str(row["material"]).strip()
@@ -263,7 +265,7 @@ def tabla_02_caracterizacion_muestras() -> Path:
             "desviacion_estandar": row.get("desviacion_estandar_entre_jornadas", ""),
             "estado_integracion": row.get("estado_integracion", ""),
             "observaciones": row.get("observacion_metodologica", ""),
-            "fuente_dato": "processed/muestreos_integracion_interjornada_provisional.csv",
+            "fuente_dato": f"processed/{INTEGRATION_FILENAME}",
         })
 
     return _write(pd.DataFrame(rows), "tabla_02_caracterizacion_muestras.csv")
@@ -1031,6 +1033,7 @@ def tablas_academicas_para_word() -> Path:
 
 
 def main() -> None:
+    require_acv_promotion_ready()
     writers = [
         tabla_00_unidad_funcional_y_supuestos,
         tabla_01_etapas_escenarios,

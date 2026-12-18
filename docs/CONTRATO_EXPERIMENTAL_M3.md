@@ -2,13 +2,12 @@
 
 ## Propósito y estado
 
-Este documento especializado prepara la tercera jornada de muestreo (M3) y su
-incorporación al pipeline canónico del TFG. No es un informe de resultados, no
-declara M3 disponible y no sustituye el registro factual de evidencia primaria.
-Mientras no existan y se validen los archivos analíticos reales, la corrida
-científica vigente continúa identificada como **PROVISIONAL M1–M2**.
+El documento conserva el diseño, el checklist histórico y los criterios de
+completitud de M3. La ingestión y la integración experimental definitiva están
+completadas en M3-05. El registro primario documenta los hechos ejecutados y las
+limitaciones. El ACV y el manuscrito corresponden a **PROVISIONAL M1–M2**.
 
-Plan temporal informado para la ejecución:
+Plan temporal original, conservado como referencia del diseño:
 
 - trabajo de campo y entrega a CIA y LASA: lunes 5 de octubre de 2026;
 - trabajo en Bioenergía: lunes 5, martes 6 y miércoles 7 de octubre de 2026.
@@ -305,9 +304,9 @@ reproducibilidad metodológica. Una fotografía de placa es una mejora documenta
 no un requisito artificial para calcular humedad, materia seca, cenizas o
 sólidos volátiles si las masas y condiciones experimentales están completas.
 
-## Archivos reales esperados después de M3
+## Fuentes experimentales de M3
 
-Sin anticipar nombres finales, la configuración canónica espera cinco fuentes
+La configuración canónica declara cinco fuentes
 lógicas reales:
 
 1. un informe LASA de N total del estiércol fresco;
@@ -320,12 +319,11 @@ Si CIA entrega un solo archivo que combine varios materiales, no se debe
 duplicar ni renombrar artificialmente. Se deberá adaptar y probar el extractor
 para la estructura real antes de declarar completa la jornada.
 
-Los cinco archivos originales existen en
-`Academic_documents/resultados CIA y LASA muestreo 3/`. Su disponibilidad física
-permite probar los extractores directamente, pero M3 sigue sin declarar en
-`scripts/sampling_ingestion_config.py`. La extracción técnica completa requiere
-revisión de calidad, trazabilidad y elegibilidad científica antes de autorizar
-la declaración, integración y activación productiva.
+Los cinco archivos originales están en
+`Academic_documents/resultados CIA y LASA muestreo 3/` y se declaran en
+`scripts/sampling_ingestion_config.py`. El estado de la declaración es
+`completa`. La ingestión de LASA usa el original público con la corrección
+estructurada aprobada para v2.
 
 El extractor reconoce `PR-3-n` y el informe LASA `043-26 B`. Conserva las nueve
 réplicas LASA, distingue las medianas de las observaciones y marca la notación
@@ -355,7 +353,7 @@ conservación en desecador entre las muestras ya secas y la pesada; no al secado
 Se conserva el procedimiento de 105 °C/16 h y 575 °C/4 h, confirmado
 retrospectivamente sin registro instrumental continuo ni masa constante.
 El enlace físico y las campañas líquidas se confirmaron en el registro primario.
-La declaración de fuentes y la activación se reservan para M3-05.
+La declaración y la integración experimental se ejecutaron en M3-05.
 
 La configuración distingue tres estados de declaración:
 
@@ -375,7 +373,7 @@ La configuración distingue tres estados de declaración:
 | Archivos → configuración | `scripts/sampling_ingestion_config.py` | Ruta, jornada, material, laboratorio, método, uso | Cinco fuentes lógicas M3 | Ingestión |
 | Configuración → observaciones | `scripts/build_sampling_ingestion.py`, extractores en `extract_analysis_results.py` y `compute_sample_parameters.py` | Observación primaria, valor, unidad, base, fuente | Una fila por resultado o réplica recuperable | `processed/muestreos_observaciones_normalizadas.csv` |
 | Observaciones → resumen intrajornada | `summarize_intrajornada` | Promedio por muestra y luego promedio de jornada | Una fila por jornada/material/variable/método/uso | `processed/muestreos_resumen_intrajornada.csv` |
-| Resumen → integración interjornada | `scripts/build_sampling_integration.py`, reglas en `sampling_integration_rules.py` | Promedios de jornada y estado de integración | Una fila por material/variable | `processed/muestreos_integracion_interjornada_provisional.csv` |
+| Resumen → integración interjornada | `scripts/build_sampling_integration.py`, reglas en `sampling_integration_rules.py` | Promedios de jornada y estado de integración | Una fila por material/variable | `processed/muestreos_integracion_interjornada.csv` |
 | Resumen → transformación de masa | `build_mass_transformation_rows` | Materia seca, cenizas, retención y razón de masa | Un factor por jornada y una integración | `processed/muestreos_transformacion_masa_interjornada.csv` |
 | Integración → parámetros activos | `scripts/generate_acv_parametros_escenario_etapa.py` | N total, sólidos volátiles y materia seca | Seis etapas A1–A4/B1–B2 | `processed/acv_parametros_escenario_etapa.csv` |
 | Transformación → masas | `scripts/compute_masa_etapas_escenarios.py` | Razón fresco/precompostado y masas anuales | Seis etapas | `processed/masa_total_escenario_etapa.csv` |
@@ -387,14 +385,14 @@ La configuración distingue tres estados de declaración:
 | Pipeline → documentos | Generadores de metodología, resultados y conclusiones | Texto, tablas, figuras y apéndices | Tres documentos | Ensamblador integral |
 | Documentos → integral | `scripts/generate_integral_tfg_docx.py` | TFG integral | Un documento | Validación transversal |
 
-## Integración estadística futura
+## Integración estadística definitiva
 
 - Sólidos: N total, humedad, materia seca, cenizas y sólidos volátiles se
-  integrarán como media aritmética de los promedios de M1, M2 y M3, con igual
+  integran como media aritmética de los promedios de M1, M2 y M3, con igual
   peso temporal por jornada y solo si los métodos son compatibles.
 - Réplicas analíticas → muestra compuesta → promedio de jornada → integración
   entre jornadas. Las réplicas nunca reciben peso de jornada.
-- N líquido: aguas verdes y purines se integrarán con M2 y M3 Kjeldahl, con
+- N líquido: aguas verdes y purines se integran con M2 y M3 Kjeldahl, con
   igual peso temporal. M1 permanece excluida porque corresponde a especiación.
 - Transformación fresco→precompostado: se calcula primero el factor de M3 usando
   los promedios de materia seca y cenizas de ambos sólidos; después se promedian
@@ -405,27 +403,13 @@ La configuración distingue tres estados de declaración:
   de Bioenergía únicamente en el benchmark autorizado de A2.
 - Carbono, relación C/N y densidad permanecen descriptivos y no alimentan el ACV.
 
-M3 modificará potencialmente N total, sólidos volátiles y materia seca promovidos
-a A1/A2/A3/A4/B1/B2; el factor de masa de A2; el N y TAN de entrada y propagados;
-emisiones; impactos; tablas; gráficos y documentos. El N medido del precompostado
-seguirá siendo benchmark y no reinicializará el ledger de A2.
-
-## Secuencia futura de incorporación
-
-Ejecutar únicamente después de recibir y verificar las cinco fuentes reales:
+## Reproducción experimental
 
 ```powershell
 .venv\Scripts\python.exe scripts\build_sampling_ingestion.py
 .venv\Scripts\python.exe scripts\validate_sampling_ingestion.py
 .venv\Scripts\python.exe scripts\build_sampling_integration.py
 .venv\Scripts\python.exe scripts\validate_sampling_integration.py
-.venv\Scripts\python.exe ACV_orquestador.py
-.venv\Scripts\python.exe scripts\generate_thesis_tables.py
-.venv\Scripts\python.exe scripts\generate_thesis_graphics.py
-.venv\Scripts\python.exe scripts\generate_methodology_docx.py
-.venv\Scripts\python.exe scripts\generate_results_docx.py
-.venv\Scripts\python.exe scripts\generate_conclusions_docx.py
-.venv\Scripts\python.exe scripts\generate_integral_tfg_docx.py
 ```
 
 Antes de la corrida final se deberá adaptar la validación transversal que hoy
@@ -477,9 +461,6 @@ explicarse por las observaciones M3 y propagarse coherentemente de inicio a fin.
 
 Permanecen bloqueados:
 
-- activación estadística de M3;
-- integración final M1+M2+M3 y M2+M3 para líquidos;
-- estimadores experimentales finales y transformación de masa final;
 - promoción de parámetros y masas definitivas;
 - ACV, emisiones e impactos definitivos;
 - tablas y gráficos finales;

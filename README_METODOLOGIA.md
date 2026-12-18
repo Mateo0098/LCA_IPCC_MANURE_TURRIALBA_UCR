@@ -101,7 +101,7 @@ vigentes al ACV.
 
 ### Capa multijornada activa
 
-La ingestión de las jornadas reales declaradas —actualmente M1 y M2— se ejecuta con:
+La ingestión de las jornadas reales declaradas  M1, M2 y M3 se ejecuta con:
 
 ```powershell
 .venv\Scripts\python.exe scripts\build_sampling_ingestion.py
@@ -109,21 +109,18 @@ La ingestión de las jornadas reales declaradas —actualmente M1 y M2— se eje
 ```
 
 La configuración explícita está en `scripts/sampling_ingestion_config.py`.
-Esta configuración conserva el contrato de cinco fuentes lógicas futuras de M3
-sin declarar rutas ficticias. Distingue `no_disponible`, `declarada_incompleta`
-y `completa`; una M3 parcial bloquea la ingestión. El diseño experimental y el
-checklist de ejecución están en `docs/CONTRATO_EXPERIMENTAL_M3.md`.
+El estado de M3 es `completa`. La ingestión exige las cinco fuentes reales
+declaradas, con sus metadatos compatibles. El diseño y los criterios de
+completitud se conservan en `docs/CONTRATO_EXPERIMENTAL_M3.md`.
 
-Los extractores admiten comprobaciones técnicas directas de los originales M3,
-que continúa sin declarar en la configuración productiva. LASA distingue
-`043-26 B` de `043-26`, recupera las nueve réplicas y conserva las medianas como
-metadatos. La revisión `043-26 B v2` se identifica íntegramente y resuelve las
-dos incidencias del informe inicial sin cambiar sus nueve resultados. La
-evidencia restringida y las aclaraciones CIA/LASA tienen hashes y síntesis en
-el registro de evidencia primaria, con originales excluidos de Git.
-CIA admite `PR-3-n`, conserva los decimales almacenados y describe la
-densidad como reportada. Recepción, análisis y emisión ocupan campos distintos;
-la fecha analítica CIA queda vacía cuando el informe carece de ella.
+LASA distingue `043-26 B` de `043-26` y conserva las nueve determinaciones
+individuales de M3. El informe público y la corrección estructurada reproducen
+`043-26 B v2`. CIA conserva los identificadores de muestra y de informe, los
+valores internos del Excel y la densidad descriptiva. Las fechas de muestreo,
+recepción, análisis, emisión y revisión documental se registran por separado.
+En los sólidos M3 se documenta el inicio del secado y se conserva vacía la
+fecha de campo. Las fechas de campo de aguas verdes y purines son 05/10/2026 y
+12/10/2026, respectivamente.
 
 La gravimetría utiliza masas primarias y marca el orden físico imposible y las
 porciones incineradas que exceden la masa seca disponible de la réplica. Los
@@ -144,7 +141,7 @@ La ingestión canónica solicita la revisión documental LASA M3 v2 desde el
 original público y ese JSON. La extracción directa sin `revision_documental`
 conserva el modo original para revisar antecedentes. Los tests cotejan la
 corrección con v2 local cuando está disponible y prueban la lectura pública
-independientemente de la custodia restringida. M3 continúa sin activar.
+independientemente de la custodia restringida.
 
 Esta capa genera:
 
@@ -163,19 +160,19 @@ para estiércol fresco y CIA para precompostado. Por ello, «dos muestras M1»
 significa dos por fuente y flujo analítico, no dos muestras físicas totales por
 material. En M2 hubo tres muestras compuestas por sólido, Bioenergía efectuó tres
 réplicas gravimétricas por muestra y el remanente de esas mismas muestras se
-envió a LASA o CIA. La integración multijornada vigente alimenta los parámetros
-activos del ACV; las tablas históricas no sustituyen esta ruta.
+envió a LASA o CIA. M3 conserva el mismo diseño físico compartido. La integración
+definitiva está disponible para M3-06 y el ACV activo conserva los parámetros M1–M2.
 
 Para N de aguas verdes y purines, M1 conserva por separado la especiación de N
-amoniacal, N nítrico y N ureico con uso `solo_trazabilidad`. M2 conserva N total
-con método `Kjeldahl` y uso `elegible`. La asignación de M2 se fundamenta en la
+amoniacal, N nítrico y N ureico con uso `solo_trazabilidad`. M2 y M3 aportan N total
+con método `Kjeldahl` y uso `elegible`. La asignación se fundamenta en la
 metodología oficial CIA suministrada por el investigador: digestión húmeda de
 10 g de abono líquido con H2SO4 mediante Kjeldahl, volumen final de 250 mL y
-determinación colorimétrica con FIA. La elegibilidad de M2 permite el contraste
+determinación colorimétrica con FIA. La media M2–M3 se destina al contraste
 experimental, pero no reinicializa el N total ni el TAN propagados por el ledger
 en A4/B2.
 
-Para N y C del estiércol precompostado, los reportes CIA 97600 y 100751 se
+Para N y C del estiércol precompostado, los reportes CIA 97600, 100751 y 101875 se
 documentan con el método `Dumas (combustión seca)`, conforme a la metodología
 oficial CIA suministrada por el investigador: secado a 80 °C durante 48 h, molienda, criba
 de 1 mm, pesada aproximada de 80–100 mg y análisis en un autoanalizador
@@ -190,7 +187,7 @@ la coincidencia entre el benchmark y el N propagado. El carbono y la relación
 C/N permanecen como caracterización descriptiva, sin conversión húmeda ni uso
 productivo en el ACV.
 
-Para N líquido M2, se conservan todos los decimales almacenados por el equipo
+Para N líquido M2 y M3, se conservan todos los decimales almacenados por el equipo
 en los archivos CIA y se calculan los resúmenes antes de cualquier formato de
 presentación. El CIA reporta el resultado hasta el segundo decimal; los
 decimales adicionales no se interpretan como mayor precisión analítica formal.
@@ -528,24 +525,14 @@ ejecuta ingestión ni integración estadística.
 .venv\Scripts\python.exe scripts\validate_sampling_ingestion.py
 .venv\Scripts\python.exe scripts\build_sampling_integration.py
 .venv\Scripts\python.exe scripts\validate_sampling_integration.py
-.venv\Scripts\python.exe ACV_orquestador.py
-.venv\Scripts\python.exe scripts\generate_acv_sensitivity.py
-.venv\Scripts\python.exe scripts\generate_thesis_tables.py
-.venv\Scripts\python.exe scripts\generate_thesis_graphics.py
-.venv\Scripts\python.exe scripts\generate_methodology_docx.py
-.venv\Scripts\python.exe scripts\generate_results_docx.py
-.venv\Scripts\python.exe scripts\generate_conclusions_docx.py
-.venv\Scripts\python.exe scripts\generate_integral_tfg_docx.py
-.venv\Scripts\python.exe scripts\validate_provisional_m1_m2_outputs.py
 ```
 
-Las tablas M1 `CIA_samples_table*` y `volatile_solids_*`, y la ejecución aislada
-de `compute_sample_parameters.py`, se conservan para trazabilidad histórica;
-no sustituyen las salidas multijornada vigentes. El orquestador solo puede
-ejecutarse de forma abreviada si la ingestión y la integración activas ya
-corresponden a los datos actuales y superaron sus validadores. Ante duda se
-ejecuta la secuencia completa. Las tablas, figuras y documentos deben proceder
-de la misma corrida validada.
+La integración produce `processed/muestreos_integracion_interjornada.csv` y
+`processed/muestreos_transformacion_masa_interjornada.csv`. Los sólidos y el
+factor integran M1–M3 con peso temporal uniforme. Cada factor usa la materia
+seca y las cenizas de su jornada. La pérdida integrada se deriva del factor
+integrado. La promoción y la corrida posterior quedan pendientes para M3-06.
+Las tablas históricas de M1 se conservan como trazabilidad de su jornada.
 
 ## Observaciones metodologicas pendientes
 
