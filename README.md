@@ -42,10 +42,11 @@ sólidos y la transformación de masa integran M1, M2 y M3, mientras que el
 nitrógeno total de aguas verdes y purines integra M2 y M3 por Kjeldahl. Cada
 jornada elegible recibe igual peso.
 
-La corrida del ACV y el manuscrito corresponden a **PROVISIONAL M1–M2**. La
-promoción y regeneración conjunta del ACV quedan pendientes para M3-06. La
-actualización del manuscrito depende de los resultados y la validación cruzada
-de la nueva corrida.
+M3-06 promovió los estimadores definitivos y regeneró el inventario y los
+impactos. La sensibilidad, las tablas y figuras académicas y el manuscrito
+conservan la corrida **PROVISIONAL M1–M2** y requieren actualización. La
+verificación externa de las cantidades M3 en SimaPro también está pendiente.
+El estado de revisión y dependencias se mantiene en `docs/PLAN_CIERRE_TFG.md`.
 
 En M1, cada sólido tuvo dos muestras compuestas de Bioenergía y otras dos
 muestras independientes del laboratorio externo. En M2, tres muestras por
@@ -95,10 +96,21 @@ La capa experimental activa se reproduce con estos comandos:
 .venv\Scripts\python.exe scripts\validate_sampling_integration.py
 ```
 
-La corrida posterior sigue el orden ACV, tablas, gráficos, documentos y
-validación cruzada. Durante M3-05, la promoción de parámetros y masas y las
-entradas que combinan la nueva integración con productos provisionales se
-bloquean con un mensaje de continuidad hacia M3-06.
+Para reproducir y comprobar la corrida científica sin regenerar figuras:
+
+```powershell
+.venv\Scripts\python.exe ACV_orquestador.py --sin-graficos
+.venv\Scripts\python.exe scripts\validate_acv_outputs.py
+```
+
+La promoción exige la declaración completa de las jornadas y comprueba el
+contenido de las fuentes mediante extracción canónica de solo lectura. Los
+estimadores publicados deben corresponder a los resúmenes intrajornada vigentes.
+El validador transversal comprueba parámetros, masas, N/TAN, emisiones, EF 3.1,
+inventario operativo, inventario elemental y el contraste bibliográfico de A2.
+Las pruebas académicas conservan controles de texto y gráficos sobre productos
+de una misma corrida. La plantilla Word provisional rechaza los insumos M3
+hasta su adecuación académica.
 
 La presentación numérica de prosa, tablas y figuras se centraliza en
 `scripts/scientific_numeric_presentation.py`. Los cálculos y archivos canónicos
@@ -111,10 +123,10 @@ genera `processed/acv_parametros_escenario_etapa.csv`, calcula las masas,
 anualiza recursos y genera masas de combustión con IMN, construye `processed/reactive_n_ledger.csv`, inicializa el resumen de emisiones,
 ejecuta A1–B2, valida la presencia de las
 seis etapas, calcula impactos, genera el contraste bibliográfico derivado de A2
-y ejecuta el postproceso gráfico existente. El contraste no modifica el
-inventario ni los impactos oficiales. No
-ejecuta la ingestión, la integración estadística, los generadores académicos ni
-la validación cruzada final.
+y, cuando se ejecuta sin `--sin-graficos`, genera gráficos exploratorios en
+`graphics_results/`. El contraste bibliográfico se deriva del inventario
+oficial. El orquestador no escribe productos de ingestión o integración y no
+ejecuta la sensibilidad, los generadores académicos ni la verificación externa.
 
 ## Fronteras activas
 
@@ -175,7 +187,7 @@ sin modificar el pipeline científico:
 .venv\Scripts\python.exe scripts\validate_simapro_session_evidence.py outputs\qa_qc_simapro_ef31\evidencia_sesion_2026-10-07
 ```
 
-El generador deriva casos unitarios y cantidades **PROVISIONAL M1–M2** desde las
+El generador deriva casos unitarios y cantidades de la corrida M3 desde las
 fuentes activas, comprueba sus subtotales contra los impactos canónicos y excluye
 la electricidad IMN agregada. No ejecuta SimaPro, no inspecciona evidencia
 histórica ni reimporta resultados de la visita presencial. La evidencia fechada
@@ -211,7 +223,7 @@ generada se consulta en `auditoria_integracion_estadistica_interjornada.md`.
 - `outputs/documentos_tfg/conclusiones_desarrolladas_tfg.docx`
 - `outputs/documentos_tfg/TFG_ACV_Estiercol_INTEGRAL_PROVISIONAL_M1_M2.docx`
 - `outputs/documentos_tfg/reporte_validacion_documento_integral.md`
-- `outputs/documentos_tfg/reporte_validacion_provisional_m1_m2.md`
+- `outputs/documentos_tfg/reporte_validacion_provisional_m1_m2.md` (registro histórico del manuscrito provisional)
 
 Los archivos generados son productos regenerables del pipeline vigente. Las
 tablas históricas `CIA_samples_table*` y `volatile_solids_*` pueden conservarse

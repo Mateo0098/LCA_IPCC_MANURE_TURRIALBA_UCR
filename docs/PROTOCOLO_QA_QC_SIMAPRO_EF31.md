@@ -7,7 +7,7 @@ Environmental Footprint 3.1 aplicada por Python a los flujos elementales del
 inventario del TFG. La sesión presencial correspondiente a la corrida
 **PROVISIONAL M1–M2** se ejecutó el 2026-10-07 y su evidencia quedó integrada
 en `outputs/qa_qc_simapro_ef31/evidencia_sesion_2026-10-07/`. La comprobación
-deberá repetirse después de regenerar y validar el ACV con la integración experimental M3.
+para la corrida M3 regenerada está pendiente de ejecución presencial.
 
 Python continúa siendo la fuente de verdad del inventario, la caracterización,
 la agregación, la normalización y los resultados canónicos. SimaPro no sustituye
@@ -30,11 +30,10 @@ Quedan fuera del contraste:
 - la reconstrucción de los escenarios A/B o de las etapas A1–A4/B1–B2 como
   procesos SimaPro;
 - la normalización por unidad funcional, que permanece bajo responsabilidad del
-  pipeline Python;
-- los estimadores de M3, cuya promoción al ACV está pendiente.
+  pipeline Python.
 
-La comparación vigente corresponde exclusivamente a la corrida **PROVISIONAL
-M1–M2**.
+La última comparación ejecutada corresponde a **PROVISIONAL M1–M2**. Los
+insumos de la nueva comparación se preparan con el inventario regenerado con M3.
 
 ## Fuentes y artefactos reproducibles
 
@@ -43,9 +42,9 @@ M1–M2**.
 
 - `casos_unitarios_python_ef31.csv`: un caso de 1 kg por cada combinación activa
   flujo–compartimento–categoría;
-- `inventario_provisional_m1_m2_para_simapro.csv`: cantidades elementales reales
+- `inventario_m3_para_simapro.csv`: cantidades elementales reales de la corrida M3
   por escenario, etapa, origen y categoría, sin electricidad IMN;
-- `resumen_python_provisional_m1_m2_ef31.csv`: subtotales EF 3.1 esperados por
+- `resumen_python_m3_ef31.csv`: subtotales EF 3.1 esperados por
   escenario y categoría;
 - `plantilla_registro_presencial_simapro.csv`: campos en blanco para documentar
   la visita;

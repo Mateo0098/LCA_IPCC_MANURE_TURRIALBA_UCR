@@ -11,7 +11,8 @@ from methodological_traceability import (
     academic_columns as methodological_columns,
     build_detailed_rows as build_methodological_rows,
 )
-from sampling_integration_rules import INTEGRATION_FILENAME, require_acv_promotion_ready
+from acv_experimental_inputs import require_acv_promotion_ready
+from sampling_integration_rules import INTEGRATION_FILENAME
 from quantitative_comparison import dominant
 
 
@@ -178,7 +179,7 @@ def tabla_00_unidad_funcional_y_supuestos() -> Path:
     rows = [
         {"tipo": "unidad_funcional", "nombre": "Unidad funcional", "valor": "1", "unidad": "kg de estiércol fresco", "descripcion": "Un kilogramo de estiércol fresco manejado; el flujo anual común solo define la escala operacional.", "fuente": "Propuesta de TFG", "observaciones": "Base funcional para la comparación de los escenarios A y B."},
         {"tipo": "supuesto", "nombre": "Equivalencia agua-masa", "valor": "1", "unidad": "kg/L", "descripcion": "El modelo trata 1 L de agua como 1 kg equivalente para construir masa_total_kg_eq.", "fuente": "scripts/compute_masa_etapas_escenarios.py; processed/masa_total_escenario_etapa.csv", "observaciones": "Supuesto necesario para combinar agua_l y boniga_kg."},
-        {"tipo": "supuesto", "nombre": "Razón de masa A1→A2 mediante cenizas", "valor": "aplicado", "unidad": "adimensional", "descripcion": "La razón de masa húmeda entre el estiércol fresco que entra en A1 y el material precompostado que ingresa a A2 se infiere mediante materia seca y cenizas bajo el supuesto de conservación de cenizas.", "fuente": "Integración provisional M1–M2 de materia seca y cenizas", "observaciones": "La masa de A2 es inferida y el complemento respecto a A1 no constituye una pérdida física medida ni un balance cerrado de agua o sólidos."},
+        {"tipo": "supuesto", "nombre": "Razón de masa A1→A2 mediante cenizas", "valor": "aplicado", "unidad": "adimensional", "descripcion": "La razón de masa húmeda entre el estiércol fresco que entra en A1 y el material precompostado que ingresa a A2 se infiere mediante materia seca y cenizas bajo el supuesto de conservación de cenizas.", "fuente": "Integración M1–M3 de materia seca y cenizas", "observaciones": "La masa de A2 es inferida y el complemento respecto a A1 no constituye una pérdida física medida ni un balance cerrado de agua o sólidos."},
         {"tipo": "supuesto", "nombre": "Asignacion de sistemas IPCC por etapa", "valor": "aplicado", "unidad": "adimensional", "descripcion": "Cada escenario/etapa se asigna a un sistema de manejo de estiercol IPCC.", "fuente": "processed/ipcc_sistema_manejo_por_etapa.csv", "observaciones": "Debe justificarse por etapa."},
         {"tipo": "supuesto", "nombre": "Fracción de la corriente asignada al sistema de manejo (AWMS)", "valor": awms, "unidad": "adimensional", "descripcion": "AWMS se fija en 1 para la corriente de masa específica que ya fue asignada a cada etapa y a su sistema de manejo.", "fuente": "processed/reactive_n_ledger_parameters.csv; IPCC 2019, ecuación 10.23", "observaciones": "AWMS = 1 se aplica a la corriente de masa ya asignada a cada etapa; no significa que el 100 % del estiércol total de la finca ingrese a esa etapa."},
         {"tipo": "supuesto", "nombre": "Arquitectura híbrida de A2", "valor": "IPCC–EMEP–Komakech", "unidad": "modelo", "descripcion": "IPCC estima CH₄ y N₂O directo; Komakech aporta el proxy experimental aprobado de NH₃; EMEP/EEA aporta los proxies metodológicos aprobados provisionalmente de NO y N₂.", "fuente": "Decisión metodológica del TFG; IPCC 2019; EMEP/EEA 2023; Komakech et al. (2016)", "observaciones": "FracLeachMS efectivo es cero bajo las condiciones operativas modeladas; FracGasMS permanece como benchmark."},
@@ -1033,7 +1034,9 @@ def tablas_academicas_para_word() -> Path:
 
 
 def main() -> None:
-    require_acv_promotion_ready()
+    from validate_acv_outputs import main as validate_current_acv
+
+    validate_current_acv()
     writers = [
         tabla_00_unidad_funcional_y_supuestos,
         tabla_01_etapas_escenarios,

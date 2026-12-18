@@ -8,8 +8,10 @@ genera una vista por familias para los documentos académicos.
 from __future__ import annotations
 
 import csv
-from sampling_integration_rules import INTEGRATION_FILENAME, require_acv_promotion_ready
 from pathlib import Path
+
+from acv_experimental_inputs import require_acv_promotion_ready
+from sampling_integration_rules import INTEGRATION_FILENAME
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,7 +114,6 @@ def _read_csv(path: Path) -> list[dict[str, str]]:
 
 
 def _require_sources() -> None:
-    require_acv_promotion_ready()
     missing = [path.relative_to(ROOT).as_posix() for path in ACTIVE_SOURCES.values() if not path.exists()]
     if missing:
         raise FileNotFoundError("Faltan fuentes vigentes de procedencia:\n" + "\n".join(missing))
@@ -133,7 +134,10 @@ def _scope(rows: list[dict[str, str]], column: str = "alcance") -> str:
 def build_provenance_rows() -> list[dict[str, str]]:
     """Construye la matriz por familias desde las fuentes estructuradas vigentes."""
 
+    from validate_acv_outputs import validate_promoted_inputs
+
     _require_sources()
+    validate_promoted_inputs(*require_acv_promotion_ready())
     integration = _read_csv(ACTIVE_SOURCES["integration"])
     transformations = _read_csv(ACTIVE_SOURCES["mass_transformation"])
     active_parameters = _read_csv(ACTIVE_SOURCES["active_parameters"])
@@ -169,7 +173,7 @@ def build_provenance_rows() -> list[dict[str, str]]:
             "id_familia": "experimental_characterization",
             "variable_o_familia": "Caracterización fisicoquímica de los materiales del estudio",
             "etapas": "A1, A2, A3, A4, B1 y B2",
-            "valor_o_tipo_informacion": f"{len(experimental_variables)} variables integradas en {len(experimental_materials)} tipos de material; corrida M1–M2",
+            "valor_o_tipo_informacion": f"{len(experimental_variables)} variables integradas en {len(experimental_materials)} tipos de material; integración experimental definitiva",
             "procedencia_academica": "Primaria",
             "subtipo_procedencia": "Medición experimental del TFG y servicio analítico externo sobre sus muestras",
             "tratamiento_tfg": "Medido; resumido por muestra y jornada; integrado estadísticamente cuando es compatible",
@@ -250,7 +254,7 @@ def build_provenance_rows() -> list[dict[str, str]]:
             "procedencia_academica": "Primaria",
             "subtipo_procedencia": "Derivación a partir de mediciones experimentales del TFG",
             "tratamiento_tfg": "Calculado por jornada e integrado estadísticamente",
-            "fuente_concreta": "Materia seca y cenizas determinadas en el Laboratorio de Bioenergía durante M1 y M2",
+            "fuente_concreta": "Materia seca y cenizas determinadas en el Laboratorio de Bioenergía durante M1, M2 y M3",
             "uso_metodologico": "Conversión de masa húmeda entre A1 y A2",
         },
         {
@@ -317,7 +321,7 @@ def build_provenance_rows() -> list[dict[str, str]]:
             "subtipo_procedencia": "Procedencia heredada y separable de componentes primarios y secundarios; no constituye una tercera clase de fuente",
             "tratamiento_tfg": "Calculado o derivado",
             "fuente_concreta": "Caracterización y registros primarios, junto con publicaciones y bases bibliográficas secundarias, conservados en sus familias de origen",
-            "uso_metodologico": "Datos de actividad del inventario por etapa; la futura matriz metodológica A1–B2 aportará trazabilidad más fina",
+            "uso_metodologico": "Datos de actividad del inventario por etapa; la matriz metodológica A1–B2 documenta la trazabilidad por etapa",
         },
         {
             "id_familia": "propagated_nitrogen",
@@ -327,8 +331,8 @@ def build_provenance_rows() -> list[dict[str, str]]:
             "procedencia_academica": "Mixta: primaria y secundaria",
             "subtipo_procedencia": "Procedencia heredada y separable de caracterización primaria y factores metodológicos secundarios; no constituye una tercera clase de fuente",
             "tratamiento_tfg": "Calculado y propagado entre etapas",
-            "fuente_concreta": "Integración experimental M1–M2 (primaria) y factores IPCC, EMEP/EEA o de literatura (secundarios), conservados por componente",
-            "uso_metodologico": "Cierre secuencial de nitrógeno y estimación de emisiones; la futura matriz metodológica A1–B2 aportará trazabilidad más fina",
+            "fuente_concreta": "N fresco integrado de M1 a M3 (primario) y factores IPCC, EMEP/EEA o de literatura (secundarios), conservados por componente",
+            "uso_metodologico": "Cierre secuencial de nitrógeno y estimación de emisiones; la matriz metodológica A1–B2 documenta la trazabilidad por etapa",
         },
     ]
     validate_provenance_rows(rows)
@@ -342,22 +346,11 @@ def validate_provenance_rows(rows: list[dict[str, str]]) -> None:
     assert ids == EXPECTED_FAMILY_IDS, f"Cobertura de familias inesperada: {sorted(ids ^ EXPECTED_FAMILY_IDS)}"
     assert all(row["procedencia_academica"] in ACADEMIC_PROVENANCE for row in rows)
     assert all(row["fuente_concreta"].strip() for row in rows)
-    assert not any("M3" in " ".join(row.values()) for row in rows), "M3 no puede integrar la matriz activa"
     assert not any(
         row["procedencia_academica"] == "Terciaria"
         and any(token in row["tratamiento_tfg"].casefold() for token in ("calculado", "derivado", "integrado", "propagado"))
         for row in rows
     ), "Un tratamiento derivado no puede reclasificarse como fuente terciaria"
-
-    integration = _read_csv(ACTIVE_SOURCES["integration"])
-    for row in integration:
-        eligible = {item for item in row["jornadas_elegibles"].split(";") if item}
-        assert eligible <= {"M1", "M2"}, f"La integración activa contiene una jornada no autorizada: {eligible}"
-        assert row["estado_integracion"] in {
-            "provisional_M1_M2",
-            "provisional_M2_pendiente_M3",
-            "solo_caracterizacion",
-        }
 
     evidence = ACTIVE_SOURCES["primary_evidence"].read_text(encoding="utf-8")
     for phrase in (

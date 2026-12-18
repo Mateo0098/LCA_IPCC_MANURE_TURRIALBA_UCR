@@ -146,16 +146,17 @@ class ReactiveNLedgerTests(unittest.TestCase):
         for key in ("A3", "B1"):
             self.assertEqual(
                 self.m[key].derived_reference_kind,
-                "escenario_teorico_dilucion_liquida_m2",
+                "escenario_teorico_dilucion_liquida_integrada",
             )
             self.assertIn("no es una descarga", self.m[key].derived_reference_basis)
 
     def test_liquid_concentration_comparison_is_explicitly_diagnostic(self):
         for item in MODULE.concentration_comparison(self.applications):
-            self.assertIn("M2", item["measured_basis"])
+            self.assertIn("M2 y M3", item["measured_basis"])
             self.assertIn("masa anual teórica", item["modelled_basis"])
             self.assertIn("no valida factores EMEP/EEA", item["interpretation"])
-            self.assertNotIn("experimental_n_pct", item)
+            self.assertIn("experimental_n_pct", item)
+            self.assertNotIn("measured_m2_n_pct", item)
 
     def test_formulation_comparison_does_not_call_reference_actual(self):
         rows = MODULE.climate_comparison(
@@ -260,16 +261,6 @@ class ReactiveNLedgerTests(unittest.TestCase):
             modified[parameter] *= 1.1
             with patch.object(MODULE, "load_inputs", return_value=(modified, chemistry, masses)):
                 self.assertAlmostEqual(MODULE._annual_ch4("A", 3), baseline * 1.1)
-
-    def test_management_ch4_results_remain_at_the_approved_baseline(self):
-        expected = {
-            ("A", 1): 8.116596082143149,
-            ("A", 2): 4.631411857864032,
-            ("A", 3): 61.62330176144752,
-            ("B", 1): 184.99556221002342,
-        }
-        for key, value in expected.items():
-            self.assertAlmostEqual(MODULE._annual_ch4(*key), value)
 
     def test_a2_starts_at_exact_a1_output(self):
         self.assertEqual(self.m["A2"].n_total_in_kg, self.m["A1"].n_total_out_kg)

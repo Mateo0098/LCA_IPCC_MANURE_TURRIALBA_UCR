@@ -7,7 +7,8 @@ import math
 from pathlib import Path
 from typing import Dict, List
 
-from sampling_integration_rules import INTEGRATION_FILENAME, RULES_BY_KEY, require_acv_promotion_ready
+from acv_experimental_inputs import require_acv_promotion_ready
+from sampling_integration_rules import INTEGRATION_FILENAME, RULES_BY_KEY
 
 
 STAGE_MATERIALS = [
@@ -84,8 +85,8 @@ def require_value(indexed: Dict[tuple[str, str], Dict[str, str]], material: str,
     if raw == "":
         raise ValueError(f"Valor integrado vacío para {key}")
     value = float(raw)
-    if not math.isfinite(value):
-        raise ValueError(f"Valor integrado no finito para {key}: {raw}")
+    if not math.isfinite(value) or not 0 <= value <= 100:
+        raise ValueError(f"Porcentaje integrado inválido para {key}: {raw}")
     return row
 
 

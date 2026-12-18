@@ -123,7 +123,7 @@ def _canonical_flow(row: pd.Series) -> tuple[str, str]:
     return management[species], "manejo del estiércol"
 
 
-def build_provisional_inventory() -> pd.DataFrame:
+def build_current_inventory() -> pd.DataFrame:
     foreground = pd.read_csv(FOREGROUND_PATH)
     direct = foreground[
         foreground["tipo_flujo"].eq("emisión directa")
@@ -181,7 +181,7 @@ def build_provisional_inventory() -> pd.DataFrame:
         raise ValueError(f"Emisiones sin factor EF 3.1: {missing.to_dict('records')}")
     merged["resultado_python_esperado"] = merged["cantidad_elemental"] * merged["factor_python"]
     merged["unidad_resultado"] = merged["categoria_ef31"].map(RESULT_UNITS)
-    merged["corrida_python"] = "PROVISIONAL M1–M2"
+    merged["corrida_python"] = "definitiva con M3"
     merged["incluir_en_simapro"] = "Sí"
     merged["electricidad_imn_excluida"] = "Sí; es un resultado agregado, no un flujo elemental"
     merged["procesos_fondo_excluidos"] = "Sí; no se modelan electricidad ni diésel de fondo"
@@ -232,7 +232,7 @@ def build_summary(inventory: pd.DataFrame) -> pd.DataFrame:
         .sum()
         .sort_values(["escenario", "categoria_ef31"])
     )
-    summary["corrida_python"] = "PROVISIONAL M1–M2"
+    summary["corrida_python"] = "definitiva con M3"
     summary["alcance"] = "Solo caracterización EF 3.1 de flujos elementales; electricidad IMN excluida"
     summary["resultado_simapro_observado"] = ""
     summary["diferencia_absoluta"] = ""
@@ -325,15 +325,15 @@ def _write_manifest(unit_cases: pd.DataFrame, inventory: pd.DataFrame, summary: 
     lines = [
         "# Manifiesto de insumos QA/QC Python–SimaPro EF 3.1",
         "",
-        "Estado: **insumos reproducibles generados para la corrida PROVISIONAL M1–M2**.",
+        "Estado: **insumos reproducibles generados para la corrida definitiva con M3**.",
         "",
-        "Estos archivos se derivan de la corrida **PROVISIONAL M1–M2**. Python conserva la fuente de verdad; SimaPro se limita a una verificación externa de la caracterización de flujos elementales.",
+        "Estos archivos se derivan de la corrida **definitiva con M3**. Python conserva la fuente de verdad; SimaPro se limita a una verificación externa de la caracterización de flujos elementales.",
         "",
         "## Archivos generados",
         "",
         f"- `casos_unitarios_python_ef31.csv`: {len(unit_cases)} combinaciones flujo–compartimento–categoría.",
-        f"- `inventario_provisional_m1_m2_para_simapro.csv`: {len(inventory)} combinaciones reales por etapa, origen y categoría.",
-        f"- `resumen_python_provisional_m1_m2_ef31.csv`: {len(summary)} subtotales por escenario y categoría.",
+        f"- `inventario_m3_para_simapro.csv`: {len(inventory)} combinaciones reales por etapa, origen y categoría.",
+        f"- `resumen_python_m3_ef31.csv`: {len(summary)} subtotales por escenario y categoría.",
         "- `plantilla_registro_presencial_simapro.csv`: copia en blanco para registrar la visita; los resultados observados deben conservarse como evidencia primaria, no incorporarse al generador.",
         "",
         "## Exclusiones obligatorias",
@@ -360,14 +360,14 @@ def _write_manifest(unit_cases: pd.DataFrame, inventory: pd.DataFrame, summary: 
 def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     unit_cases = build_unit_cases()
-    inventory = build_provisional_inventory()
+    inventory = build_current_inventory()
     validate_against_canonical_impacts(inventory)
     summary = build_summary(inventory)
     template = build_observation_template(unit_cases)
 
     unit_cases.to_csv(OUTPUT_DIR / "casos_unitarios_python_ef31.csv", index=False, encoding="utf-8-sig")
-    inventory.to_csv(OUTPUT_DIR / "inventario_provisional_m1_m2_para_simapro.csv", index=False, encoding="utf-8-sig")
-    summary.to_csv(OUTPUT_DIR / "resumen_python_provisional_m1_m2_ef31.csv", index=False, encoding="utf-8-sig")
+    inventory.to_csv(OUTPUT_DIR / "inventario_m3_para_simapro.csv", index=False, encoding="utf-8-sig")
+    summary.to_csv(OUTPUT_DIR / "resumen_python_m3_ef31.csv", index=False, encoding="utf-8-sig")
     template.to_csv(OUTPUT_DIR / "plantilla_registro_presencial_simapro.csv", index=False, encoding="utf-8-sig")
     _write_manifest(unit_cases, inventory, summary)
     print(f"Insumos QA/QC EF 3.1 generados en {OUTPUT_DIR.relative_to(ROOT)}")

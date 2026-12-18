@@ -516,13 +516,12 @@ especiación experimental equivalente.
 
 En la aplicación al suelo, `N_returned_EMEP = N_applic - NH3-N_application` representa exclusivamente el N que EMEP considera retornado al suelo después de la volatilización de NH3. NOx-N, N2O-N directo y lixiviación/escorrentía no se descuentan de esta variable. El ledger mantiene por separado `N_soil_remaining`, una cantidad contable para el cierre físico después de NH3-N, NOx-N, N2O-N directo y N lixiviado/escorrentía; esta segunda variable no es una definición oficial EMEP ni IPCC y no reemplaza N aplicado como base de EF1 o FracLEACH.
 
-## 9. Estado provisional
+## 9. Estado de la corrida y del manuscrito
 
-La caracterización experimental definitiva incorpora M3 según la sección 12.
-Los parámetros activos, las masas, los resultados del ACV y el manuscrito
-conservan el alcance **PROVISIONAL M1–M2** durante M3-05. La promoción y
-regeneración del ACV se realizarán desde ambas fronteras experimentales en
-M3-06. La actualización académica seguirá a la validación de esa corrida.
+El ACV usa ambas fronteras experimentales definitivas según la sección 12.
+El manuscrito y sus productos académicos conservan la identificación
+**PROVISIONAL M1–M2** hasta actualizarse con la corrida M3. El estado de la
+revisión y las dependencias de cierre se documentan en el plan operativo.
 
 ## 10. Regla para futuras regeneraciones
 
@@ -547,7 +546,7 @@ Las tablas, los gráficos, la metodología, los resultados, las conclusiones y l
 - Para el uso aprobado en A2, el porcentaje de N se interpreta como concentración determinada sobre el material preparado/seco por el CIA. Esta interpretación metodológica no modifica el valor analítico integrado ni se extiende automáticamente al carbono.
 - La fracción efectiva de N sobre la masa húmeda de precompostado se calcula como `N_fraction_wet = (n_ex_pct / 100) × (materia_seca_pct / 100)`, usando la materia seca gravimétrica integrada del TFG.
 - El secado CIA a 80 °C y la determinación gravimétrica del TFG a 105 °C cumplen funciones distintas. La conversión no reconstruye ni corrige retrospectivamente posibles pérdidas de N durante la preparación CIA.
-- El N Kjeldahl M2 del estiércol fresco, determinado directamente sobre una alícuota homogénea sin secado reportado, conserva su tratamiento vigente (`n_ex_pct / 100`). La conversión específica del precompostado tampoco se aplica a aguas verdes ni purines.
+- El N Kjeldahl integrado del estiércol fresco, determinado directamente sobre una alícuota homogénea sin secado reportado, conserva su tratamiento vigente (`n_ex_pct / 100`). La conversión específica del precompostado tampoco se aplica a aguas verdes ni purines.
 
 ## 12. Integración temporal de jornadas
 
@@ -579,8 +578,10 @@ Con las jornadas actuales no se realizarán automáticamente ANOVA, pruebas t, p
 
 M3-05 declara las fuentes reales e integra los estimadores experimentales con
 las reglas aprobadas, incluidas las exclusiones M3-04B. La capa experimental
-canónica entrega una integración única. Su uso en el ACV queda pendiente de la
-promoción y regeneración M3-06.
+canónica entrega una integración única. M3-06 la promueve al ACV: N fresco
+inicial en A1, A3 y B1, materia seca y sólidos volátiles por material, factor
+para la masa húmeda inferida de A2 y referencias de N en A2, A4 y B2. La
+inicialización de TAN y la propagación siguen la sección 7.
 
 El factor de transformación de masa de estiércol fresco a estiércol precompostado se calcula primero de forma independiente para cada jornada a partir de sus promedios gravimétricos validados. Los factores de jornada reciben igual peso temporal y el parámetro integrado principal es `mass_ratio_precomp_over_fresh`. La pérdida porcentual integrada se deriva de ese factor mediante `(1 - mass_ratio_precomp_over_fresh) × 100`; no se promedia por una ruta independiente. El estimador experimental definitivo integra los factores de M1, M2 y M3.
 
@@ -638,7 +639,7 @@ A2, A3 y B1. La sensibilidad reutiliza la ecuación productiva de CH₄ y la
 caracterización EF 3.1, preserva los balances de N total/TAN y los componentes
 operativos, y nunca sustituye parámetros o resultados canónicos.
 
-Los resultados actuales conservan la identificación **PROVISIONAL M1–M2**. Un
+Los resultados de sensibilidad conservados corresponden a **PROVISIONAL M1–M2**. Un
 umbral calculado es una propiedad determinística del modelo bajo las demás
 entradas fijas; no es un intervalo de confianza, una probabilidad de inversión
 ni evidencia de robustez empírica. La evaluación debe repetirse después de M3.

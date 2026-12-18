@@ -514,6 +514,9 @@ def validate_outputs(conclusions: list[dict[str, str]]) -> None:
 
 
 def main() -> None:
+    from acv_experimental_inputs import require_manuscript_inputs
+
+    require_manuscript_inputs(PROVISIONAL_LABEL)
     reference = get_reference_docx_path(ROOT)
     if reference != MASTER:
         raise RuntimeError("La ruta validada del documento maestro no coincide con la esperada.")

@@ -126,19 +126,6 @@ class ApprovedEligibilityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "observación duplicado"):
             summarize_intrajornada([*self.raw, {**self.raw[0], "archivo_origen": "otro.xlsx"}])
 
-    def test_mixed_state_consumers_stop_before_writing(self):
-        import compute_masa_etapas_escenarios as masses
-        import generate_acv_parametros_escenario_etapa as parameters
-        import generate_integral_tfg_docx as integral
-        import generate_thesis_tables as tables
-        import inventory_data_provenance as provenance
-        import validate_provisional_m1_m2_outputs as provisional
-
-        for entry in (masses.main, parameters.main, integral.experimental_parameter_table,
-                      tables.main, provenance.build_provenance_rows, provisional.main):
-            with self.subTest(entry=entry.__module__), self.assertRaisesRegex(RuntimeError, "M3-06"):
-                entry()
-
     def test_final_integration_requires_each_journey_and_compatible_method(self):
         source = _rows(SOURCE)
         key = ("estiércol precompostado", "cenizas")

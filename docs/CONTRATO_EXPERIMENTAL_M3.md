@@ -5,7 +5,7 @@
 El documento conserva el diseño, el checklist histórico y los criterios de
 completitud de M3. La ingestión y la integración experimental definitiva están
 completadas en M3-05. El registro primario documenta los hechos ejecutados y las
-limitaciones. El ACV y el manuscrito corresponden a **PROVISIONAL M1–M2**.
+limitaciones. El ACV incorpora M3 y el manuscrito conserva la versión **PROVISIONAL M1–M2**.
 
 Plan temporal original, conservado como referencia del diseño:
 
@@ -378,7 +378,8 @@ La configuración distingue tres estados de declaración:
 | Integración → parámetros activos | `scripts/generate_acv_parametros_escenario_etapa.py` | N total, sólidos volátiles y materia seca | Seis etapas A1–A4/B1–B2 | `processed/acv_parametros_escenario_etapa.csv` |
 | Transformación → masas | `scripts/compute_masa_etapas_escenarios.py` | Razón fresco/precompostado y masas anuales | Seis etapas | `processed/masa_total_escenario_etapa.csv` |
 | Parámetros y masas → N/TAN | `scripts/reactive_n_ledger.py` | N total, TAN y especies de pérdida | Cadenas A1→A2, A3→A4 y B1→B2 | Ledger y etapas ACV |
-| Ledger → emisiones | `ACV_orquestador.py` y scripts A1–A4/B1–B2 | CH4, N2O, NH3, NOx, NO3 y CO2 operativo | Una fila por etapa | `processed/ACV_resumen_emisiones.csv` |
+| Ledger → emisiones | `ACV_orquestador.py` y scripts A1–A4/B1–B2 | CH4, N2O, NH3, NOx, NO3 y CO2 operativo | Una fila por etapa; combustión en inventario operativo | Resumen de manejo e inventario operativo |
+| Promoción e inventario → validación transversal | `scripts/acv_experimental_inputs.py` y `scripts/validate_acv_outputs.py` | Vigencia, unidades, balances y resultados | Ambas fronteras y seis etapas | Corrida ACV validada técnicamente |
 | Emisiones → impactos | `scripts/compute_acv_impact_equivalents.py` | Cambio climático y eutrofización | Etapa y total por escenario | CSV de impactos |
 | Resultados → tablas | `scripts/generate_thesis_tables.py` | Caracterización, flujos, parámetros, emisiones e impactos | Tablas 00–09 y apéndices | Gráficos y documentos |
 | Tablas → gráficos | `scripts/generate_thesis_graphics.py` | Figuras 01–17 | PNG/SVG pareados | Metodología, resultados e integral |
@@ -412,10 +413,9 @@ La configuración distingue tres estados de declaración:
 .venv\Scripts\python.exe scripts\validate_sampling_integration.py
 ```
 
-Antes de la corrida final se deberá adaptar la validación transversal que hoy
-está identificada específicamente como provisional M1–M2. No se debe actualizar
-un hash de baseline para ocultar una diferencia: los nuevos valores deberán
-explicarse por las observaciones M3 y propagarse coherentemente de inicio a fin.
+Para la promoción y validación transversal seguir la secuencia científica
+descrita en `README.md`. Los estimadores y el factor deben corresponder a los
+promedios de jornadas compatibles y los resultados a sus ecuaciones vigentes.
 
 ## Criterios objetivos de completitud
 
@@ -457,13 +457,8 @@ explicarse por las observaciones M3 y propagarse coherentemente de inicio a fin.
 - transformación de masa M3 calculable;
 - no hay exclusiones o anomalías sin justificación documentada.
 
-## Operaciones pendientes de autorización productiva
+## Continuidad de la incorporación
 
-Permanecen bloqueados:
-
-- promoción de parámetros y masas definitivas;
-- ACV, emisiones e impactos definitivos;
-- tablas y gráficos finales;
-- metodología, resultados y conclusiones finales;
-- retiro de la etiqueta **PROVISIONAL M1–M2**;
-- documento integral definitivo y validación transversal final.
+La integración experimental se cerró en M3-05. M3-06 regeneró el ACV con
+M3. La actualización de la sensibilidad, los productos académicos y la
+verificación externa se coordina desde `docs/PLAN_CIERRE_TFG.md`.

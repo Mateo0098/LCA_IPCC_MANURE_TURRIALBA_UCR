@@ -113,7 +113,7 @@ def build_detailed_rows() -> list[dict[str, str]]:
         "A2": {
             "id": "M12", "variable": "Masa húmeda inferida de precompostado",
             "equation": "m_A2 = m_A1 × promedio(R_j); R_j = (d_f,j × a_f,j)/(d_p,j × a_p,j)",
-            "activity": "Masa A1 publicada y factor experimental integrado a partir de materia seca y cenizas de M1–M2",
+            "activity": "Masa A1 publicada y factor experimental integrado a partir de materia seca y cenizas de M1–M3",
             "factor": "Razón de transformación húmeda A1→A2 calculada primero por jornada y promediada con igual peso",
             "provenance": "Mixta: primaria y secundaria; factor de transformación primario y masa A1 secundaria; tratamiento calculado",
             "source": "Mediciones gravimétricas del TFG para el factor; Sánchez-Romero y Brenes-Gamboa (2026) para la masa A1",
@@ -166,7 +166,7 @@ def build_detailed_rows() -> list[dict[str, str]]:
         add(_row(code, "Construcción del inventario", "Disponibilidad de sólidos volátiles en la masa húmeda",
                  "Fracción de sólidos volátiles en base húmeda", "M02",
                  "f_SV,húmeda = (%SV/100) × (%MS/100)", "Masa húmeda de estiércol de la etapa",
-                 "Materia seca y sólidos volátiles integrados", "Primaria; mediciones experimentales M1–M2 integradas",
+                 "Materia seca y sólidos volátiles integrados", "Primaria; mediciones experimentales M1–M3 integradas",
                  "Determinaciones gravimétricas del Laboratorio de Bioenergía", "Entrada de la ecuación de CH₄", CODE_SOURCES["DRY"]))
         add(_row(code, "Generación del inventario", "Producción de metano durante el manejo",
                  "CH₄ biogénico", "E01", "m_CH4 = m_manejada × f_SV,húmeda × B₀ × ρ_CH4 × (MCF/100) × AWMS",
@@ -422,7 +422,6 @@ def validate_detailed_rows(rows: list[dict[str, str]]) -> None:
     }
     assert all(all(row[column].strip() for column in required) for row in rows)
     assert all(any(row["etapa"].startswith(code + ":") for row in rows) for code in STAGES)
-    assert not any("M3" in " ".join(row.values()) for row in rows)
     assert not any("EF 3.1" in row["fase_metodologica"] and row["fase_metodologica"] != "Caracterización de impactos" for row in rows)
     assert all("Environmental Footprint 3.1" in row["fuente_metodologica"] for row in rows if row["fase_metodologica"] == "Caracterización de impactos")
     assert all("IPCC" not in row["fuente_metodologica"] or "EMEP" not in row["parametro_o_factor"] for row in rows)

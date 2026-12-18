@@ -64,7 +64,8 @@ from reference_docx_utils import (  # noqa: E402
     sha256_file,
 )
 from quantitative_comparison import format_spanish_number, rounded_direction  # noqa: E402
-from sampling_integration_rules import INTEGRATION_FILENAME, require_acv_promotion_ready
+from acv_experimental_inputs import require_acv_promotion_ready, require_manuscript_inputs
+from sampling_integration_rules import INTEGRATION_FILENAME
 from scientific_numeric_presentation import (  # noqa: E402
     NumberFormat,
     estimate_with_uncertainty,
@@ -812,10 +813,10 @@ def nitrogen_contrast_context() -> dict[str, dict[str, float]]:
     for code, rows in liquid_rows.items():
         source = rows.iloc[0]
         context[code] = {
-            "reference": float(source["measured_m2_n_pct"]),
+            "reference": float(source["experimental_n_pct"]),
             "model": float(source["modelled_n_pct_on_theoretical_mixture"]),
-            "difference": float(source["difference_model_minus_m2_percentage_points"]),
-            "relative": float(source["relative_difference_vs_m2_pct"]),
+            "difference": float(source["difference_model_minus_experiment_percentage_points"]),
+            "relative": float(source["relative_difference_vs_experiment_pct"]),
         }
 
     for code, values in context.items():
@@ -4637,7 +4638,7 @@ def validate_document(
 
 
 def main() -> None:
-    require_acv_promotion_ready()
+    require_manuscript_inputs(PROVISIONAL_LABEL)
     validate_inputs()
     master_hash_before = sha256_file(MASTER)
     table_count, figure_count, equation_count, reference_count = build_document()

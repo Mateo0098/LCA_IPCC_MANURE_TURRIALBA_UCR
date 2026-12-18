@@ -78,6 +78,15 @@ def validate_estimates(summaries: list[dict], estimates: list[dict], mass_rows: 
         metadata = (row["estado_integracion"], row["jornadas_elegibles"], row["numero_jornadas_elegibles"])
         if metadata != (expected_state, ";".join(values), str(len(values))):
             raise ValueError(f"{key}: estado o jornadas elegibles incorrectos: {metadata}")
+        units = {source[(journey, *key)]["unidad"] for journey in values}
+        if variable in {"N total", "carbono"} and "%" in units:
+            units.remove("%")
+            units.add("% masa")
+        if variable == "relación C/N" and "Relación" in units:
+            units.remove("Relación")
+            units.add("adimensional")
+        if row["metodo_o_compatibilidad"] != method or (units and units != {row["unidad"]}):
+            raise ValueError(f"{key}: método o unidad de la integración incompatible")
         reported = [item.split("=", 1) for item in row["promedios_jornada"].split(";") if item]
         if [j for j, _ in reported] != list(values):
             raise ValueError(f"{key}: orden, duplicación o ausencia de jornadas en promedios publicados")

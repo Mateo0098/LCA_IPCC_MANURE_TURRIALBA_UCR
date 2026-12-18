@@ -15,14 +15,6 @@ LIQUID_N_JOURNEYS = ("M2", "M3")
 INTEGRATION_FILENAME = "muestreos_integracion_interjornada.csv"
 
 
-def require_acv_promotion_ready() -> None:
-    """Mantiene cerrada la frontera hasta adecuar conjuntamente el ACV en M3-06."""
-    raise RuntimeError(
-        "La integración experimental M3 está separada de la corrida ACV PROVISIONAL M1–M2. "
-        "La promoción, regeneración y validación conjunta del ACV requieren M3-06."
-    )
-
-
 def _journey(jornada: str, elegible: bool, motivo: str, metodo_requerido: str) -> dict:
     return {
         "jornada": jornada,

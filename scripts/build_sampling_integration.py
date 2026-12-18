@@ -1,4 +1,4 @@
-"""Construye la integración interjornada provisional M1–M2."""
+"""Construye la integración interjornada definitiva."""
 
 from __future__ import annotations
 
@@ -176,7 +176,7 @@ def _report(rows: list[dict], mass_rows: list[dict]) -> str:
         "# Auditoría de integración estadística experimental M1–M3", "",
         "Los estimadores definitivos de los sólidos integran M1, M2 y M3. El nitrógeno total Kjeldahl de aguas verdes y purines integra M2 y M3. La especiación de M1 se conserva en la ingestión para trazabilidad.", "",
         "Cada jornada elegible aporta el mismo peso temporal. La desviación estándar (DE) entre jornadas describe la dispersión de sus promedios, separada de la variabilidad intrajornada. Las comparaciones son descriptivas.", "",
-        "El ACV y el manuscrito corresponden todavía a la corrida provisional M1–M2.", "",
+        "Esta auditoría verifica la capa experimental. La vigencia y coherencia del inventario y sus impactos se comprueban mediante la validación transversal del ACV.", "",
         "| Material | Variable | Unidad | M1 | M2 | M3 | Estimador integrado | DE entre jornadas | Estado |",
         "|---|---|---|---:|---:|---:|---:|---:|---|",
     ]

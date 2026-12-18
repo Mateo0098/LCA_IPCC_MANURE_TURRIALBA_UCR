@@ -10,7 +10,7 @@ from docx import Document
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from validate_provisional_m1_m2_outputs import (  # noqa: E402
+from validate_academic_consistency import (  # noqa: E402
     TABLES,
     canonical_stage_dominants,
     validate_c2_semantics,

@@ -4,7 +4,7 @@ Los estimadores definitivos de los sólidos integran M1, M2 y M3. El nitrógeno 
 
 Cada jornada elegible aporta el mismo peso temporal. La desviación estándar (DE) entre jornadas describe la dispersión de sus promedios, separada de la variabilidad intrajornada. Las comparaciones son descriptivas.
 
-El ACV y el manuscrito corresponden todavía a la corrida provisional M1–M2.
+Esta auditoría verifica la capa experimental. La vigencia y coherencia del inventario y sus impactos se comprueban mediante la validación transversal del ACV.
 
 | Material | Variable | Unidad | M1 | M2 | M3 | Estimador integrado | DE entre jornadas | Estado |
 |---|---|---|---:|---:|---:|---:|---:|---|

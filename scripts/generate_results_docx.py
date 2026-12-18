@@ -1776,6 +1776,9 @@ def write_ef31_validation(master_hash_before: str, master_hash_after: str) -> No
 
 
 def main() -> None:
+    from acv_experimental_inputs import require_manuscript_inputs
+
+    require_manuscript_inputs(PROVISIONAL_LABEL)
     validate_inputs()
     master_hash_before = sha256_file(REFERENCE_DOCX)
     build_document()

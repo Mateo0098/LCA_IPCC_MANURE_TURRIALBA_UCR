@@ -161,7 +161,7 @@ significa dos por fuente y flujo analítico, no dos muestras físicas totales po
 material. En M2 hubo tres muestras compuestas por sólido, Bioenergía efectuó tres
 réplicas gravimétricas por muestra y el remanente de esas mismas muestras se
 envió a LASA o CIA. M3 conserva el mismo diseño físico compartido. La integración
-definitiva está disponible para M3-06 y el ACV activo conserva los parámetros M1–M2.
+definitiva alimenta los parámetros de la corrida M3.
 
 Para N de aguas verdes y purines, M1 conserva por separado la especiación de N
 amoniacal, N nítrico y N ureico con uso `solo_trazabilidad`. M2 y M3 aportan N total
@@ -279,10 +279,11 @@ ceniza mineral de la misma corriente se conserva,
 `M_f d_f a_f = M_p d_p a_p`, y por tanto
 `R_j = M_p/M_f = (d_f a_f)/(d_p a_p)` (kg/kg). Se promedian los factores de
 jornada con igual peso temporal; `M_A2 = M_A1 × promedio(R_j)` es una **masa
-húmeda anual inferida**, usada como actividad de A2. El resultado provisional
-M1–M2 es 0,4239615549830651 kg/kg y 7 429,968647 kg/año. El 57,6038445 %
-complementario es una diferencia estimada de masa húmeda, no una pérdida
-medida ni una atribución a evaporación.
+húmeda anual inferida**, usada como actividad de A2. Con M1, M2 y M3 el
+factor es 0,5132448839913514 kg/kg y la masa húmeda inferida es 8 994,667916
+kg/año. El complemento de 48,675511600864866 % se interpreta como una
+diferencia estimada de masa húmeda. La ecuación carece de observaciones de
+evaporación o emisiones que permitan asignar esa diferencia a rutas físicas.
 
 El cálculo requiere comparabilidad entre las muestras de entrada y salida y
 ausencia de entradas o salidas minerales; no verifica experimentalmente esas
@@ -333,7 +334,7 @@ Los factores, unidades y ubicaciones bibliográficas del ledger residen en
 Las salidas de `outputs/auditoria_n_reactivo/` son productos auxiliares de
 QA/QC y no alimentan el inventario. `ledger_secuencial_n_tan.csv` distingue el
 benchmark parcial A1 —N del precompostado combinado con masa A2 inferida— de las
-referencias A3/B1 construidas con concentración M2 y mezcla anual teórica. En
+referencias A3/B1 construidas con la concentración integrada M2–M3 y la mezcla anual teórica. En
 `comparacion_concentracion_diluida.csv`, la concentración modelada usa N
 propagado y una masa teórica; no usa una descarga real medida. El nombre
 histórico `comparacion_ipcc_actual_vs_n_propagado.csv` se conserva por
@@ -531,7 +532,7 @@ La integración produce `processed/muestreos_integracion_interjornada.csv` y
 `processed/muestreos_transformacion_masa_interjornada.csv`. Los sólidos y el
 factor integran M1–M3 con peso temporal uniforme. Cada factor usa la materia
 seca y las cenizas de su jornada. La pérdida integrada se deriva del factor
-integrado. La promoción y la corrida posterior quedan pendientes para M3-06.
+integrado. Para ejecutar la promoción y verificar la corrida, seguir los comandos del README.
 Las tablas históricas de M1 se conservan como trazabilidad de su jornada.
 
 ## Observaciones metodologicas pendientes

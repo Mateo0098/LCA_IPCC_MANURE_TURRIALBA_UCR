@@ -240,9 +240,9 @@ def build_ledger() -> tuple[list[ManagementRow], list[ApplicationRow], dict[str,
             frac_gas_benchmark=p["slurry_frac_gas_ms_benchmark"],
             ef4=p["ef4_ipcc"], ef5=p["ef5_ipcc"],
             derived_reference_n=derived_reference_n,
-            derived_reference_kind="escenario_teorico_dilucion_liquida_m2",
+            derived_reference_kind="escenario_teorico_dilucion_liquida_integrada",
             derived_reference_basis=(
-                "Concentración experimental M2 multiplicada por la masa anual "
+                "Concentración experimental integrada M2–M3 multiplicada por la masa anual "
                 "teórica de mezcla; no es una descarga ni una masa anual de N medida."
             ),
         )
@@ -260,9 +260,9 @@ def concentration_comparison(applications: list[ApplicationRow]) -> list[dict[st
     for row, key in zip(applications, (("A", 4), ("B", 2)), strict=True):
         mixture_mass = float(masses[key]["masa_total_kg_eq"])
         model_fraction = row.n_applic_kg / mixture_mass
-        measured_m2_pct = float(chemistry[key]["n_ex_pct"])
+        experimental_pct = float(chemistry[key]["n_ex_pct"])
         model_pct = model_fraction * 100.0
-        difference = model_pct - measured_m2_pct
+        difference = model_pct - experimental_pct
         output.append({
             "stage": row.stage,
             "manure_mass_kg_per_year": float(masses[key]["boniga_kg"]),
@@ -271,10 +271,10 @@ def concentration_comparison(applications: list[ApplicationRow]) -> list[dict[st
             "propagated_n_kg_per_year": row.n_applic_kg,
             "modelled_n_mass_fraction_on_theoretical_mixture": model_fraction,
             "modelled_n_pct_on_theoretical_mixture": model_pct,
-            "measured_m2_n_pct": measured_m2_pct,
-            "difference_model_minus_m2_percentage_points": difference,
-            "relative_difference_vs_m2_pct": difference / measured_m2_pct * 100.0,
-            "measured_basis": "Concentración de N total medida por CIA en muestras M2.",
+            "experimental_n_pct": experimental_pct,
+            "difference_model_minus_experiment_percentage_points": difference,
+            "relative_difference_vs_experiment_pct": difference / experimental_pct * 100.0,
+            "measured_basis": "Concentración Kjeldahl de N total integrada con igual peso entre M2 y M3.",
             "modelled_basis": (
                 "N propagado dividido entre una masa anual teórica de mezcla; "
                 "no usa una descarga real de efluente medida."
@@ -342,7 +342,7 @@ def climate_comparison(
         target_indirect = app.n2o_n_indirect_vol_kg + app.n2o_n_indirect_leach_kg
         append(app.stage, current_n, app.n_applic_kg, current_n * p["soil_ef1"], current_indirect,
                app.n2o_n_direct_soil_kg, target_indirect,
-               "Formulación anterior de referencia: masa de N construida con concentración M2 y mezcla anual teórica, más volatilización histórica; formulación secuencial vigente: N/TAN de almacenamiento y NH3-N+NOx-N explícitos. La referencia no es una masa anual observada.")
+               "Formulación anterior de referencia: masa de N construida con el contraste experimental M2–M3 y la mezcla anual teórica, más volatilización histórica; formulación secuencial vigente: N/TAN de almacenamiento y NH3-N+NOx-N explícitos. La referencia no es una masa anual observada.")
     return comparisons
 
 

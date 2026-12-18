@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import matplotlib
@@ -362,12 +363,11 @@ def plot_total_by_scenario(
     plt.close(fig)
 
 
-def main() -> None:
+def main(*, graficos: bool = True) -> None:
     configure_style()
     base = Path(__file__).resolve().parent.parent
     processed = base / "processed"
     graphics_dir = base / "graphics_results"
-    graphics_dir.mkdir(parents=True, exist_ok=True)
     factors_path = processed / "acv_factores_equivalencia.csv"
     mass_path = processed / "masa_total_escenario_etapa.csv"
     emissions_path = resolve_emissions_path(base)
@@ -399,6 +399,13 @@ def main() -> None:
     totals_out = processed / "acv_impacto_total_por_escenario.csv"
     totals.to_csv(totals_out, index=False, encoding="utf-8-sig")
 
+    print(f"Factores: {factors_path}")
+    print(f"Tabla etapa/escenario: {stage_out}")
+    print(f"Tabla total escenario: {totals_out}")
+    if not graficos:
+        return
+
+    graphics_dir.mkdir(parents=True, exist_ok=True)
     plot_by_stage(
         impact_stage,
         "impacto_calentamiento_global_kg_co2eq",
@@ -433,9 +440,6 @@ def main() -> None:
                            "Eutrofización marina total EF 3.1 por escenario", "kg N-eq",
                            graphics_dir / "ACV_impacto_total_eutrofizacion_marina_por_escenario")
 
-    print(f"Factores: {factors_path}")
-    print(f"Tabla etapa/escenario: {stage_out}")
-    print(f"Tabla total escenario: {totals_out}")
     print(f"Graficos: {graphics_dir / 'ACV_impacto_calentamiento_global'}(.png/.pdf)")
     print(f"Gráficos EF 3.1 actualizados en: {graphics_dir}")
     print(
@@ -444,4 +448,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sin-graficos", action="store_true", help="Genera solamente las tablas de impactos.")
+    main(graficos=not parser.parse_args().sin_graficos)

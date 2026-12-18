@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import generate_simapro_ef31_qa as qa  # noqa: E402
 from generate_simapro_ef31_qa import (  # noqa: E402
     build_observation_template,
-    build_provisional_inventory,
+    build_current_inventory,
     build_summary,
     build_unit_cases,
     validate_against_canonical_impacts,
@@ -28,7 +28,7 @@ class SimaProEF31QATests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.unit_cases = build_unit_cases()
-        cls.inventory = build_provisional_inventory()
+        cls.inventory = build_current_inventory()
 
     def test_all_active_factor_combinations_have_unit_case(self) -> None:
         factors = pd.read_csv(ROOT / "processed" / "acv_factores_equivalencia.csv")
@@ -41,9 +41,9 @@ class SimaProEF31QATests(unittest.TestCase):
             (self.unit_cases["factor_python"] == self.unit_cases["resultado_python_esperado"]).all()
         )
 
-    def test_provisional_inventory_reproduces_active_ef_subtotals(self) -> None:
+    def test_current_inventory_reproduces_active_ef_subtotals(self) -> None:
         validate_against_canonical_impacts(self.inventory)
-        self.assertTrue(self.inventory["corrida_python"].eq("PROVISIONAL M1–M2").all())
+        self.assertTrue(self.inventory["corrida_python"].eq("definitiva con M3").all())
         self.assertFalse(self.inventory["flujo_python"].str.contains("Electricidad", case=False).any())
         self.assertFalse(self.inventory["unidad"].str.contains("kWh", case=False).any())
         self.assertEqual(
@@ -81,8 +81,8 @@ class SimaProEF31QATests(unittest.TestCase):
 
             expected = {
                 "casos_unitarios_python_ef31.csv",
-                "inventario_provisional_m1_m2_para_simapro.csv",
-                "resumen_python_provisional_m1_m2_ef31.csv",
+                "inventario_m3_para_simapro.csv",
+                "resumen_python_m3_ef31.csv",
                 "plantilla_registro_presencial_simapro.csv",
                 "MANIFIESTO_QA_QC.md",
             }

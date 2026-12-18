@@ -5,6 +5,7 @@ ACV_resumen_emisiones.csv en una sola corrida.
 
 from __future__ import annotations
 
+import argparse
 import subprocess
 import sys
 from pathlib import Path
@@ -33,11 +34,13 @@ POSTPROCESO = [
     "scripts/compute_acv_impact_equivalents.py",
     "scripts/generate_foreground_inventory.py",
     "scripts/generate_a2_jjagwe_benchmark.py",
-    "scripts/ACV_graficos_emisiones.py",
 ]
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sin-graficos", action="store_true", help="Regenera únicamente los productos del cálculo.")
+    args = parser.parse_args()
     base_dir = Path(__file__).resolve().parent
     python_exec = Path(sys.executable)
 
@@ -84,7 +87,12 @@ def main() -> int:
         print(f"[ERROR] Falló la validación con código {result.returncode}")
         return result.returncode
 
-    for script in POSTPROCESO:
+    postprocess = [(script, []) for script in POSTPROCESO]
+    if args.sin_graficos:
+        postprocess[0][1].append("--sin-graficos")
+    else:
+        postprocess.append(("scripts/ACV_graficos_emisiones.py", []))
+    for script, flags in postprocess:
         script_path = base_dir / script
         if not script_path.exists():
             print(f"[ERROR] No existe: {script_path}")
@@ -92,7 +100,7 @@ def main() -> int:
 
         print(f"\n[RUN] {script}")
         result = subprocess.run(
-            [str(python_exec), str(script_path)],
+            [str(python_exec), str(script_path), *flags],
             cwd=base_dir,
             check=False,
         )

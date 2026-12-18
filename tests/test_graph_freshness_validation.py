@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import generate_thesis_graphics as graphics_generator  # noqa: E402
-from validate_provisional_m1_m2_outputs import (  # noqa: E402
+from validate_academic_consistency import (  # noqa: E402
     GRAPHICS,
     HISTORICAL_GRAPH_STEMS,
     TABLES,

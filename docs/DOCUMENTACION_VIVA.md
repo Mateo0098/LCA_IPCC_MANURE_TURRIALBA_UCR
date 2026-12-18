@@ -42,7 +42,7 @@ hasta resolverla y nunca se interpreta como fuente del estado vigente.
 | `DICCIONARIO_TRAZABILIDAD_VARIABLES.md` | Mapa de variables, taxonomía académica de procedencia y tratamiento, fuentes, fórmulas y salidas | B | Capas de datos y cálculo | Variables, unidades, clasificación de procedencia, tratamiento, fuentes canónicas, fórmulas o consumidores | Manual | Vigente; incluye trazabilidad física, temporal y de procedencia de A1–B2 |
 | `docs/REGLAS_FORMATO_WORD.md` | Especificación de documentos Word y política de precisión numérica científica | B | Generadores, utilidad compartida de presentación y validación documental | Formato, nomenclatura, cifras significativas, redondeo, captions, ecuaciones o validadores Word | Manual | Vigente |
 | `docs/PLAN_CIERRE_TFG.md` | Roadmap operativo de cierre y transición de provisional a definitivo | B | Estado académico y dependencias de cierre | Unidad activa, dependencia principal, hitos o condiciones de cierre | Manual | Vigente |
-| `docs/CONTRATO_EXPERIMENTAL_M3.md` | Diseño, checklist, trazabilidad física y criterios de completitud para ejecutar e incorporar M3 | B | Pipeline canónico, evidencia M1/M2 y decisiones metodológicas vigentes | Diseño de M3, métodos, identificadores, fuentes esperadas, ingestión o criterios de incorporación | Manual; antes y después de ejecutar M3 | Vigente como diseño, checklist histórico y contrato de completitud; M3 integrado en la capa experimental |
+| `docs/CONTRATO_EXPERIMENTAL_M3.md` | Diseño, checklist, trazabilidad física y criterios de completitud para ejecutar e incorporar M3 | B | Pipeline canónico, evidencia M1/M2 y decisiones metodológicas vigentes | Diseño de M3, métodos, identificadores, fuentes esperadas, ingestión o criterios de incorporación | Manual; antes y después de ejecutar M3 | Vigente como diseño, checklist histórico y contrato de completitud; M3 integrado y promovido al ACV |
 | `docs/PROTOCOLO_QA_QC_SIMAPRO_EF31.md` | Metodología, alcance, registro presencial y comparación Python–SimaPro de EF 3.1 | B | Factores e inventario elemental activos, decisiones EF/IMN y evidencia presencial | Factores, identidades de flujo, versión EF, arquitectura IMN, protocolo o resultados de la verificación | Manual; insumos numéricos generados | Vigente; sesión PROVISIONAL M1–M2 incorporada al documento integral, repetición con M3 pendiente |
 | `docs/REFERENCIAS_TFG.md` | Registro bibliográfico integral mínimo | B | Referencias utilizadas y candidatas del TFG | Citas, capítulos, metodología, fuentes o estado de verificación | Manual | Vigente; verificación bibliográfica final pendiente |
 | `Academic_documents/registro_evidencia_experimental_primaria.md` | Registro factual del muestreo, operación observada y procedimientos experimentales ejecutados | B | Confirmaciones del investigador y evidencia primaria de campo/laboratorio | Se incorpora una jornada, se confirma o corrige un procedimiento, o cambia una incertidumbre experimental | Manual, con contraste contra fuentes primarias | Vigente; incluye confirmaciones retrospectivas y cierre de elegibilidad M3-04B |
@@ -63,7 +63,7 @@ hasta resolverla y nunca se interpreta como fuente del estado vigente.
 | `outputs/documentos_tfg/reporte_formato_master.md` | Perfil aplicado desde el MASTER | `scripts/generate_results_docx.py` | Formato o generadores Word | Generado |
 | `outputs/documentos_tfg/reporte_relacion_apendices.md` | Relación entre prosa y apéndices | `scripts/generate_results_docx.py` | Contenido o estructura de documentos | Generado |
 | `outputs/documentos_tfg/reporte_referencias_factores.md` | Trazabilidad de factores citados | `scripts/generate_results_docx.py` | Factores, referencias o documentos | Generado |
-| `outputs/documentos_tfg/reporte_validacion_provisional_m1_m2.md` | Validación cruzada de la corrida completa | `scripts/validate_provisional_m1_m2_outputs.py` | Corrida provisional M1–M2 | Validación histórica; adecuación pendiente para M3-06 |
+| `outputs/documentos_tfg/reporte_validacion_provisional_m1_m2.md` | Evidencia de la validación académica provisional | Generador histórico recuperable desde Git | Solo corresponde al manuscrito M1–M2 | Histórico; permanece íntegro hasta la actualización académica |
 | `outputs/documentos_tfg/trazabilidad_conclusiones_tfg.md` | Matriz de conclusiones y objetivos | `scripts/generate_conclusions_docx.py` | Conclusiones, objetivos o resultados | Generado |
 | `outputs/qa_qc_simapro_ef31/MANIFIESTO_QA_QC.md` | Estado, exclusiones y huellas de los insumos reproducibles para verificación externa EF 3.1 | `scripts/generate_simapro_ef31_qa.py` | Factores EF 3.1, inventario foreground o impactos canónicos | Generado; independiente de la evidencia histórica presencial |
 | `outputs/sensibilidad_acv/README.md` | Alcance, parámetros, estado provisional, vigencia y productos de la sensibilidad determinística del ACV | `scripts/generate_acv_sensitivity.py` | Inventario, impactos, parámetros MCF/B₀, dominio exploratorio, reglas de interpretación o comprobación de vigencia | Generado; PROVISIONAL M1–M2, enlazado por huellas a la corrida canónica y pendiente de repetición después de M3 |
@@ -73,6 +73,11 @@ pueda aplicarse en su generador. Deben pertenecer a la misma corrida que los
 outputs que describen.
 
 ## Componentes productivos y de QA/QC vigentes
+
+- `scripts/acv_experimental_inputs.py` verifica la vigencia y compatibilidad de
+  las entradas de la promoción. `scripts/validate_acv_outputs.py` valida el
+  inventario e impactos de la corrida M3. `scripts/validate_academic_consistency.py`
+  conserva las verificaciones reutilizables de conclusiones y figuras.
 
 - `scripts/scientific_numeric_presentation.py`: única utilidad compartida para
   convertir magnitudes canónicas en cifras visibles. Implementa la política

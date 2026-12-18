@@ -589,6 +589,9 @@ def _write_figure(comparison: pd.DataFrame) -> None:
 
 
 def main() -> None:
+    from validate_acv_outputs import main as validate_current_acv
+
+    validate_current_acv()
     before = {path: sha256(path) for path in CANONICAL_GUARDS}
     central = _impact_case(b0=REFERENCE_B0, liquid_mcf=REFERENCE_MCF)
     maximum_central_error = _validate_central(central)
@@ -666,7 +669,7 @@ def main() -> None:
     critical_value = critical.iloc[0]["MCF crítico (%)"]
     manifest = f"""# Evaluación determinística de sensibilidad del ACV
 
-Estado: **PROVISIONAL M1–M2**.
+Estado: **corrida definitiva con M3**.
 
 Se aplicó sensibilidad determinística de un factor a la vez. El MCF de A3 y B1
 se varió conjuntamente en un dominio matemático de 0–100 %, con referencia de

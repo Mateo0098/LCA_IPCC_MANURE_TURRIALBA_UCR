@@ -394,7 +394,7 @@ Después de regenerar documentos, verificar:
 ### N líquido y precisión
 
 - En aguas verdes y purines, M1 corresponde a especiación y se conserva solo para trazabilidad. Nunca reconstruir N total M1 sumando especies.
-- La integración experimental definitiva de N total líquido usa M2+M3 Kjeldahl y excluye M1. El valor activo del ACV sigue procediendo de M2 hasta la promoción M3-06.
+- La integración experimental definitiva de N total líquido usa M2+M3 Kjeldahl y excluye M1. El ACV promueve ese valor como contraste experimental en A4 y B2, con N total y TAN productivos propagados desde A3 y B1.
 - Conservar para cálculo los decimales internos almacenados por el CIA. No interpretarlos como mayor precisión analítica formal y reservar el redondeo para la presentación; no redondear prematuramente.
 
 ### Ledger productivo de N total y TAN
@@ -423,7 +423,7 @@ Después de regenerar documentos, verificar:
 
 - `scripts/validate_sampling_ingestion.py` valida estructura, fuentes y decisiones metodológicas de la ingestión y del resumen intrajornada.
 - `scripts/validate_sampling_integration.py` valida la integración estadística y confirma que su ejecución no modifica las salidas protegidas del ACV.
-- `scripts/validate_provisional_m1_m2_outputs.py` corresponde a la corrida histórica provisional M1–M2. En M3-06 debe adecuarse la validación cruzada antes de regenerar la corrida con M3.
+- `scripts/validate_acv_outputs.py` valida transversalmente las salidas científicas de la corrida M3. `scripts/validate_academic_consistency.py` conserva controles reutilizables para figuras y conclusiones de la misma corrida académica.
 - No atribuir a un validador comprobaciones que corresponden a otra capa.
 
 

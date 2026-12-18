@@ -5,7 +5,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List
 
-from sampling_integration_rules import MASS_TRANSFORMATION_RULE, require_acv_promotion_ready
+from acv_experimental_inputs import require_acv_promotion_ready
+from sampling_integration_rules import MASS_TRANSFORMATION_RULE
 
 
 @dataclass(frozen=True)

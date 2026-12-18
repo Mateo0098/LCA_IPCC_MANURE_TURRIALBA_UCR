@@ -50,6 +50,23 @@ def main() -> None:
     stored = pd.read_csv(P / "acv_impacto_por_etapa_escenario.csv")
     pd.testing.assert_frame_equal(calculated, stored, check_exact=False, rtol=1e-12, atol=1e-12)
     assert not any("po4" in column.lower() for column in stored.columns)
+    # Comprobación independiente de la caracterización y de las bases de unidad.
+    for row in stored.itertuples():
+        climate = (
+            row.ch4_total_kg * 27.0 + row.n2o_total_kg * 273.0
+            + row.co2_fosil_diesel_kg + row.ch4_fosil_diesel_kg * 29.8
+            + row.n2o_combustion_diesel_kg * 273.0 + row.clima_electricidad_imn_kg_co2eq
+        )
+        terrestrial = row.nh3_total_kg * 13.47 + row.nox_total_kg_as_no2 * 4.26
+        marine = row.nh3_total_kg * 0.092 + row.nox_total_kg_as_no2 * 0.389 + row.no3_total_kg * 0.226
+        categories = {
+            "impacto_calentamiento_global_kg_co2eq": climate,
+            "impacto_eutrofizacion_terrestre_mol_neq": terrestrial,
+            "impacto_eutrofizacion_marina_kg_neq": marine,
+        }
+        for column, value in categories.items():
+            assert close(getattr(row, column), value), (row.Escenario, row.Etapa, column)
+            assert close(getattr(row, column + "_por_kg_estiercol_fresco"), value / reference)
 
     resources = pd.read_csv(P / "acv_inventario_recursos_operativos.csv")
     values = {(r.escenario, int(r.etapa), r.flujo): float(r.cantidad_anual) for r in resources.itertuples()}

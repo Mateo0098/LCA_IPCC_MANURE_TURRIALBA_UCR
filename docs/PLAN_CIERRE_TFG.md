@@ -2,13 +2,11 @@
 
 ## Estado
 
-La integración experimental definitiva de M3 está completada técnicamente en
-M3-05, con revisión supervisora pendiente. Sus fuentes, exclusiones y
-limitaciones están documentadas en el registro primario. El ACV y el
-documento integral conservan el estado **PROVISIONAL M1–M2**. La siguiente
-dependencia es promover los estimadores y regenerar el ACV como una corrida
-coherente. La actualización del manuscrito y la repetición Python–SimaPro
-dependen de la corrida nueva validada.
+La integración experimental definitiva quedó aprobada hasta M3-05. Sus
+fuentes, exclusiones y limitaciones están documentadas en el registro primario.
+M3-06 regeneró el ACV con M3 y su revisión supervisora queda pendiente. La
+sensibilidad y los productos académicos todavía corresponden a **PROVISIONAL
+M1–M2**. La verificación Python–SimaPro con M3 sigue pendiente.
 
 La primera evaluación determinística de sensibilidad del MCF del almacenamiento
 líquido y de B₀ quedó implementada sobre la corrida **PROVISIONAL M1–M2**. Esta
@@ -49,8 +47,8 @@ PROVISIONAL M1–M2 ni anticipan resultados de M3 o de la repetición de SimaPro
 El contrato conserva el diseño y las comprobaciones de completitud. El
 registro primario contiene la evidencia de ejecución. M3-05 declaró las cinco
 fuentes, validó la ingestión y completó la integración experimental de sólidos,
-nitrógeno líquido y transformación de masa. La promoción al ACV está
-bloqueada hasta adecuar sus consumidores en M3-06.
+nitrógeno líquido y transformación de masa. M3-06 promovió conjuntamente
+los parámetros experimentales y las masas mediante el orquestador canónico.
 
 ## Incorporación académica Python–SimaPro de EF 3.1
 
@@ -66,13 +64,14 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-M3-06 debe adecuar y verificar la promoción conjunta de parámetros y masas, la
-trazabilidad de fuentes y la validación transversal. La regeneración del ACV
-debe usar los estimadores definitivos validados para ambas fronteras.
+Tras la revisión supervisora de M3-06, coordinar M3-07 con prioridad para la
+actualización de la sensibilidad y los insumos del manuscrito. Las tablas,
+figuras, narrativa, conclusiones y comprobaciones documentales deberán
+corresponder a la misma corrida.
 
 ## Dependencias y bloqueos
 
-- Dependencia principal: promoción y regeneración coherente del ACV desde M3.
+- Dependencia principal: revisión supervisora de la corrida regenerada con M3.
 - La discusión completa y las conclusiones finales requieren la nueva corrida y su revisión.
 - La trazabilidad final objetivos–resultados–conclusiones se realizará después de M3 sobre la corrida definitiva.
 - La verificación bibliográfica restante se limita a las fuentes activas aún
@@ -83,21 +82,18 @@ debe usar los estimadores definitivos validados para ambas fronteras.
 
 ## Próximos hitos
 
-1. Obtener la revisión supervisora de la integración experimental M3-05.
-2. Adecuar, regenerar y validar la corrida del ACV desde M3 en M3-06.
+1. Obtener la revisión supervisora del ACV regenerado en M3-06.
+2. Repetir la sensibilidad de MCF y B₀ y actualizar los productos académicos para M3.
 3. Completar la trazabilidad final entre objetivos, resultados y conclusiones.
 4. Completar, antes de la versión definitiva, los pendientes bibliográficos
    específicos conservados en `docs/REFERENCIAS_TFG.md`.
 5. Efectuar después de M3 la revisión editorial e institucional final del
    documento integral definitivo.
-6. Repetir después de M3 la sensibilidad determinística de MCF y B₀ mediante la
-   interfaz canónica ya implementada y decidir, con rangos documentados, si se
-   amplía a otros supuestos dominantes.
-7. Repetir la comprobación agregada EF 3.1 en SimaPro después de integrar M3 y
+6. Repetir la comprobación agregada EF 3.1 en SimaPro con la corrida M3 y
    actualizar la sección académica antes de tratarla como verificación definitiva.
 
 ## Paso de provisional a definitivo
 
-Con la integración estadística final completada, la secuencia continúa con ACV → tablas y gráficos → metodología, resultados y conclusiones definitivos → actualización del documento integral → evaluación acotada de sensibilidad y consistencia → revisión académica → PDF.
+Después de la revisión de la corrida M3 se actualizan la sensibilidad y las tablas y gráficos, luego los documentos por capítulo y el integral. La validación académica precede a la versión PDF.
 
 La etiqueta **PROVISIONAL M1–M2** solo podrá retirarse cuando la corrida final incluya M3, las validaciones cruzadas hayan superado sus controles y la revisión académica confirme el cierre de resultados, discusión, conclusiones y referencias.
