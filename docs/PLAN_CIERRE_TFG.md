@@ -10,8 +10,10 @@ rebalse extraordinario de purines M2. M3-07A3 actualizó el aporte climático
 del bombeo según la referencia publicada y recibió aprobación supervisora.
 M3-07B1 actualizó la sensibilidad climática con M3 y documentó la exploración
 conjunta MCF–B₀ y la alternativa energética del bombeo. Su revisión supervisora
-sigue pendiente. Las tablas y figuras generales, los capítulos y el manuscrito
-integral conservan la corrida **PROVISIONAL M1–M2**. La verificación
+fue aprobada. M3-07B2 evaluó la sensibilidad del nitrógeno y la clasificación
+de la eutrofización. Su revisión supervisora sigue pendiente. Las tablas y
+figuras generales, los capítulos y el manuscrito integral conservan la corrida
+**PROVISIONAL M1–M2**. La verificación
 Python–SimaPro con M3 sigue pendiente.
 
 ## Preparación académica del manuscrito previa a M3
@@ -64,13 +66,13 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-Tras la revisión supervisora de M3-07B1, continuar con M3-07B2 según su alcance
-autorizado. Las tablas, figuras, narrativa, conclusiones y comprobaciones
+Someter M3-07B2 a revisión supervisora antes de iniciar la incorporación
+académica. Las tablas, figuras, narrativa, conclusiones y comprobaciones
 documentales deberán corresponder a la misma corrida.
 
 ## Dependencias y bloqueos
 
-- Dependencia inmediata de M3-07B2: revisión supervisora de la sensibilidad climática.
+- La incorporación académica de M3-07B2 depende de su revisión supervisora.
 - La discusión completa y las conclusiones finales requieren la nueva corrida y su revisión.
 - La trazabilidad final objetivos–resultados–conclusiones se realizará después de M3 sobre la corrida definitiva.
 - La verificación bibliográfica restante se limita a las fuentes activas aún
@@ -81,8 +83,8 @@ documentales deberán corresponder a la misma corrida.
 
 ## Próximos hitos
 
-1. Obtener la revisión supervisora de M3-07B1.
-2. Continuar M3-07B2 y actualizar los productos académicos para M3 conforme a la autorización correspondiente.
+1. Obtener la revisión supervisora de M3-07B2.
+2. Actualizar los productos académicos para M3 conforme a la autorización correspondiente.
 3. Completar la trazabilidad final entre objetivos, resultados y conclusiones.
 4. Completar, antes de la versión definitiva, los pendientes bibliográficos
    específicos conservados en `docs/REFERENCIAS_TFG.md`.

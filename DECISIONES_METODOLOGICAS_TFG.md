@@ -669,6 +669,31 @@ volumen anual de agua, el balance de N total y TAN y el ciclo del tractor.
 El resultado corresponde exclusivamente al cambio de la estimación eléctrica
 del bombeo.
 
+## 18. Sensibilidad determinística del nitrógeno y de la eutrofización
+
+M3-07B2 conserva la corrida central. Las concentraciones Kjeldahl de N fresco
+de M1, M2 y M3 se ensayan por separado como entradas comunes a los dos
+escenarios, manteniendo el reparto operativo y la caracterización EF 3.1.
+Las jornadas observadas son contrastes determinísticos de variabilidad experimental.
+
+El supuesto de generación se explora entre 7 y 10 % del peso vivo por día,
+intervalo bibliográfico de la sección 4. Se preservan el prorrateo por
+permanencia en sala, el estiércol fresco paleado y el consumo anual de agua
+publicados. El remanente de A y el depósito íntegro de B se recalculan en la
+misma base húmeda. El rango explora un supuesto estructural de actividad y
+no estima la incertidumbre de la excreción en sala para la lechería.
+
+El contraste con líquidos conserva el promedio equiponderado de M2 y M3 y
+las dos jornadas por separado. M1 permanece excluido de la agregación a la
+espera de aclaración analítica del CIA. El rebalse extraordinario de purines M2
+limita su representatividad y se conserva sin imputar pérdidas ni excluir la
+jornada. La carga extrapolada resulta de la concentración Kjeldahl y la masa
+anual teórica de mezcla. Para el diagnóstico condicionado se mantienen las
+etapas anteriores y se escalan juntos N total y TAN en A4 y B2 respecto de
+la carga propagada. El cambio de transferencia queda sin destino atribuido.
+Los umbrales expresan igualdad matemática de impactos y no representan una
+descarga observada, un balance alternativo cerrado ni una calibración.
+
 ## Decisión M3-04B — Elegibilidad gravimétrica y corrección documental LASA
 
 Mateo y ChatGPT aprobaron excluir selectivamente BI31 y BI32 de los

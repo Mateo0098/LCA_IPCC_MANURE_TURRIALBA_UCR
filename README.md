@@ -49,6 +49,8 @@ M3-06 promovió los estimadores definitivos y regeneró el inventario y los
 impactos. M3-07A3 consolidó la referencia publicada para el bombeo y actualizó
 su aporte climático. M3-07B1 regeneró la sensibilidad climática con M3,
 incluidos los umbrales de inversión y la alternativa energética de bombeo.
+M3-07B2 evalúa la sensibilidad de la eutrofización a la concentración de N
+fresco, la generación de estiércol y las cargas líquidas de aplicación.
 Las tablas y figuras generales de tesis y el manuscrito conservan la corrida
 **PROVISIONAL M1–M2**. Sigue pendiente la verificación externa con SimaPro.
 El estado de revisión y dependencias se mantiene en `docs/PLAN_CIERRE_TFG.md`.
@@ -133,11 +135,12 @@ y, cuando se ejecuta sin `--sin-graficos`, genera gráficos exploratorios en
 oficial. El orquestador no escribe productos de ingestión o integración y no
 ejecuta la sensibilidad, los generadores académicos ni la verificación externa.
 
-Para regenerar la sensibilidad climática sobre la corrida M3 validada, ejecutar
-`python scripts/generate_acv_sensitivity.py`. El procedimiento reproduce
-primero los impactos centrales, evalúa las perturbaciones en memoria, regenera
-`outputs/sensibilidad_acv/` y verifica su vigencia. El alcance se detalla en
-`README_METODOLOGIA.md`.
+Para regenerar la sensibilidad sobre la corrida M3 validada, ejecutar
+`python scripts/generate_acv_sensitivity.py` para clima y el mismo comando
+con `--nitrogeno` para eutrofización. Ambas ejecuciones reproducen primero los
+impactos centrales, evalúan las perturbaciones en memoria y verifican la
+vigencia de sus productos en `outputs/sensibilidad_acv/`. El alcance se detalla
+en `README_METODOLOGIA.md`.
 
 ## Fronteras activas
 

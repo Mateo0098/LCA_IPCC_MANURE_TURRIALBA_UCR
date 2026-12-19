@@ -152,7 +152,7 @@ def _management_stage(
     )
 
 
-def _soil_application(chain: str, stage: str, n_applic: float, tan_applic: float, p: dict[str, float]) -> ApplicationRow:
+def soil_application(chain: str, stage: str, n_applic: float, tan_applic: float, p: dict[str, float]) -> ApplicationRow:
     if not 0.0 <= tan_applic <= n_applic:
         raise ValueError(f"TAN aplicado fuera de N total en {stage}")
     nh3_n = tan_applic * p["emep_application_nh3_n_fraction_tan"]
@@ -186,16 +186,25 @@ def _soil_application(chain: str, stage: str, n_applic: float, tan_applic: float
     )
 
 
-def build_ledger() -> tuple[list[ManagementRow], list[ApplicationRow], dict[str, float]]:
+def build_ledger(
+    *, fresh_n_fraction: float | None = None,
+    masses_kg: dict[tuple[str, int], float] | None = None,
+) -> tuple[list[ManagementRow], list[ApplicationRow], dict[str, float]]:
+    """Construye el balance con las fronteras activas o con un caso en memoria."""
     p, chemistry, masses = load_inputs()
-    fresh_fraction = wet_n_fraction(chemistry[("A", 1)])
-    fresh_n_a1 = float(masses[("A", 1)]["masa_total_kg_eq"]) * fresh_fraction
-    fresh_n_a3 = float(masses[("A", 3)]["masa_total_kg_eq"]) * fresh_fraction
-    fresh_n_b1 = float(masses[("B", 1)]["masa_total_kg_eq"]) * fresh_fraction
+    if masses_kg is None:
+        masses_kg = {key: float(row["masa_total_kg_eq"]) for key, row in masses.items()}
+    if masses_kg.keys() != masses.keys() or not all(math.isfinite(m) and m > 0 for m in masses_kg.values()):
+        raise ValueError("Se requieren masas positivas y finitas en las seis etapas.")
+    fresh_fraction = wet_n_fraction(chemistry[("A", 1)]) if fresh_n_fraction is None else fresh_n_fraction
+    if not 0 < fresh_fraction <= 1:
+        raise ValueError("Fracción húmeda de N fresco fuera de (0, 1].")
+    fresh_n_a1 = masses_kg[("A", 1)] * fresh_fraction
+    fresh_n_a3 = masses_kg[("A", 3)] * fresh_fraction
+    fresh_n_b1 = masses_kg[("B", 1)] * fresh_fraction
     derived_references = {
-        "A2": float(masses[("A", 2)]["masa_total_kg_eq"]) * wet_n_fraction(chemistry[("A", 2)]),
-        "A4": float(masses[("A", 4)]["masa_total_kg_eq"]) * wet_n_fraction(chemistry[("A", 4)]),
-        "B2": float(masses[("B", 2)]["masa_total_kg_eq"]) * wet_n_fraction(chemistry[("B", 2)]),
+        f"{key[0]}{key[1]}": masses_kg[key] * wet_n_fraction(chemistry[key])
+        for key in (("A", 2), ("A", 4), ("B", 2))
     }
     tan_a1 = fresh_n_a1 * p["fresh_manure_tan_fraction"]
     a1 = _management_stage(
@@ -215,7 +224,7 @@ def build_ledger() -> tuple[list[ManagementRow], list[ApplicationRow], dict[str,
         ),
         soil_frac_leach=p["soil_frac_leach"],
     )
-    a2_mass = float(masses[("A", 2)]["masa_total_kg_eq"])
+    a2_mass = masses_kg[("A", 2)]
     a2_nh3_n = a2_mass / 1000.0 * p["komakech_nh3_factor"] / 1000.0 / KG_N_TO_NH3
     a2 = _management_stage(
         chain="A1→A2", stage="A2: Lombricompostaje", n_total_in=a1.n_total_out_kg,
@@ -249,8 +258,8 @@ def build_ledger() -> tuple[list[ManagementRow], list[ApplicationRow], dict[str,
 
     a3 = slurry("A3→A4", "A3: Almacenamiento de aguas verdes", fresh_n_a3, derived_references["A4"])
     b1 = slurry("B1→B2", "B1: Almacenamiento de purines", fresh_n_b1, derived_references["B2"])
-    a4 = _soil_application("A3→A4", "A4: Aplicación de aguas verdes en campos de pastoreo", a3.n_total_out_kg, a3.tan_out_kg, p)
-    b2 = _soil_application("B1→B2", "B2: Aplicación de purines en campo de pastoreo", b1.n_total_out_kg, b1.tan_out_kg, p)
+    a4 = soil_application("A3→A4", "A4: Aplicación de aguas verdes en campos de pastoreo", a3.n_total_out_kg, a3.tan_out_kg, p)
+    b2 = soil_application("B1→B2", "B2: Aplicación de purines en campo de pastoreo", b1.n_total_out_kg, b1.tan_out_kg, p)
     return [a1, a2, a3, b1], [a4, b2], derived_references
 
 
@@ -422,25 +431,30 @@ def productive_ledger_rows(
     return sorted(rows, key=lambda item: order[str(item["stage"])[:2]])
 
 
+def wet_vs_fraction(escenario: str, etapa: int) -> float:
+    from acv_masa_seca import convertir_vs_base_humeda, obtener_fraccion_masa_seca_etapa
+    from acv_parametros_etapa import obtener_parametros_etapa
+
+    params = obtener_parametros_etapa(escenario, etapa)
+    dry_fraction = obtener_fraccion_masa_seca_etapa(escenario, etapa)
+    return convertir_vs_base_humeda(params["vs_t_pct"], dry_fraction)
+
+
 def _annual_ch4(
     escenario: str,
     etapa: int,
     *,
     b0_m3_ch4_per_kg_vs: float | None = None,
     mcf_pct: float | None = None,
+    mass_kg: float | None = None,
 ) -> float:
     """Conserva el cálculo IPCC vigente de CH4 y lo anualiza con la masa activa."""
     from acv_factores_manejo_estiercol import obtener_factores_manejo_ipcc
-    from acv_masa_seca import convertir_vs_base_humeda, obtener_fraccion_masa_seca_etapa
-    from acv_parametros_etapa import obtener_parametros_etapa
     from ecuaciones_acv import ef_ch4
 
-    params = obtener_parametros_etapa(escenario, etapa)
     factors = obtener_factores_manejo_ipcc(escenario, etapa)
-    dry_fraction = obtener_fraccion_masa_seca_etapa(escenario, etapa)
-    vs_wet = convertir_vs_base_humeda(params["vs_t_pct"], dry_fraction)
     ledger_parameters, _, masses = load_inputs()
-    mass = float(masses[(escenario, etapa)]["masa_total_kg_eq"])
+    mass = float(masses[(escenario, etapa)]["masa_total_kg_eq"]) if mass_kg is None else mass_kg
     b0 = (
         ledger_parameters["dairy_b0_m3_ch4_per_kg_vs"]
         if b0_m3_ch4_per_kg_vs is None
@@ -452,7 +466,7 @@ def _annual_ch4(
     if not math.isfinite(mcf) or not 0.0 <= mcf <= 100.0:
         raise ValueError(f"MCF inválido para sensibilidad: {mcf}")
     return ef_ch4(
-        VS_T=vs_wet,
+        VS_T=wet_vs_fraction(escenario, etapa),
         B0_T=b0,
         MCF=mcf,
         AWMS=ledger_parameters["awms_assigned_stream_fraction"],
@@ -471,12 +485,25 @@ def productive_emission_rows(
     modifican tablas, parámetros ni salidas canónicas. B0 se aplica coherentemente a
     todas las etapas que producen CH4; los MCF solo sustituyen las claves indicadas.
     """
+    management, applications, _ = build_ledger()
+    return emission_rows_from_ledger(
+        management, applications, b0_m3_ch4_per_kg_vs=b0_m3_ch4_per_kg_vs,
+        mcf_overrides_pct=mcf_overrides_pct,
+    )
+
+
+def emission_rows_from_ledger(
+    management: list[ManagementRow], applications: list[ApplicationRow], *,
+    masses_kg: dict[tuple[str, int], float] | None = None,
+    b0_m3_ch4_per_kg_vs: float | None = None,
+    mcf_overrides_pct: dict[tuple[str, int], float] | None = None,
+) -> dict[tuple[str, int], dict[str, float | int]]:
+    """Convierte balances de manejo y aplicación a emisiones moleculares anuales."""
     mcf_overrides_pct = dict(mcf_overrides_pct or {})
     allowed_mcf_keys = {("A", 1), ("A", 2), ("A", 3), ("B", 1)}
     unexpected = set(mcf_overrides_pct) - allowed_mcf_keys
     if unexpected:
         raise ValueError(f"Overrides de MCF fuera de etapas con CH4: {sorted(unexpected)}")
-    management, applications, _ = build_ledger()
     by_management = {row.stage[:2]: row for row in management}
     by_application = {row.stage[:2]: row for row in applications}
     result: dict[tuple[str, int], dict[str, float | int]] = {}
@@ -496,6 +523,7 @@ def productive_emission_rows(
                     *key,
                     b0_m3_ch4_per_kg_vs=b0_m3_ch4_per_kg_vs,
                     mcf_pct=mcf_overrides_pct.get(key),
+                    mass_kg=None if masses_kg is None else masses_kg[key],
                 ),
                 "N2O_ec2": stage.n2o_n_direct_ipcc_kg * KG_N_TO_N2O,
                 "N2O_ec5": stage.n2o_indirect_vol_kg,

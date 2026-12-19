@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "processed/masa_total_escenario_etapa.csv": "1e2e6788be1c291f2c6df24778c802f7546ffab0b281c2ab06dbd52178a64898",
+    "processed/acv_factores_equivalencia.csv": "89e5601d5119a63de4c974231f22a12feb93ee4815b9a91ddb9077d0738b158e",
+    "processed/acv_inventario_recursos_operativos.csv": "9144334e67a5d2b862ab552fff43ca159509808c066e7c6d2b6be071087a0750",
+    "processed/acv_parametros_escenario_etapa.csv": "b2e8a0f5408fff2011a696918dab3c252bf16913891cc3a2e84ba6826f811ef3",
+    "processed/acv_parametros_operativos.csv": "71d6b7d6ea6dcd93adf8fc496bac3f39ba8b247987623123100eb768d02b0aab",
+    "processed/acv_factores_imn_recursos_operativos.csv": "f93df0a017f79b4c93c598217982bcf2658db6806a35c253d324ebc860402c07",
+    "processed/reactive_n_ledger.csv": "7d24331a004d9375591f314fc85895da0c35adb07885abec2ab0f49804082c41",
+    "processed/reactive_n_ledger_parameters.csv": "95da6e503fb9fc94d631c208e8e2e57c93d139d6b6070885c0fd5076abb54d70",
+    "processed/ipcc_sistemas_manejo_estiercol_factores.csv": "260be8e704520f02dc447135a62d70521815135a0719867e9ea1cb75e34e7f2d",
+    "processed/ipcc_sistema_manejo_por_etapa.csv": "a301bf776ad0bb082d487276ccb374aa02d4b5bb6cfe42dbcaef62278895e64d",
+    "processed/ipcc_factores_manejo_overrides_etapa.csv": "c2ef199b0e8ad98a9f8bccd352ae699a72170b42272258a2850eaf597b40ba4e",
+    "processed/ACV_resumen_emisiones.csv": "4ed4113647c24cff5806194704ba7f58e9ec97e30111613dbc7972e8b473a1f4",
+    "processed/acv_impacto_por_etapa_escenario.csv": "e910129b03cd5612b9622db4d2302aae5def63370d0b5eb934f3c9aedf4643cc",
+    "processed/acv_impacto_total_por_escenario.csv": "9f1d4cf402c7682b85100254f6a65d01299a3ea8b9044acf5a52e0ab212b5bc3",
+    "Academic_documents/references/parametros_operativos_sanchez_2026.csv": "4eb8a05e68cc76b98010ebfac94c4cb3e878148b348aee4db817fb33627f9380",
+    "Academic_documents/references/Sanchez-ganado.pdf": "69893bd2ea2dd1c91465d64c0a2f4e5e6fb6d7037618c9887ffca9cd75a1f713",
+    "processed/muestreos_transformacion_masa_interjornada.csv": "f4e239c096630e9856060f3f71b6356eee75f391fb5d3614d21c4b559c95dfb0",
+    "processed/masa_total_factor_overrides.csv": "7ac94e2b3dfe29c388c4e3e9ce93f7a8b9b099cfff80d9154f0659311a5350af",
+    "processed/muestreos_resumen_intrajornada.csv": "b48703bdc7080a034be3f7d8df0db0c23fe1ab0a56ef948f027563f5b61609a9"
+  },
+  "code": {
+    "scripts/generate_acv_sensitivity.py": "be28311c55af66cf28c204f52ef99ac5504ff156e18b7d15d07b82d5aa7c8e6f",
+    "scripts/reactive_n_ledger.py": "6ec2694392c982f2cb3481b4cfb8b726553c0887ed5e22a6b9440edd500fa73d",
+    "scripts/ecuaciones_acv.py": "ae36406e4ab07295318fbf043a2caf720d1ec0f9d23b83b0e87a292a4d36e6c3",
+    "scripts/acv_factores_manejo_estiercol.py": "d9af861473cb401d25a4c01b784bc2353e652e153ef8efd37b842c2a3593344f",
+    "scripts/acv_masa_seca.py": "4d195a4fbf926897770488f3da5fdb0df34812a36a0900cb4bfc80290b400c8b",
+    "scripts/acv_parametros_etapa.py": "a96b2fd54a5aab7bce7ade13000bcec71bf9bc91b54580f278fdbc568de52181",
+    "scripts/compute_acv_impact_equivalents.py": "d752b8c0be1af2684901514be33db63a1835c0ef524c9be2d0bd5709752231dc",
+    "scripts/compute_operational_inventory.py": "6460cf26f812dea3c04a5b4bfa84a2f55b3ce35471a7bf37deba34a609c338a7",
+    "scripts/imn_operational_factors.py": "0d96cb08137438818a5d338da2294f2fcebb33ca05245b4c746563632fd7deb3",
+    "scripts/scientific_numeric_presentation.py": "87ee15ad0b7fe6f1f5c22d8e7e2995dc537414d87c346f5e6c2aad836774b655",
+    "scripts/generate_nitrogen_sensitivity.py": "92c2107ab07aca89f5166a4849bd651e11a3b3c650d11ceefc1940c018e45676",
+    "scripts/compute_masa_etapas_escenarios.py": "6d9659083866e6c483b0e2e88bc048a5fa9c8cbe976d59cc07725dae43341048",
+    "scripts/sampling_integration_rules.py": "36f90110737543ab2389eccfba6bd6a7181245a9d4802e1c72185c53889bdec1"
+  },
+  "products": {
+    "sensibilidad_n_comparacion.csv": "3de97b433918bd0b3d9eb2af7fb9c5644e602d837a8e674d59974eb7997a059f",
+    "sensibilidad_n_por_etapa.csv": "c209af46c5b733faf7f3e09fb0183b571a74bfe95412bcd0d7e2d8f04331b30b",
+    "sensibilidad_n_aportes_centrales.csv": "e29c4628aa80b26c1f0ac703d13337b8eb9dfd6b62c53a5ab60c6f02394fe312",
+    "sensibilidad_n_contraste_liquidos.csv": "90cd653933ef9abe5b57666c9c3e1479e0181f1a5373db023241aaa11e9db1ec",
+    "sensibilidad_n_umbral_aplicacion.csv": "f1eeb99d0d09416ee7de56ada3b1558b61d1cfe52a1850699edd2a1aba6aeeb9",
+    "figura_umbral_eutrofizacion.png": "2d6f61f0cf72c84ef9c8439292ac42f23d74b56f5c90fe607e18966424d78b3c"
+  }
+}

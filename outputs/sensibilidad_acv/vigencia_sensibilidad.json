@@ -25,8 +25,8 @@
     "ACV_resumen_emisiones.csv": "4ed4113647c24cff5806194704ba7f58e9ec97e30111613dbc7972e8b473a1f4"
   },
   "calculation_sha256": {
-    "generate_acv_sensitivity.py": "a3ed8989b58444f4c0449c05d10e5f5fb77ba07a45bfb1c9ad34303377f77c35",
-    "reactive_n_ledger.py": "15911c02fd033038bc14a04648b3be2be7afef60260a3ef744831b588f77e9d5",
+    "generate_acv_sensitivity.py": "be28311c55af66cf28c204f52ef99ac5504ff156e18b7d15d07b82d5aa7c8e6f",
+    "reactive_n_ledger.py": "6ec2694392c982f2cb3481b4cfb8b726553c0887ed5e22a6b9440edd500fa73d",
     "ecuaciones_acv.py": "ae36406e4ab07295318fbf043a2caf720d1ec0f9d23b83b0e87a292a4d36e6c3",
     "acv_factores_manejo_estiercol.py": "d9af861473cb401d25a4c01b784bc2353e652e153ef8efd37b842c2a3593344f",
     "acv_masa_seca.py": "4d195a4fbf926897770488f3da5fdb0df34812a36a0900cb4bfc80290b400c8b",
@@ -45,6 +45,6 @@
     "climate_figure_svg": "5efdd7d7f49798d5e1b993e07f91e47b7d146cfaf0b843c8b43f39bb85945c9e",
     "exploration": "7df04c335836b62b357a5a2966af7bf0b0e7ac04f08c1e8ced74e372c3f143e0",
     "pump": "f75c66a8e3d947d6ef938b918edf99ea87f08e169ef94220746b5ba014e455c5",
-    "manifest": "48c856d5d4ea6b0294aebc4e558c72f3aec0937938995a473ddc7f92f662a287"
+    "manifest": "979f6a0310ab149fc50578b6931f4a145f31b4ec01124c4152dafa3bd40ff27b"
   }
 }

@@ -1,4 +1,4 @@
-"""Sensibilidad climática determinística de la corrida definitiva del ACV.
+"""Sensibilidad determinística de la corrida definitiva del ACV.
 
 La evaluación reutiliza el inventario productivo y la caracterización EF 3.1 en
 memoria. No modifica los parámetros, las emisiones ni los impactos canónicos.
@@ -121,15 +121,23 @@ def _impact_case(
         b0_m3_ch4_per_kg_vs=b0,
         mcf_overrides_pct=mcf,
     )
+    return characterize_emissions(
+        emission_rows, load_functional_reference(MASSES),
+        _operational_case() if resources is None else resources,
+    )
+
+
+def characterize_emissions(
+    emission_rows: dict[tuple[str, int], dict[str, float | int]],
+    reference: float,
+    resources: pd.DataFrame,
+) -> pd.DataFrame:
     emissions = pd.DataFrame(emission_rows.values()).sort_values(["Escenario", "Etapa"])
     emission_columns = [column for column in emissions if column not in {"Escenario", "Etapa"}]
     emissions[emission_columns] = emissions[emission_columns].apply(
         pd.to_numeric, errors="coerce"
     ).fillna(0.0)
     factors = load_factors(FACTORS)
-    reference = load_functional_reference(MASSES)
-    if resources is None:
-        resources = _operational_case()
     return compute_impacts(emissions, factors, reference, resources)
 
 
@@ -912,7 +920,9 @@ def _write_manifest(
     )
     electric = pump["Electricidad por escenario (kWh/año)"]
     reduction = pump["Reducción de A respecto a B (%)"]
-    manifest = f"""# Sensibilidad climática del análisis de ciclo de vida
+    manifest = f"""# Sensibilidad del análisis de ciclo de vida
+
+## Sensibilidad climática
 
 Corrida definitiva con M3 y régimen de lavado publicado. El flujo de referencia
 es {fixed(reference, 2)} kg de estiércol fresco por año. La unidad funcional
@@ -983,9 +993,41 @@ total y nitrógeno amoniacal total permanecen invariantes.
   El registro de huellas cubre entradas productivas, código de cálculo y productos.
   Los valores relativos B respecto de A y A respecto de B usan, respectivamente,
   A y B en el denominador.
+
+## Sensibilidad de nitrógeno y eutrofización
+
+- `sensibilidad_n_comparacion.csv` presenta impactos anuales y por unidad
+  funcional, diferencias B − A y la clasificación por categoría.
+- `sensibilidad_n_por_etapa.csv` contiene masas, flujos de nitrógeno y emisiones.
+  Las diferencias de transferencia del diagnóstico de aplicación quedan explícitas.
+- `sensibilidad_n_aportes_centrales.csv` descompone la diferencia por etapa y sustancia.
+- `sensibilidad_n_contraste_liquidos.csv` compara las referencias Kjeldahl con
+  el nitrógeno propagado. `sensibilidad_n_umbral_aplicacion.csv` y
+  `figura_umbral_eutrofizacion.png` muestran las condiciones de inversión al
+  variar conjuntamente el nitrógeno total y amoniacal en la aplicación.
+  La línea de la figura indica igual impacto. El diagnóstico mantiene las
+  etapas previas fijas y carece de cierre del escenario completo.
+- Regeneración con `python scripts/generate_acv_sensitivity.py --nitrogeno`.
+  La opción `--verificar-nitrogeno` comprueba las huellas del bloque.
 """
     SENSITIVITY_MANIFEST.write_text(manifest, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--nitrogeno", action="store_true", help="Genera el bloque de eutrofización.")
+    selection.add_argument("--verificar-nitrogeno", action="store_true", help="Comprueba las huellas del bloque de eutrofización.")
+    args = parser.parse_args()
+    if args.nitrogeno or args.verificar_nitrogeno:
+        from generate_nitrogen_sensitivity import generate, validate_freshness
+
+        if args.nitrogeno:
+            generate()
+        else:
+            validate_freshness()
+            print("Vigencia de la sensibilidad de nitrógeno verificada.")
+    else:
+        main()

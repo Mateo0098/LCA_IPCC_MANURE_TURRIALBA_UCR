@@ -485,8 +485,8 @@ el caso central antes de las perturbaciones y coteja las huellas de los
 archivos productivos al principio y al final.
 
 El mismo generador escribe `vigencia_sensibilidad.json`, que enlaza mediante
-SHA-256 las entradas y los impactos canónicos, el código de cálculo y todos
-los productos de sensibilidad. Para archivos de texto se normalizan los
+SHA-256 las entradas y los impactos canónicos, el código de cálculo y los
+productos de sensibilidad climática. Para archivos de texto se normalizan los
 saltos de línea de Windows y Linux al calcular las huellas. Antes de construir el documento,
 `scripts/generate_integral_tfg_docx.py` verifica las huellas, la completitud de
 casos, escenarios, etapas y categorías, y contrasta sin redondeo los dos casos
@@ -498,6 +498,51 @@ se detiene y debe ejecutarse nuevamente:
 
 ```powershell
 .venv\Scripts\python.exe scripts\generate_acv_sensitivity.py
+```
+
+### Nitrógeno y eutrofización en M3
+
+M3-07B2 aplica las fronteras de la sección 18 de las decisiones metodológicas.
+Reutiliza el ledger y recalcula las pérdidas, el nitrógeno transferido y las
+emisiones para cada concentración de N fresco. Los factores de emisión y la
+caracterización permanecen fijos, incluida la contribución de NH₃ de A2 basada
+en la masa húmeda. Con las masas fijas, los impactos son afines en la
+concentración común de N fresco. La constancia aproximada de la diferencia
+relativa responde a esa estructura.
+
+Para la generación de estiércol, el productor de masas recalcula el depósito
+en sala, el remanente, la masa de las mezclas y el nuevo flujo funcional.
+Se recalculan los sólidos volátiles, N, TAN y las emisiones con las mismas
+composiciones específicas. Electricidad y diésel conservan sus actividades
+anuales por el régimen de lavado y el ciclo observado del tractor fijados en
+el modelo. La sensibilidad conserva estos supuestos operativos y recalcula
+su expresión por unidad funcional. Los factores comunes de manejo y aplicación
+líquidos producen el mismo incremento anual en ambos escenarios por cada kg
+adicional de estiércol. Por ello, B − A anual se mantiene, con una diferencia
+por unidad funcional menor al aumentar el depósito.
+
+El contraste líquido multiplica la concentración Kjeldahl de cada jornada o
+de la media M2–M3 por la masa teórica de la mezcla de cada corriente. El
+diagnóstico condicionado usa factores de escala `s_A` y `s_B` entre 0 y 1,
+aplicados simultáneamente a N total y TAN dentro de cada etapa de aplicación.
+Para cada categoría, si `C_A4` y `C_B2` son los impactos de aplicación centrales
+y `D_previo` es B − A fuera de la aplicación, la diferencia se expresa como
+`D_previo + s_B × C_B2 − s_A × C_A4`. Fijado `s_A`, el cruce ocurre en
+`s_B = (s_A × C_A4 − D_previo) / C_B2` dentro del dominio. Se comprueba con
+las ecuaciones productivas a ambos lados. El caso M2 está cerca del cruce
+terrestre, por lo que la clasificación condicionada de esa jornada exige
+especial cautela. Las proporciones se basan en el TAN modelado y las campañas
+líquidas de cada escenario ocurrieron en fechas distintas.
+
+La opción `--nitrogeno` genera tablas por etapa, diferencias por sustancia,
+comparaciones anuales y funcionales, contrastes, umbrales y una figura. El
+registro `vigencia_sensibilidad_n.json` enlaza los insumos, el código y los
+productos del bloque. Su verificación se ejecuta por separado en esta fase,
+dado que la incorporación al manuscrito sigue pendiente.
+
+```powershell
+.venv\Scripts\python.exe scripts\generate_acv_sensitivity.py --nitrogeno
+.venv\Scripts\python.exe scripts\generate_acv_sensitivity.py --verificar-nitrogeno
 ```
 
 ## Contraste bibliográfico de A2

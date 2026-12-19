@@ -66,7 +66,7 @@ hasta resolverla y nunca se interpreta como fuente del estado vigente.
 | `outputs/documentos_tfg/reporte_validacion_provisional_m1_m2.md` | Evidencia de la validación académica provisional | Generador histórico recuperable desde Git | Solo corresponde al manuscrito M1–M2 | Histórico; permanece íntegro hasta la actualización académica |
 | `outputs/documentos_tfg/trazabilidad_conclusiones_tfg.md` | Matriz de conclusiones y objetivos | `scripts/generate_conclusions_docx.py` | Conclusiones, objetivos o resultados | Generado |
 | `outputs/qa_qc_simapro_ef31/MANIFIESTO_QA_QC.md` | Estado, exclusiones y huellas de los insumos reproducibles para verificación externa EF 3.1 | `scripts/generate_simapro_ef31_qa.py` | Factores EF 3.1, inventario foreground o impactos canónicos | Generado; independiente de la evidencia histórica presencial |
-| `outputs/sensibilidad_acv/README.md` | Alcance, parámetros, vigencia y productos de la sensibilidad climática determinística | `scripts/generate_acv_sensitivity.py` | Inventario, impactos, MCF, B₀, bombeo, interpretación o comprobación de vigencia | Generado con la corrida definitiva M3 y el lavado consolidado |
+| `outputs/sensibilidad_acv/README.md` | Alcance, parámetros, vigencia y productos de la sensibilidad climática y de eutrofización | `scripts/generate_acv_sensitivity.py` | Inventario, impactos, parámetros explorados o comprobación de vigencia | Generado con la corrida definitiva M3 y el lavado consolidado |
 
 Los manifiestos generados no deben corregirse manualmente cuando la corrección
 pueda aplicarse en su generador. Deben pertenecer a la misma corrida que los
@@ -104,6 +104,10 @@ outputs que describen.
   central y evalúa en memoria MCF, B₀, su exploración conjunta y el bombeo.
   Genera las tablas, la figura y el registro de huellas. La comprobación de
   vigencia coteja entradas, código y productos antes de consumir la sensibilidad.
+  La opción `--nitrogeno` delega el bloque de eutrofización al módulo
+  `scripts/generate_nitrogen_sensitivity.py`, que reutiliza el cálculo de masas,
+  el ledger, las emisiones y la caracterización. Sus huellas enlazan además las
+  fuentes de las perturbaciones y se comprueban con `--verificar-nitrogeno`.
 
 Estos componentes describen el estado vigente y no constituyen decisiones
 pendientes. Cuando una auditoría puntual quede resuelta, su resultado permanente

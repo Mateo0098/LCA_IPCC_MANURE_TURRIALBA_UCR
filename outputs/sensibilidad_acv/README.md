@@ -1,4 +1,6 @@
-# Sensibilidad climática del análisis de ciclo de vida
+# Sensibilidad del análisis de ciclo de vida
+
+## Sensibilidad climática
 
 Corrida definitiva con M3 y régimen de lavado publicado. El flujo de referencia
 es 26 278,73 kg de estiércol fresco por año. La unidad funcional
@@ -71,3 +73,19 @@ total y nitrógeno amoniacal total permanecen invariantes.
   El registro de huellas cubre entradas productivas, código de cálculo y productos.
   Los valores relativos B respecto de A y A respecto de B usan, respectivamente,
   A y B en el denominador.
+
+## Sensibilidad de nitrógeno y eutrofización
+
+- `sensibilidad_n_comparacion.csv` presenta impactos anuales y por unidad
+  funcional, diferencias B − A y la clasificación por categoría.
+- `sensibilidad_n_por_etapa.csv` contiene masas, flujos de nitrógeno y emisiones.
+  Las diferencias de transferencia del diagnóstico de aplicación quedan explícitas.
+- `sensibilidad_n_aportes_centrales.csv` descompone la diferencia por etapa y sustancia.
+- `sensibilidad_n_contraste_liquidos.csv` compara las referencias Kjeldahl con
+  el nitrógeno propagado. `sensibilidad_n_umbral_aplicacion.csv` y
+  `figura_umbral_eutrofizacion.png` muestran las condiciones de inversión al
+  variar conjuntamente el nitrógeno total y amoniacal en la aplicación.
+  La línea de la figura indica igual impacto. El diagnóstico mantiene las
+  etapas previas fijas y carece de cierre del escenario completo.
+- Regeneración con `python scripts/generate_acv_sensitivity.py --nitrogeno`.
+  La opción `--verificar-nitrogeno` comprueba las huellas del bloque.
