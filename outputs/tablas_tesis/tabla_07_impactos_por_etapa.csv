@@ -1,67 +1,67 @@
-﻿escenario,etapa,nombre_etapa,categoria_impacto,sustancia,emision,unidad_emision,factor_caracterizacion,unidad_factor,resultado_equivalente,unidad_equivalente,fuente_factor,observaciones
-A,1,Etapa 1: Precomposteo,Cambio climático,CH4,8.116596082143149,kg CH4,27.0,kg CO2-eq/kg CH4,219.148094217865,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",
-A,1,Etapa 1: Precomposteo,Cambio climático,N2O,1.123894148808095,kg N2O,273.0,kg CO2-eq/kg N2O,306.82310262460993,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",
-A,1,Etapa 1: Precomposteo,Eutrofización terrestre,NH3,21.166982685714284,kg NH3,13.47,mol N-eq/kg NH3,285.11925677657143,mol N-eq/año,"Environmental Footprint 3.1, JRC",
-A,1,Etapa 1: Precomposteo,Eutrofización terrestre,NOx as NO2,1.7898551535714284,NOX_AS_NO2,4.26,mol N-eq/kg NOx as NO2,7.624782954214285,mol N-eq/año,"Environmental Footprint 3.1, JRC",
-A,1,Etapa 1: Precomposteo,Eutrofización marina,NH3,21.166982685714284,kg NH3,0.092,kg N-eq/kg NH3,1.947362407085714,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-A,1,Etapa 1: Precomposteo,Eutrofización marina,NOx as NO2,1.7898551535714284,NOX_AS_NO2,0.389,kg N-eq/kg NOx as NO2,0.6962536547392857,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-A,1,Etapa 1: Precomposteo,Eutrofización marina,NO3,3.859861548571429,kg NO3,0.226,kg N-eq/kg NO3,0.8723287099771431,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-A,2,Etapa 2: Lombricompostaje,Cambio climático,CH4,4.631411857864032,kg CH4,27.0,kg CO2-eq/kg CH4,125.04812016232887,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",
-A,2,Etapa 2: Lombricompostaje,Cambio climático,N2O,0.4177590605254609,kg N2O,273.0,kg CO2-eq/kg N2O,114.04822352345083,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",
-A,2,Etapa 2: Lombricompostaje,Eutrofización terrestre,NH3,0.0951035986816,kg NH3,13.47,mol N-eq/kg NH3,1.2810454742411521,mol N-eq/año,"Environmental Footprint 3.1, JRC",
-A,2,Etapa 2: Lombricompostaje,Eutrofización terrestre,NOx as NO2,0.6622464068214287,NOX_AS_NO2,4.26,mol N-eq/kg NOx as NO2,2.8211696930592858,mol N-eq/año,"Environmental Footprint 3.1, JRC",
-A,2,Etapa 2: Lombricompostaje,Eutrofización marina,NH3,0.0951035986816,kg NH3,0.092,kg N-eq/kg NH3,0.0087495310787072,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-A,2,Etapa 2: Lombricompostaje,Eutrofización marina,NOx as NO2,0.6622464068214287,NOX_AS_NO2,0.389,kg N-eq/kg NOx as NO2,0.2576138522535358,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-A,2,Etapa 2: Lombricompostaje,Eutrofización marina,NO3,0.0,kg NO3,0.226,kg N-eq/kg NO3,0.0,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-A,3,Etapa 3: Almacenamiento de aguas verdes,Cambio climático,CH4,61.62330176144752,kg CH4,27.0,kg CO2-eq/kg CH4,1663.8291475590831,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",
-A,3,Etapa 3: Almacenamiento de aguas verdes,Cambio climático,N2O,0.1596910691879558,kg N2O,273.0,kg CO2-eq/kg N2O,43.59566188831194,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",
-A,3,Etapa 3: Almacenamiento de aguas verdes,Eutrofización terrestre,NH3,8.810593217892222,kg NH3,13.47,mol N-eq/kg NH3,118.67869064500825,mol N-eq/año,"Environmental Footprint 3.1, JRC",
-A,3,Etapa 3: Almacenamiento de aguas verdes,Eutrofización terrestre,NOx as NO2,0.0095361714828951,NOX_AS_NO2,4.26,mol N-eq/kg NOx as NO2,0.04062409051713312,mol N-eq/año,"Environmental Footprint 3.1, JRC",
-A,3,Etapa 3: Almacenamiento de aguas verdes,Eutrofización marina,NH3,8.810593217892222,kg NH3,0.092,kg N-eq/kg NH3,0.8105745760460844,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-A,3,Etapa 3: Almacenamiento de aguas verdes,Eutrofización marina,NOx as NO2,0.0095361714828951,NOX_AS_NO2,0.389,kg N-eq/kg NOx as NO2,0.003709570706846194,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-A,3,Etapa 3: Almacenamiento de aguas verdes,Eutrofización marina,NO3,0.0,kg NO3,0.226,kg N-eq/kg NO3,0.0,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-A,4,Etapa 4: Aplicación de aguas verdes en campos de pastoreo,Cambio climático,CH4,0.0,kg CH4,27.0,kg CO2-eq/kg CH4,0.0,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",
-A,4,Etapa 4: Aplicación de aguas verdes en campos de pastoreo,Cambio climático,N2O,0.7884450457452207,kg N2O,273.0,kg CO2-eq/kg N2O,215.24549748844524,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",
-A,4,Etapa 4: Aplicación de aguas verdes en campos de pastoreo,Eutrofización terrestre,NH3,14.477390563776146,kg NH3,13.47,mol N-eq/kg NH3,195.0104508940647,mol N-eq/año,"Environmental Footprint 3.1, JRC",
-A,4,Etapa 4: Aplicación de aguas verdes en campos de pastoreo,Eutrofización terrestre,NOx as NO2,1.5201154883116528,NOX_AS_NO2,4.26,mol N-eq/kg NOx as NO2,6.475691980207641,mol N-eq/año,"Environmental Footprint 3.1, JRC",
-A,4,Etapa 4: Aplicación de aguas verdes en campos de pastoreo,Eutrofización marina,NH3,14.477390563776146,kg NH3,0.092,kg N-eq/kg NH3,1.3319199318674053,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-A,4,Etapa 4: Aplicación de aguas verdes en campos de pastoreo,Eutrofización marina,NOx as NO2,1.5201154883116528,NOX_AS_NO2,0.389,kg N-eq/kg NOx as NO2,0.591324924953233,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-A,4,Etapa 4: Aplicación de aguas verdes en campos de pastoreo,Eutrofización marina,NO3,40.391640117995344,kg NO3,0.226,kg N-eq/kg NO3,9.128510666666948,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-B,1,Etapa 1: Almacenamiento de purines,Cambio climático,CH4,184.99556221002345,kg CH4,27.0,kg CO2-eq/kg CH4,4994.880179670633,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",
-B,1,Etapa 1: Almacenamiento de purines,Cambio climático,N2O,0.4793988358284892,kg N2O,273.0,kg CO2-eq/kg N2O,130.87588218117756,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",
-B,1,Etapa 1: Almacenamiento de purines,Eutrofización terrestre,NH3,26.449745455987465,kg NH3,13.47,mol N-eq/kg NH3,356.27807129215114,mol N-eq/año,"Environmental Footprint 3.1, JRC",
-B,1,Etapa 1: Almacenamiento de purines,Eutrofización terrestre,NOx as NO2,0.028627959787657,NOX_AS_NO2,4.26,mol N-eq/kg NOx as NO2,0.12195510869541881,mol N-eq/año,"Environmental Footprint 3.1, JRC",
-B,1,Etapa 1: Almacenamiento de purines,Eutrofización marina,NH3,26.449745455987465,kg NH3,0.092,kg N-eq/kg NH3,2.4333765819508466,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-B,1,Etapa 1: Almacenamiento de purines,Eutrofización marina,NOx as NO2,0.028627959787657,NOX_AS_NO2,0.389,kg N-eq/kg NOx as NO2,0.011136276357398573,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-B,1,Etapa 1: Almacenamiento de purines,Eutrofización marina,NO3,0.0,kg NO3,0.226,kg N-eq/kg NO3,0.0,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-B,2,Etapa 2: Aplicación de purines en campo de pastoreo,Cambio climático,CH4,0.0,kg CH4,27.0,kg CO2-eq/kg CH4,0.0,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",
-B,2,Etapa 2: Aplicación de purines en campo de pastoreo,Cambio climático,N2O,2.3669428664173946,kg N2O,273.0,kg CO2-eq/kg N2O,646.1754025319487,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",
-B,2,Etapa 2: Aplicación de purines en campo de pastoreo,Eutrofización terrestre,NH3,43.461692738369486,kg NH3,13.47,mol N-eq/kg NH3,585.429001185837,mol N-eq/año,"Environmental Footprint 3.1, JRC",
-B,2,Etapa 2: Aplicación de purines en campo de pastoreo,Eutrofización terrestre,NOx as NO2,4.563446153420987,NOX_AS_NO2,4.26,mol N-eq/kg NOx as NO2,19.440280613573403,mol N-eq/año,"Environmental Footprint 3.1, JRC",
-B,2,Etapa 2: Aplicación de purines en campo de pastoreo,Eutrofización marina,NH3,43.461692738369486,kg NH3,0.092,kg N-eq/kg NH3,3.9984757319299926,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-B,2,Etapa 2: Aplicación de purines en campo de pastoreo,Eutrofización marina,NOx as NO2,4.563446153420987,NOX_AS_NO2,0.389,kg N-eq/kg NOx as NO2,1.7751805536807639,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-B,2,Etapa 2: Aplicación de purines en campo de pastoreo,Eutrofización marina,NO3,121.2572835051862,kg NO3,0.226,kg N-eq/kg NO3,27.404146072172082,kg N-eq/año,"Environmental Footprint 3.1, JRC",
-A,1,Etapa 1: Precomposteo,Cambio climático,CO2 fósil (diésel),0.0,kg/año,1.0,kg CO2-eq/kg CO2,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-A,1,Etapa 1: Precomposteo,Cambio climático,CH4 fósil (diésel),0.0,kg/año,29.8,kg CO2-eq/kg CH4,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-A,1,Etapa 1: Precomposteo,Cambio climático,N2O (diésel),0.0,kg/año,273.0,kg CO2-eq/kg N2O,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-A,1,Etapa 1: Precomposteo,Cambio climático,Electricidad operativa (IMN),,no aplica,,no aplica,0.0,kg CO2-eq/año,IMN: consumo 2025,Resultado agregado; no emisión elemental
-A,2,Etapa 2: Lombricompostaje,Cambio climático,CO2 fósil (diésel),0.0,kg/año,1.0,kg CO2-eq/kg CO2,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-A,2,Etapa 2: Lombricompostaje,Cambio climático,CH4 fósil (diésel),0.0,kg/año,29.8,kg CO2-eq/kg CH4,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-A,2,Etapa 2: Lombricompostaje,Cambio climático,N2O (diésel),0.0,kg/año,273.0,kg CO2-eq/kg N2O,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-A,2,Etapa 2: Lombricompostaje,Cambio climático,Electricidad operativa (IMN),,no aplica,,no aplica,0.0,kg CO2-eq/año,IMN: consumo 2025,Resultado agregado; no emisión elemental
-A,3,Etapa 3: Almacenamiento de aguas verdes,Cambio climático,CO2 fósil (diésel),0.0,kg/año,1.0,kg CO2-eq/kg CO2,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-A,3,Etapa 3: Almacenamiento de aguas verdes,Cambio climático,CH4 fósil (diésel),0.0,kg/año,29.8,kg CO2-eq/kg CH4,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-A,3,Etapa 3: Almacenamiento de aguas verdes,Cambio climático,N2O (diésel),0.0,kg/año,273.0,kg CO2-eq/kg N2O,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-A,3,Etapa 3: Almacenamiento de aguas verdes,Cambio climático,Electricidad operativa (IMN),,no aplica,,no aplica,2.209010416666667,kg CO2-eq/año,IMN: consumo 2025,Resultado agregado; no emisión elemental
-A,4,Etapa 4: Aplicación de aguas verdes en campos de pastoreo,Cambio climático,CO2 fósil (diésel),476.8725,kg/año,1.0,kg CO2-eq/kg CO2,476.8725,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-A,4,Etapa 4: Aplicación de aguas verdes en campos de pastoreo,Cambio climático,CH4 fósil (diésel),0.069715,kg/año,29.8,kg CO2-eq/kg CH4,2.077507,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-A,4,Etapa 4: Aplicación de aguas verdes en campos de pastoreo,Cambio climático,N2O (diésel),0.0044566499999999,kg/año,273.0,kg CO2-eq/kg N2O,1.2166654499999727,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-A,4,Etapa 4: Aplicación de aguas verdes en campos de pastoreo,Cambio climático,Electricidad operativa (IMN),,no aplica,,no aplica,0.0,kg CO2-eq/año,IMN: consumo 2025,Resultado agregado; no emisión elemental
-B,1,Etapa 1: Almacenamiento de purines,Cambio climático,CO2 fósil (diésel),0.0,kg/año,1.0,kg CO2-eq/kg CO2,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-B,1,Etapa 1: Almacenamiento de purines,Cambio climático,CH4 fósil (diésel),0.0,kg/año,29.8,kg CO2-eq/kg CH4,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-B,1,Etapa 1: Almacenamiento de purines,Cambio climático,N2O (diésel),0.0,kg/año,273.0,kg CO2-eq/kg N2O,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-B,1,Etapa 1: Almacenamiento de purines,Cambio climático,Electricidad operativa (IMN),,no aplica,,no aplica,2.209010416666667,kg CO2-eq/año,IMN: consumo 2025,Resultado agregado; no emisión elemental
-B,2,Etapa 2: Aplicación de purines en campo de pastoreo,Cambio climático,CO2 fósil (diésel),476.8725,kg/año,1.0,kg CO2-eq/kg CO2,476.8725,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-B,2,Etapa 2: Aplicación de purines en campo de pastoreo,Cambio climático,CH4 fósil (diésel),0.069715,kg/año,29.8,kg CO2-eq/kg CH4,2.077507,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-B,2,Etapa 2: Aplicación de purines en campo de pastoreo,Cambio climático,N2O (diésel),0.0044566499999999,kg/año,273.0,kg CO2-eq/kg N2O,1.2166654499999727,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel
-B,2,Etapa 2: Aplicación de purines en campo de pastoreo,Cambio climático,Electricidad operativa (IMN),,no aplica,,no aplica,0.0,kg CO2-eq/año,IMN: consumo 2025,Resultado agregado; no emisión elemental
+﻿escenario,etapa,nombre_etapa,categoria_impacto,sustancia,emision,unidad_emision,factor_caracterizacion,unidad_factor,resultado_equivalente,unidad_equivalente,fuente_factor,observaciones,resultado_por_kg_estiercol_fresco
+A,1,A1: Precomposteo,Cambio climático,CH4,8.125595932200985,kg CH4/año,27.0,kg CO2-eq/kg CH4,219.3910901694266,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",,0.00834861998283122
+A,1,A1: Precomposteo,Cambio climático,N2O,1.5125867632752383,kg N2O/año,273.0,kg CO2-eq/kg N2O,412.93618637414005,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",,0.015713706944684686
+A,1,A1: Precomposteo,Eutrofización terrestre,NH3,28.48746731428572,kg NH3/año,13.47,mol N-eq/kg NH3,383.7261847234287,mol N-eq/año,"Environmental Footprint 3.1, JRC",,0.014602161333186349
+A,1,A1: Precomposteo,Eutrofización terrestre,NOx as NO2,2.408866721428572,kg NO₂/año,4.26,mol N-eq/kg NOx as NO2,10.261772233285717,mol N-eq/año,"Environmental Footprint 3.1, JRC",,0.00039049733815494086
+A,1,A1: Precomposteo,Eutrofización marina,NH3,28.48746731428572,kg NH3/año,0.092,kg N-eq/kg NH3,2.620846992914286,kg N-eq/año,"Environmental Footprint 3.1, JRC",,9.97326535006046e-05
+A,1,A1: Precomposteo,Eutrofización marina,NOx as NO2,2.408866721428572,kg NO₂/año,0.389,kg N-eq/kg NOx as NO2,0.9370491546357146,kg N-eq/año,"Environmental Footprint 3.1, JRC",,3.565809026813897e-05
+A,1,A1: Precomposteo,Eutrofización marina,NO3,5.194773451428572,kg NO3/año,0.226,kg N-eq/kg NO3,1.1740188000228573,kg N-eq/año,"Environmental Footprint 3.1, JRC",,4.467563749521968e-05
+A,2,A2: Lombricompostaje,Cambio climático,CH4,5.302914768667537,kg CH4/año,27.0,kg CO2-eq/kg CH4,143.17869875402351,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",,0.005448464404869393
+A,2,A2: Lombricompostaje,Cambio climático,N2O,0.5620056900173411,kg N2O/año,273.0,kg CO2-eq/kg N2O,153.42755337473412,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",,0.005838470181409905
+A,2,A2: Lombricompostaje,Eutrofización terrestre,NH3,0.1151317493248,kg NH3/año,13.47,mol N-eq/kg NH3,1.550824663405056,mol N-eq/año,"Environmental Footprint 3.1, JRC",,5.901445571364057e-05
+A,2,A2: Lombricompostaje,Eutrofización terrestre,NOx as NO2,0.8912806869285715,kg NO₂/año,4.26,mol N-eq/kg NOx as NO2,3.7968557263157146,mol N-eq/año,"Environmental Footprint 3.1, JRC",,0.00014448401511732808
+A,2,A2: Lombricompostaje,Eutrofización marina,NH3,0.1151317493248,kg NH3/año,0.092,kg N-eq/kg NH3,0.010592120937881599,kg N-eq/año,"Environmental Footprint 3.1, JRC",,4.0306829440645376e-07
+A,2,A2: Lombricompostaje,Eutrofización marina,NOx as NO2,0.8912806869285715,kg NO₂/año,0.389,kg N-eq/kg NOx as NO2,0.34670818721521435,kg N-eq/año,"Environmental Footprint 3.1, JRC",,1.3193493399211416e-05
+A,2,A2: Lombricompostaje,Eutrofización marina,NO3,0.0,kg NO3/año,0.226,kg N-eq/kg NO3,0.0,kg N-eq/año,"Environmental Footprint 3.1, JRC",,0.0
+A,3,A3: Almacenamiento de aguas verdes,Cambio climático,CH4,61.69163095638455,kg CH4/año,27.0,kg CO2-eq/kg CH4,1665.6740358223828,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",,0.06338488736990543
+A,3,A3: Almacenamiento de aguas verdes,Cambio climático,N2O,0.214919347807919,kg N2O/año,273.0,kg CO2-eq/kg N2O,58.67298195156189,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",,0.002232717970428167
+A,3,A3: Almacenamiento de aguas verdes,Eutrofización terrestre,NH3,11.85768845946889,kg NH3/año,13.47,mol N-eq/kg NH3,159.72306354904595,mol N-eq/año,"Environmental Footprint 3.1, JRC",,0.006078036984249474
+A,3,A3: Almacenamiento de aguas verdes,Eutrofización terrestre,NOx as NO2,0.0128342039796604,kg NO₂/año,4.26,mol N-eq/kg NOx as NO2,0.0546737089533533,mol N-eq/año,"Environmental Footprint 3.1, JRC",,2.080531250156815e-06
+A,3,A3: Almacenamiento de aguas verdes,Eutrofización marina,NH3,11.85768845946889,kg NH3/año,0.092,kg N-eq/kg NH3,1.0909073382711378,kg N-eq/año,"Environmental Footprint 3.1, JRC",,4.1512947479654906e-05
+A,3,A3: Almacenamiento de aguas verdes,Eutrofización marina,NOx as NO2,0.0128342039796604,kg NO₂/año,0.389,kg N-eq/kg NOx as NO2,0.004992505348087896,kg N-eq/año,"Environmental Footprint 3.1, JRC",,1.8998278317159648e-07
+A,3,A3: Almacenamiento de aguas verdes,Eutrofización marina,NO3,0.0,kg NO3/año,0.226,kg N-eq/kg NO3,0.0,kg N-eq/año,"Environmental Footprint 3.1, JRC",,0.0
+A,4,A4: Aplicación de aguas verdes en campos de pastoreo,Cambio climático,CH4,0.0,kg CH4/año,27.0,kg CO2-eq/kg CH4,0.0,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",,0.0
+A,4,A4: Aplicación de aguas verdes en campos de pastoreo,Cambio climático,N2O,1.0611244315391442,kg N2O/año,273.0,kg CO2-eq/kg N2O,289.6869698101863,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",,0.011023631010062668
+A,4,A4: Aplicación de aguas verdes en campos de pastoreo,Eutrofización terrestre,NH3,19.48431652283009,kg NH3/año,13.47,mol N-eq/kg NH3,262.4537435625213,mol N-eq/año,"Environmental Footprint 3.1, JRC",,0.009987308811779049
+A,4,A4: Aplicación de aguas verdes en campos de pastoreo,Eutrofización terrestre,NOx as NO2,2.045839075422117,kg NO₂/año,4.26,mol N-eq/kg NOx as NO2,8.715274461298218,mol N-eq/año,"Environmental Footprint 3.1, JRC",,0.0003316475362206505
+A,4,A4: Aplicación de aguas verdes en campos de pastoreo,Eutrofización marina,NH3,19.48431652283009,kg NH3/año,0.092,kg N-eq/kg NH3,1.792557120100368,kg N-eq/año,"Environmental Footprint 3.1, JRC",,6.821324503961934e-05
+A,4,A4: Aplicación de aguas verdes en campos de pastoreo,Eutrofización marina,NOx as NO2,2.045839075422117,kg NO₂/año,0.389,kg N-eq/kg NOx as NO2,0.7958314003392035,kg N-eq/año,"Environmental Footprint 3.1, JRC",,3.0284246852073484e-05
+A,4,A4: Aplicación de aguas verdes en campos de pastoreo,Eutrofización marina,NO3,54.36086686121625,kg NO3/año,0.226,kg N-eq/kg NO3,12.285555910634873,kg N-eq/año,"Environmental Footprint 3.1, JRC",,0.0004675095852639592
+B,1,B1: Almacenamiento de purines,Cambio climático,CH4,185.20068912583957,kg CH4/año,27.0,kg CO2-eq/kg CH4,5000.418606397669,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",,0.19028391110894005
+B,1,B1: Almacenamiento de purines,Cambio climático,N2O,0.6451962884340525,kg N2O/año,273.0,kg CO2-eq/kg N2O,176.13858674249633,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",,0.006702706677333334
+B,1,B1: Almacenamiento de purines,Eutrofización terrestre,NH3,35.59724455470699,kg NH3/año,13.47,mol N-eq/kg NH3,479.4948841519032,mol N-eq/año,"Environmental Footprint 3.1, JRC",,0.018246504761904765
+B,1,B1: Almacenamiento de purines,Eutrofización terrestre,NOx as NO2,0.0385287823415652,kg NO₂/año,4.26,mol N-eq/kg NOx as NO2,0.16413261277506774,mol N-eq/año,"Environmental Footprint 3.1, JRC",,6.245836190476189e-06
+B,1,B1: Almacenamiento de purines,Eutrofización marina,NH3,35.59724455470699,kg NH3/año,0.092,kg N-eq/kg NH3,3.274946499033043,kg N-eq/año,"Environmental Footprint 3.1, JRC",,0.00012462349206349206
+B,1,B1: Almacenamiento de purines,Eutrofización marina,NOx as NO2,0.0385287823415652,kg NO₂/año,0.389,kg N-eq/kg NOx as NO2,0.014987696330868862,kg N-eq/año,"Environmental Footprint 3.1, JRC",,5.703357460317459e-07
+B,1,B1: Almacenamiento de purines,Eutrofización marina,NO3,0.0,kg NO3/año,0.226,kg N-eq/kg NO3,0.0,kg N-eq/año,"Environmental Footprint 3.1, JRC",,0.0
+B,2,B2: Aplicación de purines en campo de pastoreo,Cambio climático,CH4,0.0,kg CH4/año,27.0,kg CO2-eq/kg CH4,0.0,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",,0.0
+B,2,B2: Aplicación de purines en campo de pastoreo,Cambio climático,N2O,3.185537048100623,kg N2O/año,273.0,kg CO2-eq/kg N2O,869.6516141314701,kg CO2-eq/año,"Environmental Footprint 3.1, JRC",,0.03309337146842435
+B,2,B2: Aplicación de purines en campo de pastoreo,Eutrofización terrestre,NH3,58.49268030740343,kg NH3/año,13.47,mol N-eq/kg NH3,787.8964037407243,mol N-eq/año,"Environmental Footprint 3.1, JRC",,0.029982291694666673
+B,2,B2: Aplicación de purines en campo de pastoreo,Eutrofización terrestre,NOx as NO2,6.141688924979451,kg NO₂/año,4.26,mol N-eq/kg NOx as NO2,26.16359482041246,mol N-eq/año,"Environmental Footprint 3.1, JRC",,0.0009956188757333335
+B,2,B2: Aplicación de purines en campo de pastoreo,Eutrofización marina,NH3,58.49268030740343,kg NH3/año,0.092,kg N-eq/kg NH3,5.381326588281116,kg N-eq/año,"Environmental Footprint 3.1, JRC",,0.0002047788296888889
+B,2,B2: Aplicación de purines en campo de pastoreo,Eutrofización marina,NOx as NO2,6.141688924979451,kg NO₂/año,0.389,kg N-eq/kg NOx as NO2,2.3891169918170063,kg N-eq/año,"Environmental Footprint 3.1, JRC",,9.091449358222223e-05
+B,2,B2: Aplicación de purines en campo de pastoreo,Eutrofización marina,NO3,163.1934485780254,kg NO3/año,0.226,kg N-eq/kg NO3,36.88171937863374,kg N-eq/año,"Environmental Footprint 3.1, JRC",,0.0014034820610438095
+A,1,A1: Precomposteo,Cambio climático,CO2 fósil (diésel),0.0,kg/año,1.0,kg CO2-eq/kg CO2,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.0
+A,1,A1: Precomposteo,Cambio climático,CH4 fósil (diésel),0.0,kg/año,29.8,kg CO2-eq/kg CH4,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.0
+A,1,A1: Precomposteo,Cambio climático,N2O (diésel),0.0,kg/año,273.0,kg CO2-eq/kg N2O,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.0
+A,1,A1: Precomposteo,Cambio climático,Electricidad operativa (IMN),,no aplica,,no aplica,0.0,kg CO2-eq/año,IMN: consumo 2025,Resultado agregado; no emisión elemental,0.0
+A,2,A2: Lombricompostaje,Cambio climático,CO2 fósil (diésel),0.0,kg/año,1.0,kg CO2-eq/kg CO2,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.0
+A,2,A2: Lombricompostaje,Cambio climático,CH4 fósil (diésel),0.0,kg/año,29.8,kg CO2-eq/kg CH4,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.0
+A,2,A2: Lombricompostaje,Cambio climático,N2O (diésel),0.0,kg/año,273.0,kg CO2-eq/kg N2O,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.0
+A,2,A2: Lombricompostaje,Cambio climático,Electricidad operativa (IMN),,no aplica,,no aplica,0.0,kg CO2-eq/año,IMN: consumo 2025,Resultado agregado; no emisión elemental,0.0
+A,3,A3: Almacenamiento de aguas verdes,Cambio climático,CO2 fósil (diésel),0.0,kg/año,1.0,kg CO2-eq/kg CO2,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.0
+A,3,A3: Almacenamiento de aguas verdes,Cambio climático,CH4 fósil (diésel),0.0,kg/año,29.8,kg CO2-eq/kg CH4,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.0
+A,3,A3: Almacenamiento de aguas verdes,Cambio climático,N2O (diésel),0.0,kg/año,273.0,kg CO2-eq/kg N2O,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.0
+A,3,A3: Almacenamiento de aguas verdes,Cambio climático,Electricidad operativa (IMN),,no aplica,,no aplica,7.668421875000001,kg CO2-eq/año,IMN: consumo 2025,Resultado agregado; no emisión elemental,0.00029181103048881574
+A,4,A4: Aplicación de aguas verdes en campos de pastoreo,Cambio climático,CO2 fósil (diésel),476.8725,kg/año,1.0,kg CO2-eq/kg CO2,476.8725,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.018146713613976507
+A,4,A4: Aplicación de aguas verdes en campos de pastoreo,Cambio climático,CH4 fósil (diésel),0.069715,kg/año,29.8,kg CO2-eq/kg CH4,2.077507,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,7.905661274246574e-05
+A,4,A4: Aplicación de aguas verdes en campos de pastoreo,Cambio climático,N2O (diésel),0.0044566499999999,kg/año,273.0,kg CO2-eq/kg N2O,1.2166654499999727,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,4.6298495898105595e-05
+A,4,A4: Aplicación de aguas verdes en campos de pastoreo,Cambio climático,Electricidad operativa (IMN),,no aplica,,no aplica,0.0,kg CO2-eq/año,IMN: consumo 2025,Resultado agregado; no emisión elemental,0.0
+B,1,B1: Almacenamiento de purines,Cambio climático,CO2 fósil (diésel),0.0,kg/año,1.0,kg CO2-eq/kg CO2,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.0
+B,1,B1: Almacenamiento de purines,Cambio climático,CH4 fósil (diésel),0.0,kg/año,29.8,kg CO2-eq/kg CH4,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.0
+B,1,B1: Almacenamiento de purines,Cambio climático,N2O (diésel),0.0,kg/año,273.0,kg CO2-eq/kg N2O,0.0,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.0
+B,1,B1: Almacenamiento de purines,Cambio climático,Electricidad operativa (IMN),,no aplica,,no aplica,7.668421875000001,kg CO2-eq/año,IMN: consumo 2025,Resultado agregado; no emisión elemental,0.00029181103048881574
+B,2,B2: Aplicación de purines en campo de pastoreo,Cambio climático,CO2 fósil (diésel),476.8725,kg/año,1.0,kg CO2-eq/kg CO2,476.8725,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,0.018146713613976507
+B,2,B2: Aplicación de purines en campo de pastoreo,Cambio climático,CH4 fósil (diésel),0.069715,kg/año,29.8,kg CO2-eq/kg CH4,2.077507,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,7.905661274246574e-05
+B,2,B2: Aplicación de purines en campo de pastoreo,Cambio climático,N2O (diésel),0.0044566499999999,kg/año,273.0,kg CO2-eq/kg N2O,1.2166654499999727,kg CO2-eq/año,Emisión física IMN; caracterización EF 3.1,Combustión de diésel,4.6298495898105595e-05
+B,2,B2: Aplicación de purines en campo de pastoreo,Cambio climático,Electricidad operativa (IMN),,no aplica,,no aplica,0.0,kg CO2-eq/año,IMN: consumo 2025,Resultado agregado; no emisión elemental,0.0

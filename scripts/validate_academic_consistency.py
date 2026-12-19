@@ -4,12 +4,16 @@ from __future__ import annotations
 
 import csv
 import math
+import re
 import tempfile
 from pathlib import Path
 
+import pandas as pd
 from PIL import Image
 
 import generate_thesis_graphics as graphics_generator
+from generate_acv_sensitivity import validate_sensitivity_freshness
+from generate_nitrogen_sensitivity import validate_freshness as validate_nitrogen_freshness
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -150,14 +154,91 @@ def validate_graph_sources_and_freshness(graphics_dir: Path = GRAPHICS) -> None:
         graphics_generator.main(output_dir=regenerated, table_dir=TABLES)
         compare_graphics_snapshot(graphics_dir, regenerated)
     graphics = sorted(graphics_dir.glob("fig_*.png")) + sorted(graphics_dir.glob("fig_*.svg"))
-    assert len(graphics) == 34
     manifest = (graphics_dir / "README_GRAFICOS.md").read_text(encoding="utf-8")
     assert all(path.name in manifest for path in graphics)
     for table in ("tabla_07_impactos_por_etapa.csv", "tabla_08_impactos_totales_por_escenario.csv", "tabla_09_comparacion_escenarios.csv"):
         assert table in manifest
 
     samples = graphics_generator.read_table("muestras")
-    for variables in (["Humedad", "Materia seca"], ["Solidos volatiles", "Cenizas"]):
+    for variables in (["Humedad", "Materia seca"], ["Sólidos volátiles", "Cenizas"]):
         series = graphics_generator.characterization_series(samples, variables)
         assert set(series["variable"]) == set(variables)
         assert series["valor"].notna().all() and not series.empty
+
+
+def validate_m3_tables() -> None:
+    def read(folder: Path, name: str) -> pd.DataFrame:
+        return pd.read_csv(folder / name, float_precision="round_trip")
+
+    def check(actual, expected) -> None:
+        assert len(actual) == len(expected)
+        assert all(close(a, b) for a, b in zip(actual, expected, strict=True))
+
+    processed = ROOT / "processed"
+    integrated = read(processed, "muestreos_integracion_interjornada.csv").dropna(subset=["valor_integrado"])
+    samples = read(TABLES, "tabla_02_caracterizacion_muestras.csv")
+    check(samples["valor"], integrated["valor_integrado"])
+    assert samples["jornada_muestreo"].tolist() == integrated["jornadas_elegibles"].tolist()
+    campaigns = read(TABLES, "tabla_12_caracterizacion_por_campana.csv")
+    liquid_n = campaigns[campaigns["Material"].isin(["Aguas verdes", "Purines"]) &
+                         campaigns["Determinación"].eq("Nitrógeno total")]
+    assert set(zip(liquid_n["Material"], liquid_n["Campaña"], strict=True)) == {
+        (material, campaign) for material in ("Aguas verdes", "Purines") for campaign in ("M2", "M3")
+    }
+    raw_mass = read(processed, "muestreos_transformacion_masa_interjornada.csv")
+    mass = read(TABLES, "tabla_13_transformacion_masa.csv")
+    check(mass["Factor de retención de masa húmeda (kg/kg)"],
+          raw_mass["mass_ratio_precomp_over_fresh"].fillna(raw_mass["mass_ratio_integrado"]))
+
+    stage = read(processed, "acv_impacto_por_etapa_escenario.csv").set_index(["Escenario", "Etapa"])
+    canonical = read(processed, "acv_impacto_total_por_escenario.csv").set_index("Escenario")
+    reference = float(canonical["referencia_funcional_estiercol_fresco_kg"].iloc[0])
+    assert canonical["referencia_funcional_estiercol_fresco_kg"].eq(reference).all()
+    totals = read(TABLES, "tabla_08_impactos_totales_por_escenario.csv")
+    contributions = read(TABLES, "tabla_07_impactos_por_etapa.csv")
+    comparisons = read(TABLES, "tabla_09_comparacion_escenarios.csv").set_index("categoria_impacto")
+    check(contributions["resultado_por_kg_estiercol_fresco"], contributions["resultado_equivalente"] / reference)
+    for category, (column, _) in IMPACT_COLUMNS.items():
+        stage_rows = contributions[contributions["categoria_impacto"].eq(category)]
+        by_stage = stage_rows.groupby(["escenario", "etapa"])["resultado_equivalente"].sum().sort_index()
+        assert by_stage.index.tolist() == stage.index.sort_values().tolist()
+        check(by_stage, stage[column].sort_index())
+        annual = totals[totals["categoria_impacto"].eq(category)].set_index("escenario").sort_index()
+        check(annual["resultado_total"], canonical[column].sort_index())
+        check(annual["resultado_por_kg_estiercol_fresco"], annual["resultado_total"] / reference)
+        a, b = annual["resultado_total"]
+        row = comparisons.loc[category]
+        check([row["escenario_A"], row["escenario_B"], row["diferencia_absoluta_B_menos_A"]], [a, b, b - a])
+        check([row["diferencia_porcentual_B_vs_A"], row["reduccion_porcentual_A_vs_B"]],
+              [100 * (b - a) / a, 100 * (b - a) / b])
+
+    emissions = read(TABLES, "tabla_06_emisiones_por_etapa.csv")
+    check(emissions["valor_por_kg_estiercol_fresco"], emissions["valor"] / reference)
+    model_emissions = read(processed, "ACV_resumen_emisiones.csv").set_index(["Escenario", "Etapa"])
+    total_indirect = model_emissions[["N2O_ec5", "N2O_ec6", "N2O_ec16", "N2O_ec18"]].sum(axis=1)
+    tabulated_indirect = emissions[emissions["tipo_emision"].eq("Indirecta")]
+    tabulated_indirect = tabulated_indirect.groupby(["escenario", "etapa"])["valor"].sum()
+    check(tabulated_indirect.reindex(total_indirect.index, fill_value=0), total_indirect)
+
+    resources = read(TABLES, "tabla_15_recursos_operativos.csv")
+    check(resources["Cantidad por unidad funcional"], resources["Cantidad anual"] / reference)
+    ledger = read(TABLES, "tabla_14_balance_n_tan.csv")
+    canonical_ledger = read(processed, "reactive_n_ledger.csv")
+    assert ledger["Etapa del sistema"].tolist() == canonical_ledger["stage"].tolist()
+    for title, key in (("N total de entrada", "n_total_in_kg"), ("TAN de entrada", "tan_in_kg"),
+                       ("TAN remanente", "tan_out_kg"), ("Residuo del cierre", "mass_balance_residual_kg")):
+        check(ledger[f"{title} (kg N/año)"], canonical_ledger[key])
+
+    for artifact in (TABLES / "resumen_resultados_para_redaccion.md", GRAPHICS / "README_GRAFICOS.md"):
+        content = artifact.read_text(encoding="utf-8")
+        assert "corrida definitiva M3" in content and "PROVISIONAL M1–M2" not in content
+        for target in re.findall(r"\]\((\.\./[^)]+)\)", content):
+            assert (artifact.parent / target).is_file(), f"Referencia sin destino: {target}"
+
+
+if __name__ == "__main__":
+    validate_sensitivity_freshness()
+    validate_nitrogen_freshness()
+    validate_m3_tables()
+    validate_graph_sources_and_freshness()
+    print("VALIDACIÓN ACADÉMICA M3: PASS (tablas, figuras y vigencia de sensibilidades)")

@@ -1,3 +1,7 @@
-﻿Escenario,Cambio climático,Eutrofización marina,Eutrofización terrestre
-A,3170.113530330761,15.648347825374902,617.0517125078838
-B,6254.307147250426,35.62231521609108,961.269308200257
+﻿Escenario,Categoría de impacto,Impacto anual,Unidad anual,Impacto por unidad funcional,Unidad funcional
+A,Cambio climático,3430.8026105814556,kg CO₂-eq/año,0.13055437761729738,kg CO₂-eq/kg de estiércol fresco
+A,Eutrofización terrestre,830.282392628254,mol N-eq/año,0.03159523100567159,mol N-eq/kg de estiércol fresco
+A,Eutrofización marina,21.059059530419624,kg N-eq/año,0.0008013729503760597,kg N-eq/kg de estiércol fresco
+B,Cambio climático,6534.043901596635,kg CO₂-eq/año,0.2486438690078036,kg CO₂-eq/kg de estiércol fresco
+B,Eutrofización terrestre,1293.719015325815,mol N-eq/año,0.04923066116849525,mol N-eq/kg de estiércol fresco
+B,Eutrofización marina,47.94209715409578,kg N-eq/año,0.0018243692121244447,kg N-eq/kg de estiércol fresco

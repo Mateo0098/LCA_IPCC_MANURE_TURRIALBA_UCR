@@ -22,6 +22,7 @@ OUT_DIR = BASE_DIR / "outputs" / "graficos_tesis"
 
 TABLES = {
     "muestras": "tabla_02_caracterizacion_muestras.csv",
+    "campanas": "tabla_12_caracterizacion_por_campana.csv",
     "flujos": "tabla_03_flujos_icv.csv",
     "emisiones": "tabla_06_emisiones_por_etapa.csv",
     "impactos_etapa": "tabla_07_impactos_por_etapa.csv",
@@ -30,8 +31,8 @@ TABLES = {
 }
 
 STYLES = {
-    "A": {"color": "#4d4d4d", "hatch": ""},
-    "B": {"color": "#bdbdbd", "hatch": "///"},
+    "A": {"color": "#126e64", "hatch": ""},
+    "B": {"color": "#d49671", "hatch": "///"},
 }
 
 STYLE_SEQUENCE = [
@@ -53,11 +54,12 @@ STAGE_FIGURES = (
     "fig_11_impactos_cambio_climatico_etapa",
     "fig_12_impactos_eutrofizacion_terrestre_etapa",
     "fig_13_impactos_eutrofizacion_marina_etapa",
+    "fig_18_emisiones_nox",
 )
 
 
 def read_table(name: str) -> pd.DataFrame:
-    return pd.read_csv(TABLE_DIR / TABLES[name])
+    return pd.read_csv(TABLE_DIR / TABLES[name], float_precision="round_trip")
 
 
 def style_for(value: object, index: int = 0) -> dict[str, str]:
@@ -253,28 +255,19 @@ def plot_sample_characterization(readme: list[dict[str, str]]) -> None:
     specs = [
         (
             ["Humedad", "Materia seca"],
-            "% masa humeda",
-            "Porcentaje de masa humeda (%)",
+            "Proporción de la masa húmeda (%)",
             "fig_01_caracterizacion_humedad_materia_seca",
             "Compara humedad y materia seca promedio por tipo de muestra.",
         ),
         (
-            ["Solidos volatiles", "Cenizas"],
-            "% base seca",
-            "Porcentaje en base seca (%)",
+            ["Sólidos volátiles", "Cenizas"],
+            "Proporción de la masa seca (%)",
             "fig_02_caracterizacion_solidos_volatiles_cenizas",
-            "Compara solidos volatiles y cenizas por tipo de muestra.",
-        ),
-        (
-            ["Nitrogeno total"],
-            "% N total",
-            "Nitrógeno total analítico (%)",
-            "fig_03_caracterizacion_nitrogeno_total",
-            "Presenta porcentajes analíticos de nitrógeno total; el valor del precompostado se convierte por separado a base húmeda para construir la referencia de contraste experimental de A2.",
+            "Compara sólidos volátiles y cenizas por tipo de muestra.",
         ),
     ]
 
-    for variables, unit, ylabel, filename, description in specs:
+    for variables, ylabel, filename, description in specs:
         subset = characterization_series(df, variables)
         grouped_bar(
             subset,
@@ -290,10 +283,36 @@ def plot_sample_characterization(readme: list[dict[str, str]]) -> None:
                 "archivo": filename,
                 "tabla": TABLES["muestras"],
                 "muestra": description,
-                "seccion": "Resultados: caracterizacion fisicoquimica de muestras",
-                "apendice": "Apendice de caracterizacion de muestras",
+                "seccion": "Resultados: caracterización fisicoquímica de muestras",
+                "apendice": "Apéndice de caracterización de muestras",
             }
         )
+
+    campaigns = read_table("campanas")
+    nitrogen = campaigns[campaigns["Determinación"].eq("Nitrógeno total")]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.35))
+    for ax, (material, label) in zip(axes, (
+        ("Estiércol fresco", "Estiércol fresco\nN Kjeldahl (% m/m húmeda)"),
+        ("Estiércol precompostado", "Estiércol precompostado\nN Dumas (% m/m acondicionada)"),
+    ), strict=True):
+        values = nitrogen[nitrogen["Material"].eq(material)].sort_values("Campaña")
+        mean = df.loc[df["tipo_muestra"].eq(material) & df["variable"].eq("Nitrógeno total"), "valor"].item()
+        ax.scatter(values["Campaña"], values["Media de campaña"], color="#252525", label="Media de campaña")
+        ax.axhline(mean, linestyle="--", color="#666666", label="Media entre campañas")
+        ax.set(xlabel="Campaña", ylabel=label)
+        ax.set_ylim(0, 1.15 * values["Media de campaña"].max())
+        ax.grid(axis="y", color="#d9d9d9", linewidth=0.7)
+        ax.set_axisbelow(True)
+    axes[0].legend(frameon=False, loc="upper left")
+    filename = "fig_03_caracterizacion_nitrogeno_total"
+    finish_figure(fig, filename)
+    readme.append({
+        "archivo": filename,
+        "tabla": (TABLES["muestras"], TABLES["campanas"]),
+        "muestra": "N total de sólidos por campaña y media equiponderada. Los paneles tienen bases analíticas y escalas propias. El N de líquidos se presenta en tablas a la precisión de reporte.",
+        "seccion": "Resultados: variabilidad experimental de sólidos",
+        "apendice": "Caracterización por campaña",
+    })
 
 
 def plot_inventory_flows(readme: list[dict[str, str]]) -> None:
@@ -308,8 +327,7 @@ def plot_inventory_flows(readme: list[dict[str, str]]) -> None:
         filename="fig_04_flujos_masa_equivalente_total",
         color_col="escenario",
         x_width=30,
-        figsize=(11.5, 6.2),
-        bottom_margin=0.34,
+        figsize=(7.2, 3.6),
     )
     readme.append(
         {
@@ -317,104 +335,74 @@ def plot_inventory_flows(readme: list[dict[str, str]]) -> None:
             "tabla": TABLES["flujos"],
             "muestra": "Masa equivalente total para cada etapa y escenario.",
             "seccion": "Resultados: inventario de ciclo de vida",
-            "apendice": "Apendice de flujos del inventario",
+            "apendice": "Apéndice de flujos del inventario",
         }
     )
 
-    components = df[
-        ~df["flujo"].isin(["Masa equivalente total", "Factor restante fresco a precompostado"])
-    ].copy()
-    units = list(components["unidad"].dropna().unique())
-    stage_labels = formatted_labels(
-        components.drop_duplicates(["escenario", "etapa"]).sort_values(["escenario", "etapa"]).apply(stage_axis_label, axis=1),
-        30,
-    )
-    fig_width, _ = figure_size_for_labels(stage_labels, base_width=11.5, base_height=4.2, per_label_width=1.55)
-    fig, axes = plt.subplots(
-        len(units), 1, figsize=(fig_width, 4.4 * len(units)), sharex=False, squeeze=False
-    )
-    for ax, unit in zip(axes.ravel(), units):
-        subset = components[components["unidad"] == unit].copy()
-        subset["etiqueta_etapa"] = subset.apply(stage_axis_label, axis=1)
-        pivot = (
-            subset.pivot_table(
-                index="etiqueta_etapa", columns="flujo", values="valor", aggfunc="sum"
-            )
-            .fillna(0)
-            .sort_index()
-        )
-        bottom = np.zeros(len(pivot))
-        colors = ["#595959", "#bdbdbd", "#f0f0f0"]
-        hatches = ["", "///", "..."]
-        x = np.arange(len(pivot))
-        for i, col in enumerate(pivot.columns):
-            ax.bar(
-                x,
-                pivot[col],
-                bottom=bottom,
-                label=col,
-                color=colors[i % len(colors)],
-                edgecolor="black",
-                linewidth=0.6,
-                hatch=hatches[i % len(hatches)],
-            )
-            bottom += pivot[col].values
-        ax.set_ylabel(clean_academic_label(unit))
+    fig, axes = plt.subplots(2, 1, figsize=(7.2, 5.4), sharex=True)
+    for ax, (unit, label) in zip(axes, (("kg/año", "Componente de estiércol\n(kg/año)"),
+                                       ("L/año", "Agua de lavado\n(L/año)")), strict=True):
+        subset = df[df["unidad"].eq(unit)].sort_values(["escenario", "etapa"])
+        x = np.arange(len(subset))
+        for position, row in zip(x, subset.itertuples(), strict=True):
+            style = style_for(row.escenario)
+            ax.bar(position, row.valor, color=style["color"], hatch=style["hatch"],
+                   edgecolor="black", linewidth=0.6)
+        ax.set_ylabel(label)
         ax.set_xticks(x)
-        apply_x_tick_labels(ax, formatted_labels(pivot.index, 30))
+        apply_x_tick_labels(ax, subset.apply(stage_axis_label, axis=1).tolist())
         ax.grid(axis="y", color="#d9d9d9", linewidth=0.7)
         ax.set_axisbelow(True)
-        ax.legend(frameon=False)
     finish_figure(fig, "fig_05_flujos_distribucion_componentes")
     readme.append(
         {
             "archivo": "fig_05_flujos_distribucion_componentes",
             "tabla": TABLES["flujos"],
-            "muestra": "Distribucion de componentes del inventario por etapa, separada por unidad.",
+            "muestra": "Componentes de estiércol y agua del balance de masa por etapa. Cada panel conserva su unidad.",
             "seccion": "Resultados: inventario de ciclo de vida",
-            "apendice": "Apendice de flujos del inventario",
+            "apendice": "Apéndice de flujos del inventario",
         }
     )
 
 
 def plot_emissions(readme: list[dict[str, str]]) -> None:
     df = read_table("emisiones")
-    order = ["CH4", "N2O", "NH3", "NO3", "CO2"]
-    for i, substance in enumerate(order, start=6):
+    specs = [
+        (6, "CH4", "ch4", "kg CH₄/año"), (7, "N2O", "n2o", "kg N₂O/año"),
+        (8, "NH3", "nh3", "kg NH₃/año"), (9, "NO3", "no3", "kg NO₃⁻/año"),
+        (10, "CO2 fósil (diésel)", "co2", "kg CO₂ fósil/año"),
+        (18, "NOx", "nox", "kg NO₂/año"),
+    ]
+    for index, substance, slug, unit in specs:
         subset = df[df["sustancia"] == substance].copy()
         if subset.empty:
-            if substance != "CO2":
-                continue
-            subset = (
-                df[["escenario", "etapa", "nombre_etapa"]]
-                .drop_duplicates()
-                .assign(unidad="kg CO2/año", valor=0.0)
-            )
+            raise ValueError(f"No hay emisiones para la figura de {substance}")
         grouped = (
             subset.groupby(["escenario", "etapa", "nombre_etapa", "unidad"], as_index=False)["valor"]
             .sum()
             .sort_values(["escenario", "etapa"])
         )
         grouped["etiqueta_etapa"] = grouped.apply(stage_axis_label, axis=1)
-        unit = grouped["unidad"].iloc[0]
-        filename = f"fig_{i:02d}_emisiones_{substance.lower()}"
-        grouped_bar(
+        filename = f"fig_{index:02d}_emisiones_{slug}"
+        simple_bar(
             grouped,
             x_col="etiqueta_etapa",
-            group_col="escenario",
             value_col="valor",
             ylabel=unit,
             filename=filename,
-            x_width=30,
-            group_label_prefix="Escenario",
+            color_col="escenario",
         )
         readme.append(
             {
                 "archivo": filename,
                 "tabla": TABLES["emisiones"],
-                "muestra": f"Emisiones anuales del manejo del estiércol de {substance} por etapa y escenario; combustión de diésel separada en el inventario.",
+                "muestra": (
+                    "Emisiones de CO₂ fósil de la combustión de diésel del tractor. La electricidad se contabiliza por separado como aporte climático agregado."
+                    if index == 10 else "Emisiones de NOₓ expresadas como NO₂ por etapa."
+                    if index == 18 else f"Emisiones del manejo de {substance} por etapa. Las emisiones del diésel se separan en el inventario."
+                ),
                 "seccion": "Resultados: emisiones por etapa",
-                "apendice": "Apendice de emisiones",
+                "apendice": "Apéndice de emisiones",
             }
         )
 
@@ -437,15 +425,13 @@ def plot_impacts_by_stage(readme: list[dict[str, str]]) -> None:
         )
         grouped["etiqueta_etapa"] = grouped.apply(stage_axis_label, axis=1)
         unit = grouped["unidad_equivalente"].iloc[0]
-        grouped_bar(
+        simple_bar(
             grouped,
             x_col="etiqueta_etapa",
-            group_col="escenario",
             value_col="resultado_equivalente",
             ylabel=unit,
             filename=filename,
-            x_width=30,
-            group_label_prefix="Escenario",
+            color_col="escenario",
         )
         readme.append(
             {
@@ -454,7 +440,7 @@ def plot_impacts_by_stage(readme: list[dict[str, str]]) -> None:
                 "muestra": ("Cambio climático total con electricidad IMN agregada y emisiones elementales EF 3.1 por etapa y escenario."
                             if category == "Cambio climático" else f"Impacto de {category.lower()} agregado por etapa y escenario."),
                 "seccion": "Resultados: impactos ambientales por etapa",
-                "apendice": "Apendice de impactos ambientales",
+                "apendice": "Apéndice de impactos ambientales",
             }
         )
 
@@ -466,17 +452,17 @@ def plot_scenario_comparison(readme: list[dict[str, str]]) -> None:
         (
             "Cambio climático",
             "fig_14_comparacion_total_cambio_climatico",
-            "Resultados: comparacion de escenarios",
+            "Resultados: comparación de escenarios",
         ),
         (
             "Eutrofización terrestre",
             "fig_15_comparacion_total_eutrofizacion_terrestre",
-            "Resultados: comparacion de escenarios",
+            "Resultados: comparación de escenarios",
         ),
         (
             "Eutrofización marina",
             "fig_16_comparacion_total_eutrofizacion_marina",
-            "Resultados: comparacion de escenarios",
+            "Resultados: comparación de escenarios",
         ),
     ]
     for category, filename, section in specs:
@@ -497,9 +483,9 @@ def plot_scenario_comparison(readme: list[dict[str, str]]) -> None:
                 "archivo": filename,
                 "tabla": TABLES["impactos_totales"],
                 "muestra": ("Comparación del cambio climático total combinado IMN y EF 3.1 entre A y B."
-                            if category == "Cambio climático" else f"Comparacion del impacto total de {category.lower()} entre A y B."),
+                            if category == "Cambio climático" else f"Comparación del impacto total de {category.lower()} entre A y B."),
                 "seccion": section,
-                "apendice": "Apendice de comparacion de escenarios",
+                "apendice": "Apéndice de comparación de escenarios",
             }
         )
 
@@ -508,7 +494,7 @@ def plot_scenario_comparison(readme: list[dict[str, str]]) -> None:
         pct,
         x_col="categoria_impacto",
         value_col="diferencia_porcentual_B_vs_A",
-        ylabel="Diferencia B respecto a A (%)",
+        ylabel="Incremento de B respecto a A (%)",
         filename="fig_17_comparacion_diferencia_porcentual",
         x_width=18,
     )
@@ -516,20 +502,20 @@ def plot_scenario_comparison(readme: list[dict[str, str]]) -> None:
         {
             "archivo": "fig_17_comparacion_diferencia_porcentual",
             "tabla": TABLES["comparacion"],
-            "muestra": "Diferencia porcentual del escenario B respecto al A por categoria de impacto.",
-            "seccion": "Resultados: comparacion de escenarios",
-            "apendice": "Apendice de comparacion de escenarios",
+            "muestra": "Incremento porcentual de B respecto a A, calculado como 100 × (B − A)/A.",
+            "seccion": "Resultados: comparación de escenarios",
+            "apendice": "Apéndice de comparación de escenarios",
         }
     )
 
 
 def write_readme(rows: list[dict[str, str]]) -> None:
     lines = [
-        "# Gráficos finales para tesis",
+        "# Gráficos para tesis de la corrida definitiva M3",
         "",
-        "Todos los gráficos fueron generados exclusivamente a partir de las tablas finales validadas en `outputs/tablas_tesis/` indicadas en cada registro.",
+        "Cada gráfico general se genera desde las tablas de la corrida M3 indicadas en el registro.",
         "Las imágenes no incluyen títulos internos; el título formal se incorpora como caption en los documentos Word.",
-        "Los gráficos 04–13 que representan etapas utilizan únicamente las claves A1–A4 y B1–B2 en sus ejes; los nombres completos permanecen en la Tabla 1 y en la prosa académica.",
+        "Los ejes por etapa usan las claves A1–A4 y B1–B2. El color y el tramado distinguen los escenarios.",
         "",
         "| Archivo | Tabla fuente | Qué muestra | Sección recomendada | Apéndice relacionado |",
         "|---|---|---|---|---|",
@@ -537,10 +523,20 @@ def write_readme(rows: list[dict[str, str]]) -> None:
     for row in rows:
         png = f"{row['archivo']}.png"
         svg = f"{row['archivo']}.svg"
+        tables = row["tabla"] if isinstance(row["tabla"], tuple) else (row["tabla"],)
+        links = ", ".join(f"[`{name}`](../tablas_tesis/{name})" for name in tables)
         lines.append(
-            f"| `{png}` / `{svg}` | `{row['tabla']}` | {clean_academic_label(row['muestra'])} | "
+            f"| `{png}` / `{svg}` | {links} | {clean_academic_label(row['muestra'])} | "
             f"{clean_academic_label(row['seccion'])} | {clean_academic_label(row['apendice'])} |"
         )
+    lines += [
+        "",
+        "## Sensibilidades disponibles para inserción",
+        "",
+        "- [Sensibilidad climática (PNG)](../sensibilidad_acv/figura_sensibilidad_climatica.png) y [SVG](../sensibilidad_acv/figura_sensibilidad_climatica.svg). MCF y B₀, incluidas las inversiones matemáticas.",
+        "- [Umbrales de eutrofización (PNG)](../sensibilidad_acv/figura_umbral_eutrofizacion.png). Diagnóstico condicionado de aplicación con transferencia sin destino atribuido.",
+        "- [Manifiesto y tablas fuente de las sensibilidades](../sensibilidad_acv/README.md).",
+    ]
     (OUT_DIR / "README_GRAFICOS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -581,7 +577,7 @@ def main(output_dir: Path | None = None, table_dir: Path | None = None) -> None:
             "ytick.labelsize": 9,
             "legend.fontsize": 9,
             "svg.fonttype": "none",
-            "svg.hashsalt": "tfg-acv-provisional-m1-m2",
+            "svg.hashsalt": "tfg-acv-m3",
         }
     )
 

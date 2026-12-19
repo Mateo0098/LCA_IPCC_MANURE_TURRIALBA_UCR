@@ -1,4 +1,4 @@
-﻿Categoría de impacto,Escenario A,Escenario B,Diferencia absoluta B − A,Diferencia porcentual B respecto a A,Escenario con mayor impacto
-Cambio climático,3170.113530330761,6254.307147250426,3084.193616919665,97.2896897038848,B
-Eutrofización terrestre,617.0517125078838,961.269308200257,344.21759569237315,55.78423796821975,B
-Eutrofización marina,15.648347825374902,35.62231521609108,19.97396739071618,127.64265987446277,B
+﻿Categoría de impacto,Escenario A,Escenario B,Unidad anual,Diferencia absoluta B − A,Incremento de B respecto a A (%),Reducción de A respecto a B (%),Escenario con mayor impacto
+Cambio climático,3430.8026105814556,6534.043901596635,kg CO₂-eq/año,3103.2412910151793,90.45234142716356,47.4934257827206,B
+Eutrofización terrestre,830.282392628254,1293.719015325815,mol N-eq/año,463.436622697561,55.81674702634066,35.822046148162045,B
+Eutrofización marina,21.059059530419624,47.94209715409578,kg N-eq/año,26.883037623676152,127.65545196756693,56.07397093470594,B

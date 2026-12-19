@@ -1,7 +1,7 @@
-﻿escenario,categoria_impacto,resultado_total,unidad,fuente,observaciones,clima_manejo_ef31_kg_co2eq,clima_electricidad_imn_kg_co2eq,clima_diesel_ef31_kg_co2eq,clima_recursos_operativos_kg_co2eq
-A,Cambio climático,3170.113530330761,kg CO2-eq/año,processed/acv_impacto_total_por_escenario.csv,Suma por etapa; clima combinado IMN y EF 3.1,2687.737847464095,2.209010416666667,480.16667245,482.3756828666667
-A,Eutrofización terrestre,617.0517125078838,mol N-eq/año,processed/acv_impacto_total_por_escenario.csv,Suma de impactos por etapa,,,,
-A,Eutrofización marina,15.648347825374902,kg N-eq/año,processed/acv_impacto_total_por_escenario.csv,Suma de impactos por etapa,,,,
-B,Cambio climático,6254.307147250426,kg CO2-eq/año,processed/acv_impacto_total_por_escenario.csv,Suma por etapa; clima combinado IMN y EF 3.1,5771.93146438376,2.209010416666667,480.16667245,482.3756828666667
-B,Eutrofización terrestre,961.269308200257,mol N-eq/año,processed/acv_impacto_total_por_escenario.csv,Suma de impactos por etapa,,,,
-B,Eutrofización marina,35.62231521609108,kg N-eq/año,processed/acv_impacto_total_por_escenario.csv,Suma de impactos por etapa,,,,
+﻿escenario,categoria_impacto,resultado_total,unidad,resultado_por_kg_estiercol_fresco,unidad_funcional,referencia_anual_kg,fuente,observaciones,clima_manejo_ef31_kg_co2eq,clima_electricidad_imn_kg_co2eq,clima_diesel_ef31_kg_co2eq,clima_recursos_operativos_kg_co2eq
+A,Cambio climático,3430.8026105814556,kg CO₂-eq/año,0.13055437761729738,kg CO₂-eq/kg de estiércol fresco,26278.725181,processed/acv_impacto_total_por_escenario.csv,Suma por etapa; clima combinado IMN y EF 3.1,2942.9675162564554,7.668421875000001,480.16667245,487.835094325
+A,Eutrofización terrestre,830.282392628254,mol N-eq/año,0.03159523100567159,mol N-eq/kg de estiércol fresco,26278.725181,processed/acv_impacto_total_por_escenario.csv,Suma de impactos EF 3.1 por etapa,,,,
+A,Eutrofización marina,21.059059530419624,kg N-eq/año,0.0008013729503760597,kg N-eq/kg de estiércol fresco,26278.725181,processed/acv_impacto_total_por_escenario.csv,Suma de impactos EF 3.1 por etapa,,,,
+B,Cambio climático,6534.043901596635,kg CO₂-eq/año,0.2486438690078036,kg CO₂-eq/kg de estiércol fresco,26278.725181,processed/acv_impacto_total_por_escenario.csv,Suma por etapa; clima combinado IMN y EF 3.1,6046.208807271634,7.668421875000001,480.16667245,487.835094325
+B,Eutrofización terrestre,1293.719015325815,mol N-eq/año,0.04923066116849525,mol N-eq/kg de estiércol fresco,26278.725181,processed/acv_impacto_total_por_escenario.csv,Suma de impactos EF 3.1 por etapa,,,,
+B,Eutrofización marina,47.94209715409578,kg N-eq/año,0.0018243692121244447,kg N-eq/kg de estiércol fresco,26278.725181,processed/acv_impacto_total_por_escenario.csv,Suma de impactos EF 3.1 por etapa,,,,

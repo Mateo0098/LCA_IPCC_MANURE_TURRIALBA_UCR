@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-import re
 
 import pandas as pd
 
@@ -12,8 +11,9 @@ from methodological_traceability import (
     build_detailed_rows as build_methodological_rows,
 )
 from acv_experimental_inputs import require_acv_promotion_ready
+from compute_acv_impact_equivalents import load_functional_reference
 from sampling_integration_rules import INTEGRATION_FILENAME
-from quantitative_comparison import dominant
+from scientific_numeric_presentation import estimate_with_uncertainty, fixed, significant
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -22,21 +22,36 @@ OUTPUTS = PROJECT_ROOT / "outputs" / "tablas_tesis"
 
 
 STAGE_NAMES = {
-    ("A", 1): "Etapa 1: Precomposteo",
-    ("A", 2): "Etapa 2: Lombricompostaje",
-    ("A", 3): "Etapa 3: Almacenamiento de aguas verdes",
-    ("A", 4): "Etapa 4: Aplicación de aguas verdes en campos de pastoreo",
-    ("B", 1): "Etapa 1: Almacenamiento de purines",
-    ("B", 2): "Etapa 2: Aplicación de purines en campo de pastoreo",
+    ("A", 1): "A1: Precomposteo",
+    ("A", 2): "A2: Lombricompostaje",
+    ("A", 3): "A3: Almacenamiento de aguas verdes",
+    ("A", 4): "A4: Aplicación de aguas verdes en campos de pastoreo",
+    ("B", 1): "B1: Almacenamiento de purines",
+    ("B", 2): "B2: Aplicación de purines en campo de pastoreo",
 }
 
-STAGE_SHORT_NAMES = {
-    ("A", 1): "Precomposteo",
-    ("A", 2): "Lombricompostaje",
-    ("A", 3): "Almacenamiento de aguas verdes",
-    ("A", 4): "Aplicación de aguas verdes en campos de pastoreo",
-    ("B", 1): "Almacenamiento de purines",
-    ("B", 2): "Aplicación de purines en campo de pastoreo",
+SCIENTIFIC_CATEGORIES = {
+    "Cambio climático": ("impacto_calentamiento_global_kg_co2eq", "kg CO₂-eq"),
+    "Eutrofización terrestre": ("impacto_eutrofizacion_terrestre_mol_neq", "mol N-eq"),
+    "Eutrofización marina": ("impacto_eutrofizacion_marina_kg_neq", "kg N-eq"),
+}
+
+MATERIAL_LABELS = {
+    "estiércol fresco": "Estiércol fresco",
+    "estiércol precompostado": "Estiércol precompostado",
+    "aguas verdes": "Aguas verdes",
+    "purines": "Purines",
+}
+
+VARIABLE_LABELS = {
+    "humedad": "Humedad",
+    "materia seca": "Materia seca",
+    "cenizas": "Cenizas",
+    "sólidos volátiles": "Sólidos volátiles",
+    "N total": "Nitrógeno total",
+    "densidad": "Densidad",
+    "carbono": "Carbono",
+    "relación C/N": "Relación C/N",
 }
 
 ELEMENTARY_FLOW_LABELS = {'Methane biogenic': 'Metano biogénico del manejo', 'Nitrous oxide': 'Óxido nitroso', 'Ammonia': 'Amoniaco', 'Nitrogen oxides': 'Óxidos de nitrógeno como NO2', 'Nitrate': 'Nitrato', 'Carbon dioxide (fossil)': 'Dióxido de carbono fósil', 'Methane (fossil)': 'Metano fósil'}
@@ -47,7 +62,6 @@ SCENARIO_NAMES = {
 }
 
 EMISSION_META = {
-    "CO2_medido": ("CO2", "Dioxido de carbono", "kg CO2/ano", "No aplica en la ruta IPCC vigente", "No aplica"),
     "CH4_ec1": ("CH4", "Metano", "kg CH4/ano", "Ecuacion 1 IPCC", "processed/ipcc_sistemas_manejo_estiercol_factores.csv"),
     "N2O_ec14": ("N2O", "N2O directo por entradas de N en suelos", "kg N2O/ano", "Ecuacion 14", "IPCC, ecuación 14"),
     "N2O_ec2": ("N2O", "N2O directo por gestion de estiercol", "kg N2O/ano", "Ecuacion 2 IPCC", "processed/ipcc_sistemas_manejo_estiercol_factores.csv"),
@@ -142,7 +156,7 @@ AUDITED_FACTOR_REFERENCES = {
 
 
 def _read_csv(name: str) -> pd.DataFrame:
-    return pd.read_csv(PROCESSED / name)
+    return pd.read_csv(PROCESSED / name, float_precision="round_trip")
 
 
 def _stage_name(escenario: object, etapa: object) -> str:
@@ -154,18 +168,30 @@ def _stage_name(escenario: object, etapa: object) -> str:
 
 
 def _stage_short_name(escenario: object, etapa: object) -> str:
-    try:
-        key = (str(escenario).strip().upper(), int(etapa))
-    except (TypeError, ValueError):
-        return ""
-    return STAGE_SHORT_NAMES.get(key, "")
+    return _stage_name(escenario, etapa).partition(": ")[2]
+
+
+def _functional_reference() -> float:
+    return load_functional_reference(PROCESSED / "masa_total_escenario_etapa.csv")
+
+
+def _experimental_basis(material: str, variable: str) -> tuple[str, str]:
+    if variable in {"cenizas", "sólidos volátiles"}:
+        return "Masa seca gravimétrica", "% m/m"
+    if material == "estiércol precompostado" and variable in {"N total", "carbono", "relación C/N"}:
+        return "Muestra acondicionada por el CIA", "adimensional" if variable == "relación C/N" else "% m/m"
+    if variable == "densidad":
+        return "Muestra líquida", "g/mL"
+    return "Masa húmeda", "% m/m"
 
 
 def _write(df: pd.DataFrame, name: str) -> Path:
     OUTPUTS.mkdir(parents=True, exist_ok=True)
     path = OUTPUTS / name
     cleaned = df.copy()
-    for column in cleaned.select_dtypes(include=["object"]).columns:
+    for column in cleaned.columns:
+        if pd.api.types.is_numeric_dtype(cleaned[column]):
+            continue
         cleaned[column] = cleaned[column].map(
             lambda value: clean_annual_units(value) if pd.notna(value) else value
         )
@@ -231,22 +257,6 @@ def tabla_01_etapas_escenarios() -> Path:
 def tabla_02_caracterizacion_muestras() -> Path:
     require_acv_promotion_ready()
     integration = _read_csv(INTEGRATION_FILENAME)
-    material_labels = {
-        "estiércol fresco": "Estiércol fresco",
-        "estiércol precompostado": "Estiércol precompostado",
-        "aguas verdes": "Aguas verdes",
-        "purines": "Purines",
-    }
-    variable_labels = {
-        "humedad": "Humedad",
-        "materia seca": "Materia seca",
-        "cenizas": "Cenizas",
-        "sólidos volátiles": "Solidos volatiles",
-        "N total": "Nitrogeno total",
-        "densidad": "Densidad",
-        "carbono": "Carbono",
-        "relación C/N": "Relación C/N",
-    }
     rows: list[dict[str, object]] = []
     for _, row in integration.iterrows():
         value = row.get("valor_integrado", "")
@@ -254,16 +264,20 @@ def tabla_02_caracterizacion_muestras() -> Path:
             continue
         material = str(row["material"]).strip()
         variable = str(row["variable"]).strip()
+        basis, unit = _experimental_basis(material, variable)
         rows.append({
-            "tipo_muestra": material_labels.get(material, material),
-            "tratamiento_laboratorio": material_labels.get(material, material),
+            "tipo_muestra": MATERIAL_LABELS[material],
+            "tratamiento_laboratorio": MATERIAL_LABELS[material],
             "jornada_muestreo": row.get("jornadas_elegibles", ""),
-            "numero_muestras_solidos": "",
-            "numero_muestras_nitrogeno": "",
-            "variable": variable_labels.get(variable, variable),
+            "numero_jornadas": row["numero_jornadas_elegibles"],
+            "variable": VARIABLE_LABELS[variable],
             "valor": value,
-            "unidad": "% N total" if variable == "N total" else row.get("unidad", ""),
+            "unidad": unit,
+            "base": basis,
+            "metodo": row["metodo_o_compatibilidad"],
             "desviacion_estandar": row.get("desviacion_estandar_entre_jornadas", ""),
+            "minimo": row["minimo_entre_jornadas"],
+            "maximo": row["maximo_entre_jornadas"],
             "estado_integracion": row.get("estado_integracion", ""),
             "observaciones": row.get("observacion_metodologica", ""),
             "fuente_dato": f"processed/{INTEGRATION_FILENAME}",
@@ -276,8 +290,8 @@ def tabla_03_flujos_icv() -> Path:
     mass = _read_csv("masa_total_escenario_etapa.csv")
     rows = []
     flow_defs = [
-        ("boniga_kg", "Estiercol sólido o purín", "kg/ano", "fuente_agua_boniga"),
-        ("agua_l", "Aguas verdes", "L/ano", "fuente_agua_boniga"),
+        ("boniga_kg", "Componente de estiércol", "kg/año", "fuente_agua_boniga"),
+        ("agua_l", "Agua de lavado", "L/año", "fuente_agua_boniga"),
         ("masa_total_kg_eq", "Masa equivalente total", "kg eq/ano", "fuente_agua_boniga"),
         ("factor_restante_a2", "Factor restante fresco a precompostado", "kg/kg", "fuente_factor_a2"),
     ]
@@ -295,7 +309,7 @@ def tabla_03_flujos_icv() -> Path:
         if esc == "A" and etapa == 4 and column == "agua_l":
             return "Agua de lavado incorporada a las aguas verdes"
         if esc == "B" and etapa == 1 and column == "boniga_kg":
-            return "Purín almacenado"
+            return "Boñiga incorporada al purín"
         if esc == "B" and etapa == 1 and column == "agua_l":
             return "Agua de lavado incorporada al purín"
         if esc == "B" and etapa == 2 and column == "agua_l":
@@ -383,16 +397,6 @@ def tabla_04_parametros_modelo_acv() -> Path:
                 "fuente_dato": row.get(source_col, "") if source_col else "processed/ipcc_sistemas_manejo_estiercol_factores.csv; processed/ipcc_factores_manejo_overrides_etapa.csv; processed/masa_total_escenario_etapa.csv",
                 "observaciones": row_observation,
             })
-    resources = _read_csv("acv_inventario_recursos_operativos.csv")
-    for _, row in resources.iterrows():
-        rows.append({
-            "escenario": row["escenario"], "etapa": int(row["etapa"]),
-            "nombre_etapa": _stage_name(row["escenario"], row["etapa"]),
-            "flujo": row["flujo"], "valor": row["cantidad_anual"], "unidad": row["unidad"],
-            "fuente": row["procedencia"], "formula_origen": "Parámetros operativos canónicos",
-            "observaciones": row["estado_lcia_actual"],
-        })
-
     return _write(pd.DataFrame(rows), "tabla_04_parametros_modelo_acv.csv")
 
 
@@ -523,6 +527,7 @@ def tabla_05_factores_emision_y_caracterizacion() -> Path:
 
 def tabla_06_emisiones_por_etapa() -> Path:
     emissions = _read_csv("ACV_resumen_emisiones.csv")
+    reference = _functional_reference()
     rows = []
     for _, row in emissions.iterrows():
         for col, meta in EMISSION_META.items():
@@ -542,6 +547,7 @@ def tabla_06_emisiones_por_etapa() -> Path:
                 "emision": name,
                 "valor": value,
                 "unidad": unit,
+                "tipo_emision": "Indirecta" if col in {"N2O_ec5", "N2O_ec6", "N2O_ec16", "N2O_ec18"} else "Directa",
                 "ecuacion_utilizada": equation,
                 "fuente_factor_emision": source,
                 "masa_total_kg_eq": row.get("masa_total_kg_eq", ""),
@@ -552,10 +558,13 @@ def tabla_06_emisiones_por_etapa() -> Path:
         for column, species in [("co2_fosil_diesel_kg", "CO2 fósil (diésel)"), ("ch4_fosil_diesel_kg", "CH4 fósil (diésel)"), ("n2o_combustion_diesel_kg", "N2O (diésel)")]:
             rows.append({"escenario": row.escenario, "etapa": int(row.etapa), "nombre_etapa": _stage_name(row.escenario, row.etapa),
                          "sustancia": species, "emision": "Combustión de diésel del tractor", "valor": getattr(row, column),
-                         "unidad": "kg/año", "ecuacion_utilizada": "Consumo anual por factor físico IMN; conversión explícita de g a kg",
+                         "unidad": "kg/año", "tipo_emision": "Directa operativa",
+                         "ecuacion_utilizada": "Consumo anual por factor físico IMN; conversión explícita de g a kg",
                          "fuente_factor_emision": "IMN, pp. 3–4", "masa_total_kg_eq": "",
                          "observaciones": "Emisión operativa separada del manejo del estiércol; N2O molecular"})
-    return _write(pd.DataFrame(rows), "tabla_06_emisiones_por_etapa.csv")
+    emissions_table = pd.DataFrame(rows)
+    emissions_table["valor_por_kg_estiercol_fresco"] = emissions_table["valor"] / reference
+    return _write(emissions_table, "tabla_06_emisiones_por_etapa.csv")
 
 
 def tabla_07_impactos_por_etapa() -> Path:
@@ -586,7 +595,7 @@ def tabla_07_impactos_por_etapa() -> Path:
                 "categoria_impacto": category,
                 "sustancia": substance,
                 "emision": emission,
-                "unidad_emision": emission_col.replace("_total_kg", "").upper().replace("CO2", "kg CO2").replace("CH4", "kg CH4").replace("N2O", "kg N2O").replace("NH3", "kg NH3").replace("NO3", "kg NO3"),
+                "unidad_emision": "kg NO₂/año" if substance == "NOx as NO2" else f"kg {substance}/año",
                 "factor_caracterizacion": factor,
                 "unidad_factor": match.iloc[0]["unidad_factor"],
                 "resultado_equivalente": emission * factor,
@@ -608,58 +617,55 @@ def tabla_07_impactos_por_etapa() -> Path:
                      "categoria_impacto": "Cambio climático", "sustancia": "Electricidad operativa (IMN)", "emision": "", "unidad_emision": "no aplica",
                      "factor_caracterizacion": "", "unidad_factor": "no aplica", "resultado_equivalente": row["clima_electricidad_imn_kg_co2eq"],
                      "unidad_equivalente": "kg CO2-eq/año", "fuente_factor": "IMN: consumo 2025", "observaciones": "Resultado agregado; no emisión elemental"})
-    return _write(pd.DataFrame(rows), "tabla_07_impactos_por_etapa.csv")
+    table = pd.DataFrame(rows)
+    table["resultado_por_kg_estiercol_fresco"] = table["resultado_equivalente"] / _functional_reference()
+    return _write(table, "tabla_07_impactos_por_etapa.csv")
 
 
 def tabla_08_impactos_totales_por_escenario() -> Path:
     totals = _read_csv("acv_impacto_total_por_escenario.csv")
     rows = []
     for _, row in totals.iterrows():
-        rows.extend([
-            {
+        for category, (column, unit) in SCIENTIFIC_CATEGORIES.items():
+            climate = category == "Cambio climático"
+            rows.append({
                 "escenario": row["Escenario"],
-                "categoria_impacto": "Cambio climático",
-                "resultado_total": row["impacto_calentamiento_global_kg_co2eq"],
-                "unidad": "kg CO2-eq/ano",
+                "categoria_impacto": category,
+                "resultado_total": row[column],
+                "unidad": f"{unit}/año",
+                "resultado_por_kg_estiercol_fresco": row[f"{column}_por_kg_estiercol_fresco"],
+                "unidad_funcional": f"{unit}/kg de estiércol fresco",
+                "referencia_anual_kg": row["referencia_funcional_estiercol_fresco_kg"],
                 "fuente": "processed/acv_impacto_total_por_escenario.csv",
-                "observaciones": "Suma por etapa; clima combinado IMN y EF 3.1",
-                **{c: row[c] for c in ["clima_manejo_ef31_kg_co2eq", "clima_electricidad_imn_kg_co2eq", "clima_diesel_ef31_kg_co2eq", "clima_recursos_operativos_kg_co2eq"]},
-            },
-            {
-                "escenario": row["Escenario"],
-                "categoria_impacto": "Eutrofización terrestre",
-                "resultado_total": row["impacto_eutrofizacion_terrestre_mol_neq"],
-                "unidad": "mol N-eq/año",
-                "fuente": "processed/acv_impacto_total_por_escenario.csv",
-                "observaciones": "Suma de impactos por etapa",
-            },
-            {"escenario": row["Escenario"], "categoria_impacto": "Eutrofización marina",
-             "resultado_total": row["impacto_eutrofizacion_marina_kg_neq"], "unidad": "kg N-eq/año",
-             "fuente": "processed/acv_impacto_total_por_escenario.csv", "observaciones": "Suma de impactos por etapa"},
-        ])
+                "observaciones": "Suma por etapa; clima combinado IMN y EF 3.1" if climate else "Suma de impactos EF 3.1 por etapa",
+                **({c: row[c] for c in (
+                    "clima_manejo_ef31_kg_co2eq", "clima_electricidad_imn_kg_co2eq",
+                    "clima_diesel_ef31_kg_co2eq", "clima_recursos_operativos_kg_co2eq",
+                )} if climate else {}),
+            })
     return _write(pd.DataFrame(rows), "tabla_08_impactos_totales_por_escenario.csv")
 
 
 def tabla_09_comparacion_escenarios() -> Path:
     totals = _read_csv("acv_impacto_total_por_escenario.csv").set_index("Escenario")
     rows = []
-    defs = [
-        ("Cambio climático", "impacto_calentamiento_global_kg_co2eq", "kg CO2-eq/año"),
-        ("Eutrofización terrestre", "impacto_eutrofizacion_terrestre_mol_neq", "mol N-eq/año"),
-        ("Eutrofización marina", "impacto_eutrofizacion_marina_kg_neq", "kg N-eq/año"),
-    ]
-    for category, col, unit in defs:
+    for category, (col, unit) in SCIENTIFIC_CATEGORIES.items():
         a = float(totals.loc["A", col])
         b = float(totals.loc["B", col])
         diff = b - a
-        pct = (diff / a * 100.0) if a != 0 else pd.NA
+        a_functional, b_functional = totals.loc[["A", "B"], f"{col}_por_kg_estiercol_fresco"]
         rows.append({
             "categoria_impacto": category,
             "escenario_A": a,
             "escenario_B": b,
-            "unidad": unit,
+            "unidad": f"{unit}/año",
             "diferencia_absoluta_B_menos_A": diff,
-            "diferencia_porcentual_B_vs_A": pct,
+            "diferencia_porcentual_B_vs_A": 100 * diff / a if a else pd.NA,
+            "reduccion_porcentual_A_vs_B": 100 * diff / b if b else pd.NA,
+            "A_por_kg_estiercol_fresco": a_functional,
+            "B_por_kg_estiercol_fresco": b_functional,
+            "diferencia_B_menos_A_por_kg_estiercol_fresco": b_functional - a_functional,
+            "unidad_funcional": f"{unit}/kg de estiércol fresco",
             "escenario_con_mayor_impacto": "A" if a > b else "B" if b > a else "Iguales",
             "fuente": "processed/acv_impacto_total_por_escenario.csv",
             "observaciones": "Comparación de los resultados del ledger productivo de N total y TAN propagado entre etapas",
@@ -684,6 +690,87 @@ def tabla_11_trazabilidad_metodologica_a1_b2() -> Path:
     )
 
 
+def tabla_12_caracterizacion_por_campana() -> Path:
+    summary = _read_csv("muestreos_resumen_intrajornada.csv")
+    integrated = _read_csv(INTEGRATION_FILENAME)
+    eligible = integrated[["material", "variable", "jornadas_elegibles"]].copy()
+    eligible["jornada"] = eligible.pop("jornadas_elegibles").str.split(";")
+    summary = summary.merge(eligible.explode("jornada"), on=["jornada", "material", "variable"],
+                            validate="one_to_one")
+    # Los recuentos pertenecen a cada determinación y no son aditivos entre variables.
+    fields = {
+        "jornada": "Campaña", "material": "Material", "variable": "Determinación",
+        "metodo": "Método", "unidad": "Unidad", "base": "Base",
+        "numero_muestras_compuestas": "Muestras compuestas",
+        "numero_replicas_analiticas": "Réplicas analíticas elegibles",
+        "numero_datos_validos": "Determinaciones elegibles",
+        "numero_observaciones_excluidas": "Determinaciones excluidas",
+        "promedio_jornada": "Media de campaña",
+        "desviacion_estandar_entre_muestras": "DE entre muestras compuestas",
+        "desviacion_analitica_intramuestra_media": "Media de las DE analíticas intramuestra",
+        "minimo_entre_muestras": "Mínimo entre muestras compuestas",
+        "maximo_entre_muestras": "Máximo entre muestras compuestas",
+    }
+    summary[["base", "unidad"]] = [
+        _experimental_basis(row.material, row.variable) for row in summary.itertuples()
+    ]
+    summary["material"] = summary["material"].map(MATERIAL_LABELS)
+    summary["variable"] = summary["variable"].map(VARIABLE_LABELS)
+    return _write(summary[list(fields)].rename(columns=fields), "tabla_12_caracterizacion_por_campana.csv")
+
+
+def tabla_13_transformacion_masa() -> Path:
+    mass = _read_csv("muestreos_transformacion_masa_interjornada.csv")
+    fields = {
+        "jornada": "Campaña o integración",
+        "materia_seca_fresco": "Materia seca del estiércol fresco (% m/m húmeda)",
+        "materia_seca_precompostado": "Materia seca del precompostado (% m/m húmeda)",
+        "cenizas_fresco": "Cenizas del estiércol fresco (% m/m seca)",
+        "cenizas_precompostado": "Cenizas del precompostado (% m/m seca)",
+        "mass_ratio_precomp_over_fresh": "Factor de retención de masa húmeda (kg/kg)",
+        "mass_loss_pct": "Disminución inferida de masa húmeda (%)",
+    }
+    mass["jornada"] = mass["jornada"].fillna("Media M1–M3")
+    mass["mass_ratio_precomp_over_fresh"] = mass["mass_ratio_precomp_over_fresh"].fillna(mass["mass_ratio_integrado"])
+    mass["mass_loss_pct"] = mass["mass_loss_pct"].fillna(mass["mass_loss_pct_integrado"])
+    return _write(mass[list(fields)].rename(columns=fields), "tabla_13_transformacion_masa.csv")
+
+
+def tabla_14_balance_n_tan() -> Path:
+    ledger = _read_csv("reactive_n_ledger.csv")
+    fields = {
+        "chain": "Secuencia", "stage": "Etapa del sistema",
+        "n_total_in_kg": "N total de entrada", "tan_in_kg": "TAN de entrada",
+        "nh3_n_kg": "NH₃-N directo",
+        "nox_n_kg": "NOₓ-N directo", "n2_n_kg": "N₂-N directo", "n2o_n_direct_kg": "N₂O-N directo",
+        "n_water_loss_kg": "Pérdida hídrica primaria del manejo",
+        "n_leach_runoff_kg": "N atribuido a lixiviación y escorrentía en suelo",
+        "n2o_n_indirect_vol_kg": "N₂O-N indirecto por volatilización",
+        "n2o_n_indirect_leach_kg": "N₂O-N indirecto por lixiviación",
+        "n_total_out_kg": "N total remanente del manejo",
+        "n_returned_emep_kg": "N retornado según EMEP",
+        "soil_n_remaining_after_direct_losses_kg": "N residual contable en suelo",
+        "tan_out_kg": "TAN remanente", "mass_balance_residual_kg": "Residuo del cierre",
+    }
+    fields = {key: f"{label} (kg N/año)" if key.endswith("_kg") else label
+              for key, label in fields.items()}
+    return _write(ledger[list(fields)].rename(columns=fields), "tabla_14_balance_n_tan.csv")
+
+
+def tabla_15_recursos_operativos() -> Path:
+    resources = _read_csv("acv_inventario_recursos_operativos.csv")
+    resources["nombre_etapa"] = [_stage_name(row.escenario, row.etapa) for row in resources.itertuples()]
+    fields = {
+        "nombre_etapa": "Etapa del sistema", "flujo": "Recurso",
+        "cantidad_anual": "Cantidad anual", "unidad": "Unidad anual",
+        "cantidad_por_unidad_funcional": "Cantidad por unidad funcional",
+        "unidad_por_unidad_funcional": "Unidad funcional",
+        "procedencia": "Uso", "periodo_representativo": "Período representado",
+        "estado_lcia_actual": "Tratamiento en la evaluación de impactos",
+    }
+    return _write(resources[list(fields)].rename(columns=fields), "tabla_15_recursos_operativos.csv")
+
+
 def diccionario_variables() -> Path:
     rows = [
         ("escenario", "Identificador del escenario de manejo", "A o B", "Tablas de escenarios y resultados"),
@@ -704,136 +791,141 @@ def diccionario_variables() -> Path:
     return _write(df, "diccionario_variables.csv")
 
 
+def _markdown_table(columns: list[str], rows) -> str:
+    def line(cells) -> str:
+        return "| " + " | ".join(str(cell).replace("|", r"\|") for cell in cells) + " |"
+
+    return "\n".join([line(columns), line(["---"] * len(columns)), *(line(row) for row in rows)])
+
+
+def _experimental_display(value: float, spread: float, material: str, variable: str) -> str:
+    if variable == "Nitrógeno total" and material in {"Aguas verdes", "Purines"}:
+        return fixed(value, 2, strip_trailing_zeros=False)
+    if pd.notna(spread) and spread > 0:
+        return estimate_with_uncertainty(value, spread)
+    return significant(value, 3)
+
+
 def resumen_resultados_para_redaccion() -> Path:
-    flujos = pd.read_csv(OUTPUTS / "tabla_03_flujos_icv.csv")
-    emisiones = pd.read_csv(OUTPUTS / "tabla_06_emisiones_por_etapa.csv")
-    impactos = pd.read_csv(OUTPUTS / "tabla_07_impactos_por_etapa.csv")
-    totales = pd.read_csv(OUTPUTS / "tabla_08_impactos_totales_por_escenario.csv")
-    comparacion = pd.read_csv(OUTPUTS / "tabla_09_comparacion_escenarios.csv")
+    from thesis_sensitivity_presentation import sensitivity_sections
 
-    masa = flujos[flujos["flujo"] == "Masa equivalente total"].copy()
-    emisiones_tot = emisiones.groupby(["escenario", "sustancia"], as_index=False)["valor"].sum()
-    impactos_etapa = (
-        impactos.groupby(["escenario", "etapa", "nombre_etapa", "categoria_impacto"], as_index=False)[
-            "resultado_equivalente"
-        ]
-        .sum()
-        .pivot(index=["escenario", "etapa", "nombre_etapa"], columns="categoria_impacto", values="resultado_equivalente")
-        .reset_index()
+    samples = pd.read_csv(OUTPUTS / "tabla_02_caracterizacion_muestras.csv", float_precision="round_trip")
+    mass = _read_csv("masa_total_escenario_etapa.csv")
+    ledger = _read_csv("reactive_n_ledger.csv")
+    resources = _read_csv("acv_inventario_recursos_operativos.csv")
+    emissions = pd.read_csv(OUTPUTS / "tabla_06_emisiones_por_etapa.csv", float_precision="round_trip")
+    impacts = _read_csv("acv_impacto_por_etapa_escenario.csv")
+    comparison = pd.read_csv(OUTPUTS / "tabla_09_comparacion_escenarios.csv", float_precision="round_trip")
+    transformation = _read_csv("muestreos_transformacion_masa_interjornada.csv")
+    integrated = transformation.loc[transformation["tipo_fila"].eq("integracion")].iloc[0]
+    reference = _functional_reference()
+    emissions_totals = (
+        emissions.groupby(["escenario", "sustancia", "tipo_emision"], as_index=False)["valor"].sum()
     )
-    def stage_label(row: pd.Series) -> str:
-        academic_name = re.sub(r"^Etapa\s+\d+:\s*", "", str(row["nombre_etapa"]))
-        return f"{row['escenario']}{int(row['etapa'])}: {academic_name}"
-
-    mass_candidates = {
-        stage_label(row): float(row["valor"])
-        for _, row in masa.iterrows()
-    }
-    mass_dominant = dominant(mass_candidates, decimals=2)
-    emission_stage = emisiones.groupby(["escenario", "etapa", "nombre_etapa", "sustancia"], as_index=False)["valor"].sum()
-
-    def emission_dominant(substance: str) -> str:
-        subset = emission_stage[emission_stage["sustancia"] == substance]
-        return dominant({
-            stage_label(row): float(row["valor"])
-            for _, row in subset.iterrows()
-        }, decimals=6)[0]
-
-    impact_dominants = {}
-    for scenario in ("A", "B"):
-        for category in ("Cambio climático", "Eutrofización terrestre", "Eutrofización marina"):
-            subset = impactos_etapa[impactos_etapa["escenario"] == scenario]
-            impact_dominants[(scenario, category)] = dominant({
-                stage_label(row): float(row.get(category, 0.0))
-                for _, row in subset.iterrows()
-            }, decimals=9)[0]
-
-    def markdown_table(df: pd.DataFrame) -> str:
-        headers = [str(col) for col in df.columns]
-        rows = ["| " + " | ".join(headers) + " |", "| " + " | ".join(["---"] * len(headers)) + " |"]
-        for _, record in df.iterrows():
-            rows.append("| " + " | ".join(str(record[col]) for col in df.columns) + " |")
-        return "\n".join(rows)
+    benchmark = _read_csv("a2_ipcc_jjagwe_benchmark.csv")
+    a2 = ledger[ledger["stage"].eq(STAGE_NAMES[("A", 2)])].iloc[0]
+    a2_mass = mass.loc[mass["escenario"].eq("A") & mass["etapa"].eq(2), "boniga_kg"].item()
+    a2_param = _read_csv("acv_parametros_escenario_etapa.csv").query("escenario == 'A' and etapa == 2").iloc[0]
+    a2_n_wet_pct = a2_param["n_ex_pct"] * a2_param["materia_seca_pct"] / 100
 
     lines = [
-        "# Resumen de resultados para redaccion",
+        "# Resultados de la corrida definitiva M3",
         "",
-        "Este documento usa unicamente las tablas finales actuales de `outputs/tablas_tesis/`.",
+        f"Unidad funcional: 1 kg de estiércol fresco manejado. La referencia anual común es de {significant(reference, 5)} kg/año. Las tablas de soporte conservan los valores de cálculo.",
         "",
-        "El nitrógeno total reportado en porcentaje se expresa como fracción másica. En A2 se aplica además la materia seca gravimétrica para construir el benchmark experimental húmedo; el ledger productivo recibe N total y TAN propagados desde A1.",
+        "## Caracterización experimental",
         "",
-        "## Nomenclatura oficial de etapas",
+        "Para cada determinación comparable se promediaron primero las réplicas de cada muestra compuesta y después las muestras compuestas de cada campaña. Cada campaña elegible tuvo el mismo peso temporal. La desviación estándar (DE) describe la dispersión entre los promedios observados. La tabla de caracterización por campaña conserva la dispersión entre muestras compuestas y los recuentos por determinación. La interpretación se limita a las campañas observadas.",
         "",
-        "| Escenario | Etapa | Codigo | Nombre oficial |",
-        "|---|---:|---|---|",
+        _markdown_table(
+            ["Material", "Determinación", "Base", "Unidad", "Método", "Campañas", "Media (± DE cuando se muestra)"],
+            ((r.tipo_muestra, r.variable, r.base, r.unidad, r.metodo, r.jornada_muestreo.replace(";", "–"),
+              _experimental_display(r.valor, r.desviacion_estandar, r.tipo_muestra, r.variable))
+             for r in samples.itertuples()),
+        ),
+        "",
+        "Para el N total de los líquidos se presentan dos posiciones decimales en porcentaje, conforme al reporte del Centro de Investigaciones Agronómicas (CIA). Los valores internos se conservan para el cálculo y el contraste descriptivo entre campañas. M1 aporta solamente especiación de N líquido para trazabilidad. La densidad, el carbono y la relación C/N son descriptivos. El N y C del precompostado proceden de la muestra acondicionada a 80 °C durante 48 h para combustión seca. La humedad y la materia seca provienen de la gravimetría independiente a 105 °C durante 16 h.",
+        "",
+        "En M1 las muestras gravimétricas de cada sólido y las remitidas a LASA o CIA fueron físicamente distintas. En M2 las mismas muestras compuestas vincularon laboratorios. En M3, BI31 y BI32 se excluyeron de cenizas y sólidos volátiles del precompostado, y la tercera muestra compuesta conserva una sola determinación elegible de incineración. Las determinaciones de humedad y materia seca correspondientes siguen siendo elegibles.",
+        "",
+        "## Transformación de masa y balance por etapa",
+        "",
+        f"El factor de retención de masa húmeda de A1 a A2 fue {significant(integrated['mass_ratio_integrado'], 4)} kg/kg, con una disminución inferida de {fixed(integrated['mass_loss_pct_integrado'], 1)} %. Se integraron los tres factores de campaña calculados por separado mediante conservación de cenizas. La masa de A2 es inferida y el complemento carece de una atribución medida a agua o sólidos.",
+        "",
+        _markdown_table(
+            ["Etapa del sistema", "Componente de estiércol (kg/año)", "Agua (L/año)", "Masa equivalente (kg eq/año)"],
+            ((_stage_name(r.escenario, r.etapa), significant(r.boniga_kg), significant(r.agua_l),
+              significant(r.masa_total_kg_eq)) for r in mass.itertuples()),
+        ),
+        "",
+        "La masa de A3 y B1 representa el componente de estiércol para el cálculo del almacenamiento. Las mezclas teóricas de A4 y B2 incorporan el agua de lavado. Las etapas consecutivas representan transferencias y sus masas no se suman como entradas independientes.",
+        "",
+        "## Balance secuencial de nitrógeno",
+        "",
+        _markdown_table(
+            ["Etapa del sistema", "N de entrada", "TAN de entrada", "N remanente del manejo", "N residual en suelo", "TAN remanente"],
+            ((r.stage, *(significant(getattr(r, f)) if pd.notna(getattr(r, f)) else "—" for f in (
+                "n_total_in_kg", "tan_in_kg", "n_total_out_kg", "soil_n_remaining_after_direct_losses_kg", "tan_out_kg",
+            ))) for r in ledger.itertuples()),
+        ),
+        "",
+        "Las cargas están en kg N/año. TAN designa el nitrógeno amoniacal total. El N retornado según la guía europea de inventarios de emisiones (EMEP/EEA) se informa por separado del N residual contable del suelo. Las emisiones indirectas se atribuyen a pérdidas ya registradas en las rutas primarias. En A1, la cantidad atribuida a lixiviación y escorrentía en suelo es una fracción del drenaje primario.",
+        "",
+        f"En A2, el N experimental en base húmeda fue {significant(a2_n_wet_pct, 3)} % m/m al aplicar la fracción gravimétrica de materia seca. Sobre la masa inferida de entrada equivale a {significant(a2_n_wet_pct * a2_mass / 100, 3)} kg N/año, frente a {significant(a2['n_total_in_kg'], 3)} kg N/año propagados desde A1. La referencia experimental se conserva para contraste.",
+        "",
+        "El contraste de A2 con Jjagwe et al. (2019) conserva la base común y separa las emisiones directas del indicador climático armonizado.",
+        "",
+        _markdown_table(
+            ["Indicador", "Unidad", "Estimación del estudio", "Referencia experimental"],
+            ((clean_academic_label(r.indicador), clean_academic_label(r.unidad), significant(r.valor_ipcc, 3),
+              significant(r.valor_experimental, 3)) for r in benchmark.itertuples()),
+        ),
+        "",
+        "## Recursos operativos y emisiones",
+        "",
+        _markdown_table(
+            ["Etapa del sistema", "Recurso", "Cantidad anual", "Unidad anual", "Cantidad por unidad funcional", "Unidad"],
+            ((_stage_name(r.escenario, r.etapa), r.flujo, significant(r.cantidad_anual), r.unidad,
+              significant(r.cantidad_por_unidad_funcional), r.unidad_por_unidad_funcional)
+             for r in resources.itertuples()),
+        ),
+        "",
+        _markdown_table(
+            ["Escenario", "Sustancia", "Tipo de emisión", "kg/año"],
+            ((r.escenario, "NOₓ como NO₂" if r.sustancia == "NOx" else clean_academic_label(r.sustancia),
+              r.tipo_emision, significant(r.valor))
+             for r in emissions_totals.itertuples()),
+        ),
+        "",
+        "El diésel se caracteriza con EF 3.1 a partir de las emisiones físicas estimadas con los factores del Instituto Meteorológico Nacional (IMN). La electricidad se incorpora como aporte climático agregado del IMN.",
+        "",
+        "## Impactos por etapa y comparación",
+        "",
+        _markdown_table(
+            ["Etapa del sistema", "Cambio climático (kg CO₂-eq/año)", "Eutrofización terrestre (mol N-eq/año)", "Eutrofización marina (kg N-eq/año)"],
+            ((_stage_name(r["Escenario"], r["Etapa"]), *(significant(r[c]) for c, _ in SCIENTIFIC_CATEGORIES.values()))
+             for _, r in impacts.iterrows()),
+        ),
+        "",
+        _markdown_table(
+            ["Categoría", "Unidad anual", "A anual", "B anual", "A por kg", "B por kg", "Unidad por kg de estiércol fresco"],
+            ((r.categoria_impacto, r.unidad, significant(r.escenario_A), significant(r.escenario_B),
+              significant(r.A_por_kg_estiercol_fresco), significant(r.B_por_kg_estiercol_fresco), r.unidad_funcional)
+             for r in comparison.itertuples()),
+        ),
+        "",
+        "La reducción de A respecto a B usa (B − A)/B. El incremento de B respecto a A usa (B − A)/A.",
+        "",
+        _markdown_table(
+            ["Categoría", "Reducción de A respecto a B (%)", "Incremento de B respecto a A (%)"],
+            ((r.categoria_impacto, fixed(r.reduccion_porcentual_A_vs_B, 1), fixed(r.diferencia_porcentual_B_vs_A, 1))
+             for r in comparison.itertuples()),
+        ),
+        "",
+        *sensitivity_sections(_markdown_table),
     ]
-    for (escenario, etapa), nombre in STAGE_NAMES.items():
-        lines.append(f"| {escenario} | {etapa} | {escenario}{etapa} | {nombre} |")
-
-    lines.extend(
-        [
-            "",
-            "## 6.2 Flujos del inventario de ciclo de vida",
-            "",
-            "| Escenario | Etapa | Codigo | Nombre de etapa | Masa equivalente total (kg eq/ano) |",
-            "|---|---:|---|---|---:|",
-        ]
-    )
-    for _, row in masa.sort_values(["escenario", "etapa"]).iterrows():
-        code = f"{row['escenario']}{int(row['etapa'])}"
-        lines.append(
-            f"| {row['escenario']} | {int(row['etapa'])} | {code} | {row['nombre_etapa']} | {row['valor']} |"
-        )
-    lines.extend(
-        [
-            "",
-            f"{mass_dominant[0]} presenta la mayor masa equivalente total, con {mass_dominant[1]} kg eq/año.",
-            "",
-            "## 6.4 Emisiones estimadas por etapa y escenario",
-            "",
-            "| Escenario | Sustancia | Emision total anual |",
-            "|---|---|---:|",
-        ]
-    )
-    for _, row in emisiones_tot.sort_values(["escenario", "sustancia"]).iterrows():
-        lines.append(f"| {row['escenario']} | {row['sustancia']} | {row['valor']} |")
-    lines.extend(
-        [
-            "",
-            f"{emission_dominant('CH4')} es la mayor fuente de CH4; {emission_dominant('NH3')} de NH3; "
-            f"{emission_dominant('NO3')} de NO3; y {emission_dominant('N2O')} de N2O. "
-            "A2, correspondiente a la Etapa 2: Lombricompostaje, se estimó mediante la arquitectura híbrida IPCC–EMEP–Komakech vigente.",
-            "",
-            "## 6.5 Impactos ambientales por etapa",
-            "",
-            "| Escenario | Etapa | Codigo | Nombre de etapa | Cambio climático | Eutrofización terrestre | Eutrofización marina |",
-            "|---|---:|---|---|---:|---:|---:|",
-        ]
-    )
-    for _, row in impactos_etapa.sort_values(["escenario", "etapa"]).iterrows():
-        code = f"{row['escenario']}{int(row['etapa'])}"
-        lines.append(
-            f"| {row['escenario']} | {int(row['etapa'])} | {code} | {row['nombre_etapa']} | "
-            f"{row.get('Cambio climático', 0)} | {row.get('Eutrofización terrestre', 0)} | {row.get('Eutrofización marina', 0)} |"
-        )
-    lines.extend(
-        [
-            "",
-            f"En cambio climático dominan {impact_dominants[('A', 'Cambio climático')]} en el Escenario A y {impact_dominants[('B', 'Cambio climático')]} en el Escenario B. "
-            f"En eutrofización terrestre dominan {impact_dominants[('A', 'Eutrofización terrestre')]} y {impact_dominants[('B', 'Eutrofización terrestre')]}; en eutrofización marina dominan {impact_dominants[('A', 'Eutrofización marina')]} y {impact_dominants[('B', 'Eutrofización marina')]}.",
-            "",
-            "## 6.6 Impactos totales por escenario",
-            "",
-            markdown_table(totales),
-            "",
-            "## 6.7 Comparacion entre escenarios",
-            "",
-            markdown_table(comparacion),
-            "",
-        ]
-    )
     path = OUTPUTS / "resumen_resultados_para_redaccion.md"
-    path.write_text(clean_annual_units("\n".join(lines)), encoding="utf-8")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
 
 
@@ -851,22 +943,16 @@ def tablas_academicas_para_word() -> Path:
                 )
         cleaned.to_csv(word_dir / name, index=False, encoding="utf-8-sig")
 
-    characterization = pd.read_csv(OUTPUTS / "tabla_02_caracterizacion_muestras.csv")
-    characterization = characterization.pivot_table(
-        index="tipo_muestra",
-        columns=["variable", "unidad"],
-        values="valor",
-        aggfunc="first",
-    ).reset_index()
-    characterization.columns = [
-        "Tipo de muestra"
-        if column == ("tipo_muestra", "")
-        else f"{column[0]} ({column[1]})"
-        for column in characterization.columns
-    ]
-    write_word(characterization, "apendice_D_caracterizacion_muestras_word.csv")
+    characterization = pd.read_csv(OUTPUTS / "tabla_02_caracterizacion_muestras.csv", float_precision="round_trip")
+    experimental_columns = {
+        "tipo_muestra": "Material", "variable": "Determinación", "base": "Base", "unidad": "Unidad",
+        "metodo": "Método", "jornada_muestreo": "Campañas", "valor": "Media entre campañas",
+        "desviacion_estandar": "DE entre campañas",
+    }
+    write_word(characterization[list(experimental_columns)].rename(columns=experimental_columns),
+               "apendice_D_caracterizacion_muestras_word.csv")
 
-    flows = pd.read_csv(OUTPUTS / "tabla_03_flujos_icv.csv")
+    flows = pd.read_csv(OUTPUTS / "tabla_03_flujos_icv.csv", float_precision="round_trip")
     flows = flows[flows["flujo"] == "Masa equivalente total"].copy()
     flows["Etapa del sistema"] = flows.apply(
         lambda row: f"{str(row['escenario']).upper()}{int(row['etapa'])}: "
@@ -880,7 +966,7 @@ def tablas_academicas_para_word() -> Path:
         "apendice_E_flujos_icv_word.csv",
     )
 
-    parameters = pd.read_csv(OUTPUTS / "tabla_04_parametros_modelo_acv.csv")
+    parameters = pd.read_csv(OUTPUTS / "tabla_04_parametros_modelo_acv.csv", float_precision="round_trip")
     selected_parameters = parameters[
         parameters["parametro"].isin(
             ["Nitrogeno total reportado", "Nitrogeno total como fraccion masica", "MCF", "EF3"]
@@ -906,6 +992,9 @@ def tablas_academicas_para_word() -> Path:
             "Nitrogeno total como fraccion masica": "Fracción másica de N",
         }
     )
+    parameters_word["Modelo de estimación"] = parameters_word["Modelo de estimación"].replace({"ipcc": "IPCC"})
+    parameters_word.loc[parameters_word["Etapa del sistema"].eq(STAGE_NAMES[("A", 2)]),
+                        "Modelo de estimación"] = "IPCC, EMEP/EEA y Komakech et al. (2016)"
     write_word(
         parameters_word[
             [
@@ -922,7 +1011,7 @@ def tablas_academicas_para_word() -> Path:
         "apendice_F_parametros_modelo_word.csv",
     )
 
-    factors = pd.read_csv(OUTPUTS / "tabla_05_factores_emision_y_caracterizacion.csv")
+    factors = pd.read_csv(OUTPUTS / "tabla_05_factores_emision_y_caracterizacion.csv", float_precision="round_trip")
     write_word(
         factors[
             [
@@ -946,14 +1035,14 @@ def tablas_academicas_para_word() -> Path:
         "apendice_G_factores_caracterizacion_word.csv",
     )
 
-    emissions = pd.read_csv(OUTPUTS / "tabla_06_emisiones_por_etapa.csv")
+    emissions = pd.read_csv(OUTPUTS / "tabla_06_emisiones_por_etapa.csv", float_precision="round_trip")
     emissions_word = emissions.groupby(["escenario", "sustancia"], as_index=False)["valor"].sum()
     emissions_word = emissions_word.pivot(
         index="escenario", columns="sustancia", values="valor"
     ).reset_index().rename_axis(None, axis=1)
     write_word(emissions_word.rename(columns={"escenario": "Escenario"}), "apendice_H_emisiones_word.csv")
 
-    impacts = pd.read_csv(OUTPUTS / "tabla_07_impactos_por_etapa.csv")
+    impacts = pd.read_csv(OUTPUTS / "tabla_07_impactos_por_etapa.csv", float_precision="round_trip")
     impacts_word = impacts.groupby(
         ["escenario", "etapa", "categoria_impacto"], as_index=False
     )["resultado_equivalente"].sum()
@@ -972,28 +1061,37 @@ def tablas_academicas_para_word() -> Path:
         "apendice_I_impactos_por_etapa_word.csv",
     )
 
-    totals = pd.read_csv(OUTPUTS / "tabla_08_impactos_totales_por_escenario.csv")
-    totals_word = totals.pivot(
-        index="escenario", columns="categoria_impacto", values="resultado_total"
-    ).reset_index().rename_axis(None, axis=1)
-    write_word(totals_word.rename(columns={"escenario": "Escenario"}), "apendice_J_impactos_totales_word.csv")
+    totals = pd.read_csv(OUTPUTS / "tabla_08_impactos_totales_por_escenario.csv", float_precision="round_trip")
+    total_columns = {
+        "escenario": "Escenario", "categoria_impacto": "Categoría de impacto", "resultado_total": "Impacto anual",
+        "unidad": "Unidad anual", "resultado_por_kg_estiercol_fresco": "Impacto por unidad funcional",
+        "unidad_funcional": "Unidad funcional",
+    }
+    write_word(totals[list(total_columns)].rename(columns=total_columns), "apendice_J_impactos_totales_word.csv")
 
-    comparison = pd.read_csv(OUTPUTS / "tabla_09_comparacion_escenarios.csv")
+    comparison = pd.read_csv(OUTPUTS / "tabla_09_comparacion_escenarios.csv", float_precision="round_trip")
     write_word(
         comparison[
             [
                 "categoria_impacto",
                 "escenario_A",
                 "escenario_B",
+                "unidad",
                 "diferencia_absoluta_B_menos_A",
                 "diferencia_porcentual_B_vs_A",
+                "reduccion_porcentual_A_vs_B",
                 "escenario_con_mayor_impacto",
             ]
-        ],
+        ].rename(columns={
+            "categoria_impacto": "Categoría de impacto",
+            "unidad": "Unidad anual",
+            "reduccion_porcentual_A_vs_B": "Reducción de A respecto a B (%)",
+            "diferencia_porcentual_B_vs_A": "Incremento de B respecto a A (%)",
+        }),
         "apendice_K_comparacion_escenarios_word.csv",
     )
 
-    provenance = pd.read_csv(OUTPUTS / "tabla_10_procedencia_datos_icv.csv")
+    provenance = pd.read_csv(OUTPUTS / "tabla_10_procedencia_datos_icv.csv", float_precision="round_trip")
     write_word(
         provenance[academic_columns()].rename(
             columns={
@@ -1010,7 +1108,7 @@ def tablas_academicas_para_word() -> Path:
         "apendice_L_procedencia_datos_icv_word.csv",
     )
 
-    methodology = pd.read_csv(OUTPUTS / "tabla_11_trazabilidad_metodologica_a1_b2.csv")
+    methodology = pd.read_csv(OUTPUTS / "tabla_11_trazabilidad_metodologica_a1_b2.csv", float_precision="round_trip")
     write_word(
         methodology[methodological_columns()].rename(
             columns={
@@ -1050,6 +1148,10 @@ def main() -> None:
         tabla_09_comparacion_escenarios,
         tabla_10_procedencia_datos_icv,
         tabla_11_trazabilidad_metodologica_a1_b2,
+        tabla_12_caracterizacion_por_campana,
+        tabla_13_transformacion_masa,
+        tabla_14_balance_n_tan,
+        tabla_15_recursos_operativos,
         diccionario_variables,
         resumen_resultados_para_redaccion,
         tablas_academicas_para_word,

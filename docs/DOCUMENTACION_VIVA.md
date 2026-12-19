@@ -54,7 +54,9 @@ hasta resolverla y nunca se interpreta como fuente del estado vigente.
 |---|---|---|---|---|
 | `auditoria_integracion_estadistica_interjornada.md` | Reporte de integración experimental definitiva M1–M3 | `scripts/build_sampling_integration.py` | Ingestión, reglas o datos integrados | Generado |
 | `outputs/graficos_tesis/README_GRAFICOS.md` | Manifiesto de figuras y tablas fuente | `scripts/generate_thesis_graphics.py` | Figuras, tablas fuente o asignación documental | Generado y sujeto a validación contra outputs |
-| `outputs/tablas_tesis/resumen_resultados_para_redaccion.md` | Resumen narrativo de tablas e impactos | `scripts/generate_thesis_tables.py` | Tablas o resultados | Generado |
+| `outputs/tablas_tesis/resumen_resultados_para_redaccion.md` | Vistas de caracterización, balances, impactos y sensibilidades para la redacción | `scripts/generate_thesis_tables.py` y `scripts/thesis_sensitivity_presentation.py` | Integración, ACV o sensibilidades vigentes | Generado y cotejado con la corrida M3 |
+| `outputs/tablas_tesis/tabla_12_caracterizacion_por_campana.csv` y `outputs/tablas_tesis/tabla_13_transformacion_masa.csv` | Dispersión intrajornada, recuentos por determinación y factores por campaña con su integración | `scripts/generate_thesis_tables.py` | Resumen intrajornada, elegibilidad o integración de masa | Generados a partir de las fuentes experimentales canónicas |
+| `outputs/tablas_tesis/tabla_14_balance_n_tan.csv` y `outputs/tablas_tesis/tabla_15_recursos_operativos.csv` | Presentación tabular del balance productivo de N y del inventario operativo | `scripts/generate_thesis_tables.py` | Balance de N/TAN o inventario de recursos | Generados desde las salidas del ACV vigente |
 | `outputs/tablas_tesis/tabla_10_procedencia_datos_icv.csv` | Matriz académica por familias sobre procedencia, tratamiento, fuente concreta y uso metodológico de los datos del ICV | `scripts/inventory_data_provenance.py`; `scripts/generate_thesis_tables.py` | Fuentes experimentales, operativas, bibliográficas, factores, convenciones o reglas de clasificación | Generado y validado contra fuentes vigentes |
 | `outputs/tablas_tesis/tabla_11_trazabilidad_metodologica_a1_b2.csv` | Matriz académica por etapa que relaciona fenómeno, ecuación vigente, actividad, factor, procedencia, fuente y uso posterior | `scripts/methodological_traceability.py`; `scripts/generate_thesis_tables.py` | Ecuaciones productivas, fuentes responsables, factores, datos de actividad o arquitectura inventario–caracterización | Generado desde fuentes vigentes; no recalcula el modelo científico |
 | `outputs/documentos_tfg/README_DOCUMENTOS_GENERADOS.md` | Manifiesto de documentos, tablas y figuras | `scripts/generate_results_docx.py` | Documentos, tablas, figuras o formato | Generado; cubre metodología, resultados, conclusiones e integral provisional |
@@ -77,7 +79,9 @@ outputs que describen.
 - `scripts/acv_experimental_inputs.py` verifica la vigencia y compatibilidad de
   las entradas de la promoción. `scripts/validate_acv_outputs.py` valida el
   inventario e impactos de la corrida M3. `scripts/validate_academic_consistency.py`
-  conserva las verificaciones reutilizables de conclusiones y figuras.
+  comprueba tablas y gráficos M3, referencias de sus manifiestos y vigencia
+  de las sensibilidades. Conserva los controles de conclusiones para la
+  actualización coordinada del manuscrito.
 
 - `scripts/scientific_numeric_presentation.py`: única utilidad compartida para
   convertir magnitudes canónicas en cifras visibles. Implementa la política

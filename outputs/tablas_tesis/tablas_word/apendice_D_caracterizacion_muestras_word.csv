@@ -1,5 +1,17 @@
-﻿Tipo de muestra,Carbono (% masa),Cenizas (%),Densidad (g/mL),Humedad (%),Materia seca (%),Nitrógeno total (% N total),Relación C/N (Relación),Sólidos volátiles (%)
-Aguas verdes,,,1.0,,,0.0092558888888888,,
-Estiércol fresco,,15.287051085756136,,86.40004171894205,13.59995828105796,0.5180555555555556,,84.71294891424387
-Estiércol precompostado,36.30583333333333,24.975501281349228,,79.33205644997125,20.667943550028752,2.5041666666666664,14.3,75.02449871865076
-Purines,,,1.0,,,0.0139377777777777,,
+﻿Material,Determinación,Base,Unidad,Método,Campañas,Media entre campañas,DE entre campañas
+Estiércol fresco,Nitrógeno total,Masa húmeda,% m/m,Kjeldahl,M1;M2;M3,0.6972222222222223,0.34312066408693137
+Estiércol fresco,Humedad,Masa húmeda,% m/m,gravimetría,M1;M2;M3,86.24423890742162,0.6855592873806258
+Estiércol fresco,Materia seca,Masa húmeda,% m/m,gravimetría,M1;M2;M3,13.755761092578387,0.6855592873806168
+Estiércol fresco,Cenizas,Masa seca gravimétrica,% m/m,gravimetría,M1;M2;M3,16.15367354291183,1.8995001147149606
+Estiércol fresco,Sólidos volátiles,Masa seca gravimétrica,% m/m,gravimetría,M1;M2;M3,83.84632645708817,1.8995001147149568
+Estiércol precompostado,Nitrógeno total,Muestra acondicionada por el CIA,% m/m,Dumas (combustión seca),M1;M2;M3,2.3561111111111113,0.2683816381642077
+Estiércol precompostado,Humedad,Masa húmeda,% m/m,gravimetría,M1;M2;M3,80.70800181153587,2.950226688554834
+Estiércol precompostado,Materia seca,Masa húmeda,% m/m,gravimetría,M1;M2;M3,19.291998188464138,2.950226688554834
+Estiércol precompostado,Cenizas,Masa seca gravimétrica,% m/m,gravimetría,M1;M2;M3,23.98028315650105,4.416166587887679
+Estiércol precompostado,Sólidos volátiles,Masa seca gravimétrica,% m/m,gravimetría,M1;M2;M3,76.01971684349894,4.4161665878876795
+Aguas verdes,Nitrógeno total,Masa húmeda,% m/m,Kjeldahl,M2;M3,0.009291694444444446,5.063670227496979e-05
+Purines,Nitrógeno total,Masa húmeda,% m/m,Kjeldahl,M2;M3,0.00990805555555555,0.005698887819262906
+Aguas verdes,Densidad,Muestra líquida,g/mL,densidad reportada,M1;M2;M3,1.0,0.0
+Purines,Densidad,Muestra líquida,g/mL,densidad reportada,M1;M2;M3,1.0,0.0
+Estiércol precompostado,Carbono,Muestra acondicionada por el CIA,% m/m,Dumas (combustión seca),M1;M2;M3,36.42944444444444,0.6003108762534215
+Estiércol precompostado,Relación C/N,Muestra acondicionada por el CIA,adimensional,Dumas (combustión seca),M2;M3,16.05,2.4748737341529163

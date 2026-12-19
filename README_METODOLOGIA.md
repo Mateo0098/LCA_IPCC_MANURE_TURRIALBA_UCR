@@ -580,14 +580,24 @@ Archivos en `outputs/tablas_tesis/`:
 - `tabla_07_impactos_por_etapa.csv`
 - `tabla_08_impactos_totales_por_escenario.csv`
 - `tabla_09_comparacion_escenarios.csv`
+- `tabla_10_procedencia_datos_icv.csv`
+- `tabla_11_trazabilidad_metodologica_a1_b2.csv`
+- `tabla_12_caracterizacion_por_campana.csv`
+- `tabla_13_transformacion_masa.csv`
+- `tabla_14_balance_n_tan.csv`
+- `tabla_15_recursos_operativos.csv`
 - `diccionario_variables.csv`
+- `resumen_resultados_para_redaccion.md`
 
 Las figuras académicas se generan con
-`scripts/generate_thesis_graphics.py` en `outputs/graficos_tesis/`. Los
-documentos se generan con `scripts/generate_methodology_docx.py` y
-`scripts/generate_results_docx.py` en `outputs/documentos_tfg/`. Los Word usan
-el documento protegido de `MASTER_escrito/` únicamente como referencia de
-formato.
+`scripts/generate_thesis_graphics.py` en `outputs/graficos_tesis/`. El
+manifiesto gráfico registra las tablas fuente de los PNG y SVG y enlaza las
+figuras de sensibilidad publicadas. El resumen académico coteja las huellas
+de ambos bloques de sensibilidad antes de presentar sus resultados. La
+reducción de A respecto a B usa B como denominador; la comparación de B
+respecto a A usa A. Las tres categorías usan 1 kg de estiércol fresco manejado
+como unidad funcional. Las salidas Word conservan la versión provisional
+hasta la adecuación coordinada de capítulos y manuscrito.
 
 ## Orden recomendado de ejecución
 

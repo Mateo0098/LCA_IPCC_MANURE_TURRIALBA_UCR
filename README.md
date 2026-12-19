@@ -51,8 +51,10 @@ su aporte climático. M3-07B1 regeneró la sensibilidad climática con M3,
 incluidos los umbrales de inversión y la alternativa energética de bombeo.
 M3-07B2 evalúa la sensibilidad de la eutrofización a la concentración de N
 fresco, la generación de estiércol y las cargas líquidas de aplicación.
-Las tablas y figuras generales de tesis y el manuscrito conservan la corrida
-**PROVISIONAL M1–M2**. Sigue pendiente la verificación externa con SimaPro.
+Las tablas y figuras de tesis incorporan la corrida definitiva M3 y las
+sensibilidades aprobadas. M3-08A queda pendiente de revisión supervisora.
+El manuscrito y los capítulos conservan la versión **PROVISIONAL M1–M2**.
+Sigue pendiente la verificación externa de M3 con SimaPro.
 El estado de revisión y dependencias se mantiene en `docs/PLAN_CIERRE_TFG.md`.
 
 En M1, cada sólido tuvo dos muestras compuestas de Bioenergía y otras dos
@@ -141,6 +143,21 @@ con `--nitrogeno` para eutrofización. Ambas ejecuciones reproducen primero los
 impactos centrales, evalúan las perturbaciones en memoria y verifican la
 vigencia de sus productos en `outputs/sensibilidad_acv/`. El alcance se detalla
 en `README_METODOLOGIA.md`.
+
+Con el ACV y las sensibilidades vigentes, regenerar y comprobar los productos
+académicos intermedios:
+
+```powershell
+.venv\Scripts\python.exe scripts\generate_thesis_tables.py
+.venv\Scripts\python.exe scripts\generate_thesis_graphics.py
+.venv\Scripts\python.exe scripts\validate_academic_consistency.py
+```
+
+El resumen para redacción y el manifiesto gráfico enlazan las figuras y
+tablas aprobadas de sensibilidad en su ubicación original. Los CSV de tesis
+conservan la precisión de cálculo. El resumen presenta las cifras según la
+política editorial y distingue los diagnósticos condicionados de los casos
+con balance cerrado.
 
 ## Fronteras activas
 

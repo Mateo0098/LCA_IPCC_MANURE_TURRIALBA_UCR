@@ -11,10 +11,12 @@ del bombeo según la referencia publicada y recibió aprobación supervisora.
 M3-07B1 actualizó la sensibilidad climática con M3 y documentó la exploración
 conjunta MCF–B₀ y la alternativa energética del bombeo. Su revisión supervisora
 fue aprobada. M3-07B2 evaluó la sensibilidad del nitrógeno y la clasificación
-de la eutrofización. Su revisión supervisora sigue pendiente. Las tablas y
-figuras generales, los capítulos y el manuscrito integral conservan la corrida
-**PROVISIONAL M1–M2**. La verificación
-Python–SimaPro con M3 sigue pendiente.
+de la eutrofización y recibió aprobación supervisora. M3-08A incorporó la
+corrida definitiva y las sensibilidades aprobadas a las tablas, figuras y
+resúmenes intermedios. Su revisión supervisora está pendiente. Los capítulos
+y el manuscrito integral conservan la versión **PROVISIONAL M1–M2**.
+La consulta al CIA sobre la comparabilidad analítica de M1 y la verificación
+Python–SimaPro con M3 siguen pendientes.
 
 ## Preparación académica del manuscrito previa a M3
 
@@ -66,13 +68,14 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-Someter M3-07B2 a revisión supervisora antes de iniciar la incorporación
-académica. Las tablas, figuras, narrativa, conclusiones y comprobaciones
-documentales deberán corresponder a la misma corrida.
+Someter M3-08A a revisión supervisora. La actualización posterior del manuscrito
+requiere adecuar los generadores Word, sus verificaciones y sus referencias a
+las tablas y figuras M3. La caracterización Kjeldahl de líquidos sigue basada
+en M2 y M3 con la elegibilidad aprobada.
 
 ## Dependencias y bloqueos
 
-- La incorporación académica de M3-07B2 depende de su revisión supervisora.
+- La actualización integral del manuscrito parte de la revisión supervisora de M3-08A.
 - La discusión completa y las conclusiones finales requieren la nueva corrida y su revisión.
 - La trazabilidad final objetivos–resultados–conclusiones se realizará después de M3 sobre la corrida definitiva.
 - La verificación bibliográfica restante se limita a las fuentes activas aún
@@ -83,8 +86,8 @@ documentales deberán corresponder a la misma corrida.
 
 ## Próximos hitos
 
-1. Obtener la revisión supervisora de M3-07B2.
-2. Actualizar los productos académicos para M3 conforme a la autorización correspondiente.
+1. Obtener la revisión supervisora de M3-08A.
+2. Actualizar el manuscrito y sus capítulos con los productos académicos M3 revisados.
 3. Completar la trazabilidad final entre objetivos, resultados y conclusiones.
 4. Completar, antes de la versión definitiva, los pendientes bibliográficos
    específicos conservados en `docs/REFERENCIAS_TFG.md`.
