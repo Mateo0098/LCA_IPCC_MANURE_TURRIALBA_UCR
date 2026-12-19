@@ -66,7 +66,7 @@ hasta resolverla y nunca se interpreta como fuente del estado vigente.
 | `outputs/documentos_tfg/reporte_validacion_provisional_m1_m2.md` | Evidencia de la validación académica provisional | Generador histórico recuperable desde Git | Solo corresponde al manuscrito M1–M2 | Histórico; permanece íntegro hasta la actualización académica |
 | `outputs/documentos_tfg/trazabilidad_conclusiones_tfg.md` | Matriz de conclusiones y objetivos | `scripts/generate_conclusions_docx.py` | Conclusiones, objetivos o resultados | Generado |
 | `outputs/qa_qc_simapro_ef31/MANIFIESTO_QA_QC.md` | Estado, exclusiones y huellas de los insumos reproducibles para verificación externa EF 3.1 | `scripts/generate_simapro_ef31_qa.py` | Factores EF 3.1, inventario foreground o impactos canónicos | Generado; independiente de la evidencia histórica presencial |
-| `outputs/sensibilidad_acv/README.md` | Alcance, parámetros, estado provisional, vigencia y productos de la sensibilidad determinística del ACV | `scripts/generate_acv_sensitivity.py` | Inventario, impactos, parámetros MCF/B₀, dominio exploratorio, reglas de interpretación o comprobación de vigencia | Generado; PROVISIONAL M1–M2, enlazado por huellas a la corrida canónica y pendiente de repetición después de M3 |
+| `outputs/sensibilidad_acv/README.md` | Alcance, parámetros, vigencia y productos de la sensibilidad climática determinística | `scripts/generate_acv_sensitivity.py` | Inventario, impactos, MCF, B₀, bombeo, interpretación o comprobación de vigencia | Generado con la corrida definitiva M3 y el lavado consolidado |
 
 Los manifiestos generados no deben corregirse manualmente cuando la corrección
 pueda aplicarse en su generador. Deben pertenecer a la misma corrida que los
@@ -100,12 +100,10 @@ outputs que describen.
   taxonomía de procedencia y no implementa ecuaciones físicas ni recalcula
   resultados.
 - `scripts/generate_acv_sensitivity.py` consume las interfaces productivas de
-  CH₄ y caracterización EF 3.1 con parámetros transitorios en memoria. Genera
-  la evaluación OFAT de MCF y B₀ sin modificar insumos o resultados oficiales
-  ni duplicar las ecuaciones físicas. También genera el registro de huellas y
-  expone la comprobación de vigencia que el manuscrito integral ejecuta antes
-  de consumir tablas o figuras de sensibilidad; una discrepancia exige
-  regenerar la sensibilidad mediante la misma ruta existente.
+  CH₄, inventario operativo y caracterización EF 3.1. Reproduce la corrida
+  central y evalúa en memoria MCF, B₀, su exploración conjunta y el bombeo.
+  Genera las tablas, la figura y el registro de huellas. La comprobación de
+  vigencia coteja entradas, código y productos antes de consumir la sensibilidad.
 
 Estos componentes describen el estado vigente y no constituyen decisiones
 pendientes. Cuando una auditoría puntual quede resuelta, su resultado permanente

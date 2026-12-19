@@ -30,42 +30,53 @@ class AcvSensitivityFreshnessTests(unittest.TestCase):
             "comparison_path": sensitivity.SENSITIVITY_COMPARISON,
             "threshold_path": sensitivity.SENSITIVITY_THRESHOLD,
             "figure_path": sensitivity.SENSITIVITY_FIGURE,
+            "canonical_stage_path": sensitivity.CANONICAL_STAGE_IMPACTS,
+            "canonical_scenario_path": sensitivity.CANONICAL_SCENARIO_IMPACTS,
+            "provenance_path": sensitivity.SENSITIVITY_PROVENANCE,
         }
         paths: dict[str, Path] = {}
         for key, source in sources.items():
             destination = directory / source.name
             shutil.copy2(source, destination)
             paths[key] = destination
-        # Las tablas académicas conservan la corrida histórica de la sensibilidad.
-        # Esta prueba verifica ese conjunto histórico, separado del caso productivo.
-        tables = ROOT / "outputs" / "tablas_tesis"
-        impact_names = {category: column for category, (column, _) in sensitivity.IMPACT_COLUMNS.items()}
-        for key, filename, levels, value in (
-            ("canonical_stage_path", "tabla_07_impactos_por_etapa.csv",
-             ["escenario", "etapa"], "resultado_equivalente"),
-            ("canonical_scenario_path", "tabla_08_impactos_totales_por_escenario.csv",
-             ["escenario"], "resultado_total"),
+        for source in (
+            sensitivity.SENSITIVITY_FIGURE.with_suffix(".svg"),
+            sensitivity.SENSITIVITY_EXPLORATION,
+            sensitivity.SENSITIVITY_PUMP,
+            sensitivity.SENSITIVITY_MANIFEST,
         ):
-            historical = pd.read_csv(tables / filename)
-            wide = historical.pivot_table(index=levels, columns="categoria_impacto",
-                                          values=value, aggfunc="sum")
-            wide = wide.rename(columns=impact_names).reset_index().rename(columns={"escenario": "Escenario", "etapa": "Etapa"})
-            paths[key] = directory / f"{key}.csv"
-            wide.to_csv(paths[key], index=False)
-        paths["provenance_path"] = directory / sensitivity.SENSITIVITY_PROVENANCE.name
-        sensitivity.write_sensitivity_provenance(**paths)
+            shutil.copy2(source, directory / source.name)
         return paths
 
-    def test_historical_sensitivity_remains_reproducible(self) -> None:
+    def test_definitive_sensitivity_matches_the_current_acv(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             result = sensitivity.validate_sensitivity_freshness(**self._fixture(Path(temporary)))
         self.assertLessEqual(result["maximum_stage_error"], 1e-11)
         self.assertLessEqual(result["maximum_scenario_error"], 1e-11)
         self.assertLessEqual(result["maximum_comparison_error"], 1e-11)
 
-    def test_historical_sensitivity_is_stale_against_current_acv(self) -> None:
-        with self.assertRaisesRegex(RuntimeError, "huellas.*no coinciden"):
-            sensitivity.validate_sensitivity_freshness()
+    def test_sensitivity_is_stale_after_changing_the_central_acv(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            paths = self._fixture(Path(temporary))
+            canonical = paths["canonical_scenario_path"]
+            frame = pd.read_csv(canonical)
+            frame.loc[0, sensitivity.CLIMATE] += 1.0
+            frame.to_csv(canonical, index=False)
+            with self.assertRaisesRegex(RuntimeError, "huellas.*no coinciden"):
+                sensitivity.validate_sensitivity_freshness(**paths)
+
+    def test_operational_input_change_invalidates_sensitivity(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            paths = self._fixture(directory)
+            parameters = next(path for path in sensitivity.CANONICAL_INPUTS
+                              if path.name == "acv_parametros_operativos.csv")
+            changed = directory / parameters.name
+            changed.write_bytes(parameters.read_bytes() + b"\n")
+            inputs = tuple(changed if path == parameters else path for path in sensitivity.CANONICAL_INPUTS)
+            with patch.object(sensitivity, "CANONICAL_INPUTS", inputs):
+                with self.assertRaisesRegex(RuntimeError, "huellas.*no coinciden"):
+                    sensitivity.validate_sensitivity_freshness(**paths)
 
     def test_incompatible_reference_case_is_rejected_with_regeneration_command(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -112,8 +123,7 @@ class AcvSensitivityFreshnessTests(unittest.TestCase):
     def test_validation_does_not_modify_canonical_files(self) -> None:
         canonical = sensitivity.CANONICAL_GUARDS
         before = {path: _sha256(path) for path in canonical}
-        with self.assertRaises(RuntimeError):
-            sensitivity.validate_sensitivity_freshness()
+        sensitivity.validate_sensitivity_freshness()
         after = {path: _sha256(path) for path in canonical}
         self.assertEqual(before, after)
 

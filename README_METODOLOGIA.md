@@ -407,7 +407,7 @@ aprobado y EMEP/EEA cubre NO y N₂ mediante proxies metodológicos aprobados
 provisionalmente. No es la aplicación íntegra de una sola guía ni una decisión
 pendiente de armonización. El factor EMEP de N₂-N, 0,300 kg/kg TAN, tiene alta
 influencia y permanece como incertidumbre de representatividad susceptible de
-una sensibilidad futura, sin bloquear el modelo pre-M3.
+una evaluación futura. M3-07B1 mantuvo fijo ese factor.
 
 El ledger secuencial impide interpretar por sí solo el uso de factores en A1 y
 A2 como doble conteo: A2 actúa sobre el N total y el pool residual de TAN que
@@ -448,28 +448,50 @@ productivo de `scripts/reactive_n_ledger.py` y la caracterización EF 3.1 de
 `scripts/compute_acv_impact_equivalents.py`. No modifica los parámetros, las
 emisiones ni los impactos canónicos.
 
-La primera evaluación, identificada como **PROVISIONAL M1–M2**, aplica un factor
-a la vez. Mantiene 38 % como referencia del MCF de almacenamiento líquido y lo
-varía conjuntamente en A3 y B1 dentro del dominio matemático de 0–100 %. Este
-dominio permite buscar una inversión de la comparación climática, pero no
-representa un intervalo empírico ni un MCF validado para tres días. B₀ conserva
-0,24 m³ CH₄/kg SV como referencia y se evalúa en ±15 %, conforme a la
-incertidumbre de la tabla 10.16A del Refinamiento 2019 del IPCC, en A1, A2, A3
-y B1.
+M3-07B1 reemplaza la sensibilidad provisional M1–M2 por una evaluación de la
+corrida definitiva con M3 y el bombeo consolidado en M3-07A3. Con el resto de
+las entradas fijas se aplica un MCF común a A3 y B1 con referencia de 38 %.
+Se trata del valor de un mes para almacenamiento líquido en clima tropical
+húmedo de la tabla 10.17 del Refinamiento 2019 del IPCC. La residencia local
+aproximada es de tres días. Se explora de 0 a 100 % para localizar inversiones
+matemáticas. El intervalo empírico local sigue sin cuantificar y el valor
+mensual se mantiene sin escalamiento lineal. Para B₀ se evalúan 0,204, 0,240 y
+0,276 m³ CH₄/kg SV en A1, A2, A3 y B1, conforme al ±15 % documentado en la
+tabla 10.16A del IPCC.
+
+La exploración conjunta calcula un umbral para cada B₀ con las mismas
+interfaces. Los impactos caracterizados en los extremos determinan la raíz de
+la diferencia afín B menos A. Se contrasta con la pendiente derivada de las
+emisiones de metano de A3 y B1 caracterizadas por EF 3.1 y con evaluaciones
+numéricas en la raíz y a ambos lados. El efecto relativo se expresa como
+`(B − A)/A` para el exceso de B respecto de A y como `(B − A)/B` para la
+reducción de A respecto de B. La comparación por unidad funcional divide por
+el flujo anual común de estiércol fresco.
+
+La alternativa energética cambia a dos lavados cada tres días y siete minutos
+por lavado mediante `build_inventory` y los factores nacionales de electricidad
+y combustión vigentes. El caso central utiliza el inventario publicado en
+M3-07A3. El ejercicio mantiene 250 572,5 L/año de agua, el ciclo independiente
+del tractor y el modelo de nitrógeno. Solo aísla el efecto de la estimación
+eléctrica del bombeo. La reconstrucción hidráulica de 2026 queda fuera de su
+alcance.
 
 Las salidas regenerables residen en `outputs/sensibilidad_acv/` e incluyen
-impactos por etapa y escenario, diferencias B menos A, variaciones respecto de
-la referencia, estabilidad de la clasificación, el umbral climático de MCF y
-una figura académica. La ejecución exige que el caso central reproduzca los
-impactos oficiales y verifica por huella que las fuentes y salidas canónicas no
-cambien.
+metano por etapa, impactos anuales y por unidad funcional, diferencias B menos
+A, variaciones respecto de la referencia, clasificación, tres umbrales de MCF,
+resultados de bombeo y una figura académica en PNG y SVG. Las evaluaciones
+adicionales se incorporan a la comparación ampliada. La ejecución reproduce
+el caso central antes de las perturbaciones y coteja las huellas de los
+archivos productivos al principio y al final.
 
 El mismo generador escribe `vigencia_sensibilidad.json`, que enlaza mediante
-SHA-256 los impactos canónicos por etapa y escenario con las tablas y la figura
-consumidas por el manuscrito integral. Antes de construir el documento,
+SHA-256 las entradas y los impactos canónicos, el código de cálculo y todos
+los productos de sensibilidad. Para archivos de texto se normalizan los
+saltos de línea de Windows y Linux al calcular las huellas. Antes de construir el documento,
 `scripts/generate_integral_tfg_docx.py` verifica las huellas, la completitud de
 casos, escenarios, etapas y categorías, y contrasta sin redondeo los dos casos
-de referencia MCF/B₀ con las tres categorías EF 3.1 canónicas. Se utiliza una
+de referencia MCF/B₀ con las tres categorías EF 3.1 canónicas. La incorporación
+académica de los nuevos productos sigue pendiente. Se utiliza una
 tolerancia relativa de `1e-11` y absoluta de `1e-12`, limitada al ruido de punto
 flotante. Si la sensibilidad está incompleta, alterada u obsoleta, la generación
 se detiene y debe ejecutarse nuevamente:

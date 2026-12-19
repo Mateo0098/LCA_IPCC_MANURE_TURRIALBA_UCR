@@ -47,9 +47,10 @@ jornada elegible recibe igual peso.
 
 M3-06 promovió los estimadores definitivos y regeneró el inventario y los
 impactos. M3-07A3 consolidó la referencia publicada para el bombeo y actualizó
-su aporte climático. La sensibilidad, las tablas y figuras académicas y el manuscrito
-conservan la corrida **PROVISIONAL M1–M2** y requieren actualización. La
-verificación externa de las cantidades M3 en SimaPro también está pendiente.
+su aporte climático. M3-07B1 regeneró la sensibilidad climática con M3,
+incluidos los umbrales de inversión y la alternativa energética de bombeo.
+Las tablas y figuras generales de tesis y el manuscrito conservan la corrida
+**PROVISIONAL M1–M2**. Sigue pendiente la verificación externa con SimaPro.
 El estado de revisión y dependencias se mantiene en `docs/PLAN_CIERRE_TFG.md`.
 
 En M1, cada sólido tuvo dos muestras compuestas de Bioenergía y otras dos
@@ -131,6 +132,12 @@ y, cuando se ejecuta sin `--sin-graficos`, genera gráficos exploratorios en
 `graphics_results/`. El contraste bibliográfico se deriva del inventario
 oficial. El orquestador no escribe productos de ingestión o integración y no
 ejecuta la sensibilidad, los generadores académicos ni la verificación externa.
+
+Para regenerar la sensibilidad climática sobre la corrida M3 validada, ejecutar
+`python scripts/generate_acv_sensitivity.py`. El procedimiento reproduce
+primero los impactos centrales, evalúa las perturbaciones en memoria, regenera
+`outputs/sensibilidad_acv/` y verifica su vigencia. El alcance se detalla en
+`README_METODOLOGIA.md`.
 
 ## Fronteras activas
 

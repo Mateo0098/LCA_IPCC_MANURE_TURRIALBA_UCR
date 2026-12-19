@@ -285,9 +285,8 @@ tabla 10.16A, para ganado lechero de sistemas de alta productividad en `Other
 Regions`. Es un proxy/default central del modelo y no una medición local, un
 valor nacional de Costa Rica, un valor específico de la raza Jersey ni un
 resultado experimental del TFG. El IPCC indica que B₀ depende de la especie y
-la dieta; por ello se conserva incertidumbre paramétrica y una sensibilidad
-futura puede ser útil, pero el default de baja productividad de 0,13 no
-sustituye el valor central aprobado.
+la dieta. La sección 17 documenta la evaluación de la incertidumbre
+paramétrica alrededor del valor de alta productividad aprobado.
 
 La clasificación de alta productividad se sustenta en las características del
 sistema y en evidencia histórica publicada del mismo establecimiento.
@@ -642,10 +641,10 @@ tabla manual independiente ni una nueva fuente científica. La taxonomía,
 subtipos y equivalencias de etiquetas se mantienen en
 `DICCIONARIO_TRAZABILIDAD_VARIABLES.md`.
 
-## 17. Sensibilidad determinística de MCF y B₀
+## 17. Sensibilidad climática determinística
 
-La primera evaluación de sensibilidad del ACV se aplica un factor a la vez y
-conserva intacto el caso principal. Para MCF se mantiene 38 % como referencia y
+La sensibilidad de un factor a la vez conserva el caso principal.
+Para MCF se mantiene 38 % como referencia y
 se impone el mismo valor transitorio a A3 y B1. El dominio 0–100 % se utiliza
 para localizar matemáticamente una posible inversión de la comparación
 climática; no representa un intervalo de incertidumbre empírica, no valida un
@@ -658,10 +657,17 @@ A2, A3 y B1. La sensibilidad reutiliza la ecuación productiva de CH₄ y la
 caracterización EF 3.1, preserva los balances de N total/TAN y los componentes
 operativos, y nunca sustituye parámetros o resultados canónicos.
 
-Los resultados de sensibilidad conservados corresponden a **PROVISIONAL M1–M2**. Un
-umbral calculado es una propiedad determinística del modelo bajo las demás
-entradas fijas; no es un intervalo de confianza, una probabilidad de inversión
-ni evidencia de robustez empírica. La evaluación debe repetirse después de M3.
+La evaluación vigente usa la corrida definitiva con M3 y el lavado consolidado.
+Incluye una exploración conjunta que calcula el MCF crítico para cada uno de
+los tres B₀ aprobados. El umbral depende de las entradas fijas del modelo y
+su plausibilidad física requiere evidencia local. La exploración carece de
+interpretación probabilística.
+
+La sensibilidad operativa conserva el caso de referencia de la sección 15 y
+evalúa dos lavados cada tres días de siete minutos cada uno. Se mantienen el
+volumen anual de agua, el balance de N total y TAN y el ciclo del tractor.
+El resultado corresponde exclusivamente al cambio de la estimación eléctrica
+del bombeo.
 
 ## Decisión M3-04B — Elegibilidad gravimétrica y corrección documental LASA
 

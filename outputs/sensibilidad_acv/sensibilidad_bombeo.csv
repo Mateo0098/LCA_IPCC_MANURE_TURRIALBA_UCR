@@ -1,0 +1,3 @@
+﻿Caso,Lavados por día,Minutos por lavado,Electricidad por escenario (kWh/año),Aporte eléctrico por escenario (kg CO₂-eq/año),Agua por escenario (L/año),Ciclo del tractor (días),Diésel por escenario (L/año),Escenario A (kg CO₂-eq/año),Escenario B (kg CO₂-eq/año),Diferencia B − A (kg CO₂-eq/año),Reducción de A respecto a B (%),Escenario de menor impacto
+Referencia publicada,2.0,8.1,184.78125,7.668421875000001,250572.5,3.0,182.5,3430.8026105814556,6534.043901596633,3103.2412910151775,47.493425782720585,A
+Alternativa comunicada en campo,0.6666666666666666,7.0,53.229166666666664,2.2090104166666666,250572.5,3.0,182.5,3425.3431991231223,6528.584490138301,3103.2412910151784,47.533141306553574,A

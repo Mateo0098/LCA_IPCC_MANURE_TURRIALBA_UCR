@@ -1,18 +1,50 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "reference_parameters": {
     "mcf_pct": 38.0,
-    "b0_m3_ch4_per_kg_sv": 0.24
+    "b0_m3_ch4_per_kg_sv": 0.24,
+    "bombeo_campo": {
+      "pump_washes_per_day": 0.6666666666666666,
+      "pump_wash_minutes": 7.0
+    }
   },
   "canonical_sha256": {
-    "stage_impacts": "7857b3d15a537bfb83834a763182a24a01ebfb14d686e3cfa95e3f5d93ab567d",
-    "scenario_impacts": "27d0968c43e5423797c307e9c03bcadbf9a8daccda57e434a4a67b25c99b3e22"
+    "stage_impacts": "e910129b03cd5612b9622db4d2302aae5def63370d0b5eb934f3c9aedf4643cc",
+    "scenario_impacts": "9f1d4cf402c7682b85100254f6a65d01299a3ea8b9044acf5a52e0ab212b5bc3",
+    "masa_total_escenario_etapa.csv": "1e2e6788be1c291f2c6df24778c802f7546ffab0b281c2ab06dbd52178a64898",
+    "acv_factores_equivalencia.csv": "89e5601d5119a63de4c974231f22a12feb93ee4815b9a91ddb9077d0738b158e",
+    "acv_inventario_recursos_operativos.csv": "9144334e67a5d2b862ab552fff43ca159509808c066e7c6d2b6be071087a0750",
+    "acv_parametros_escenario_etapa.csv": "b2e8a0f5408fff2011a696918dab3c252bf16913891cc3a2e84ba6826f811ef3",
+    "acv_parametros_operativos.csv": "71d6b7d6ea6dcd93adf8fc496bac3f39ba8b247987623123100eb768d02b0aab",
+    "acv_factores_imn_recursos_operativos.csv": "f93df0a017f79b4c93c598217982bcf2658db6806a35c253d324ebc860402c07",
+    "reactive_n_ledger.csv": "7d24331a004d9375591f314fc85895da0c35adb07885abec2ab0f49804082c41",
+    "reactive_n_ledger_parameters.csv": "95da6e503fb9fc94d631c208e8e2e57c93d139d6b6070885c0fd5076abb54d70",
+    "ipcc_sistemas_manejo_estiercol_factores.csv": "260be8e704520f02dc447135a62d70521815135a0719867e9ea1cb75e34e7f2d",
+    "ipcc_sistema_manejo_por_etapa.csv": "a301bf776ad0bb082d487276ccb374aa02d4b5bb6cfe42dbcaef62278895e64d",
+    "ipcc_factores_manejo_overrides_etapa.csv": "c2ef199b0e8ad98a9f8bccd352ae699a72170b42272258a2850eaf597b40ba4e",
+    "ACV_resumen_emisiones.csv": "4ed4113647c24cff5806194704ba7f58e9ec97e30111613dbc7972e8b473a1f4"
+  },
+  "calculation_sha256": {
+    "generate_acv_sensitivity.py": "a3ed8989b58444f4c0449c05d10e5f5fb77ba07a45bfb1c9ad34303377f77c35",
+    "reactive_n_ledger.py": "15911c02fd033038bc14a04648b3be2be7afef60260a3ef744831b588f77e9d5",
+    "ecuaciones_acv.py": "ae36406e4ab07295318fbf043a2caf720d1ec0f9d23b83b0e87a292a4d36e6c3",
+    "acv_factores_manejo_estiercol.py": "d9af861473cb401d25a4c01b784bc2353e652e153ef8efd37b842c2a3593344f",
+    "acv_masa_seca.py": "4d195a4fbf926897770488f3da5fdb0df34812a36a0900cb4bfc80290b400c8b",
+    "acv_parametros_etapa.py": "a96b2fd54a5aab7bce7ade13000bcec71bf9bc91b54580f278fdbc568de52181",
+    "compute_acv_impact_equivalents.py": "d752b8c0be1af2684901514be33db63a1835c0ef524c9be2d0bd5709752231dc",
+    "compute_operational_inventory.py": "6460cf26f812dea3c04a5b4bfa84a2f55b3ce35471a7bf37deba34a609c338a7",
+    "imn_operational_factors.py": "0d96cb08137438818a5d338da2294f2fcebb33ca05245b4c746563632fd7deb3",
+    "scientific_numeric_presentation.py": "87ee15ad0b7fe6f1f5c22d8e7e2995dc537414d87c346f5e6c2aad836774b655"
   },
   "sensitivity_sha256": {
-    "stage_impacts": "0e99161a252dabbdc2404ec9b4a582bf398f66448c6bfcf65330c4b6433a09ef",
-    "scenario_impacts": "a55874024f1ed6adf7e98b54da9e9991f0f6abf9562d18b3e919d09fc0f7b4b4",
-    "comparison": "2cef3746d5b5a039b8e1de1cd1b223a7f6fb179a109f49c0ea0054d99002d102",
-    "threshold": "0d3e536689a1b5cdeb198c835b78f559f94cbb223c739f4224a1e37f894a0610",
-    "climate_figure_png": "ad6ec45bef7bcdef646a832630f86e66b10eb6f4eec8202e6850e47ad3986f47"
+    "stage_impacts": "d9d3fdbcbb9ba6dadb47fea024d0bf7cb5c54211afce1ba98a71d5ddefdce40f",
+    "scenario_impacts": "8a7d4ec6246057e498026250949fb68d292d04ad4499094fd88aa7c8b7c24c77",
+    "comparison": "8f5bfafba115cefd9e3f7e88483845bc0231eab25aa401e965473f8c5d05b7f3",
+    "threshold": "4e6e49508eaf492539aa37e9a45c202b93e6ab095f91c51950f0c841af54982b",
+    "climate_figure_png": "5eb06acc6f3505f9e2b54a3793e785a42f26a71e638dcd538030800f2627dd08",
+    "climate_figure_svg": "5efdd7d7f49798d5e1b993e07f91e47b7d146cfaf0b843c8b43f39bb85945c9e",
+    "exploration": "7df04c335836b62b357a5a2966af7bf0b0e7ac04f08c1e8ced74e372c3f143e0",
+    "pump": "f75c66a8e3d947d6ef938b918edf99ea87f08e169ef94220746b5ba014e455c5",
+    "manifest": "48c856d5d4ea6b0294aebc4e558c72f3aec0937938995a473ddc7f92f662a287"
   }
 }
