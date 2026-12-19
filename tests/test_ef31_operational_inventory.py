@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from compute_acv_impact_equivalents import (  # noqa: E402
-    EXPECTED_FACTOR_METADATA, compute_impacts, load_factors, load_functional_reference,
+    EXPECTED_FACTOR_METADATA, compute_impacts, load_emissions, load_factors, load_functional_reference,
 )
 from compute_operational_inventory import (  # noqa: E402
     build_inventory, functional_reference, load_parameters,
@@ -116,11 +116,41 @@ class EF31OperationalInventoryTests(unittest.TestCase):
         inventory = build_inventory(load_parameters(), functional_reference())
         values = {(row.escenario, int(row.etapa), row.flujo): float(row.cantidad_anual)
                   for row in inventory.itertuples()}
-        self.assertTrue(math.isclose(values[("A", 3, "Electricidad")], 53.229166666666664))
+        self.assertAlmostEqual(values[("A", 3, "Electricidad")], 184.78125)
         self.assertEqual(values[("A", 3, "Electricidad")], values[("B", 1, "Electricidad")])
         self.assertEqual(values[("A", 4, "Diésel")], 182.5)
         self.assertEqual(values[("A", 4, "Diésel")], values[("B", 2, "Diésel")])
         self.assertFalse(any("cañón" in flow.lower() for _, _, flow in values))
+
+    def test_washing_frequency_is_daily_and_independent_of_emptying(self) -> None:
+        params = load_parameters()
+        self.assertEqual(params["pump_washes_per_day"], 2)
+        self.assertEqual(params["pump_wash_minutes"], 8.1)
+        reference = functional_reference()
+        baseline = build_inventory(params, reference)
+        slowed = build_inventory({**params, "tractor_cycle_days": 6}, reference)
+        washing = baseline["flujo"].eq("Electricidad")
+        pd.testing.assert_frame_equal(slowed[washing], baseline[washing])
+        self.assertTrue((slowed.loc[~washing, "cantidad_anual"] == 182.5 / 2).all())
+
+        field_pattern = build_inventory(
+            {**params, "pump_washes_per_day": 2 / 3, "pump_wash_minutes": 7},
+            reference, washing_period="Alternativa comunicada en campo",
+        )
+        for value in field_pattern.loc[washing, "cantidad_anual"]:
+            self.assertAlmostEqual(value, 53.22916666666667)
+        pd.testing.assert_frame_equal(field_pattern[~washing], baseline[~washing])
+
+    def test_daily_water_is_annualized_only_once(self) -> None:
+        mass = pd.read_csv(ROOT / "processed" / "masa_total_escenario_etapa.csv")
+        is_application = mass["escenario"].str.cat(mass["etapa"].astype(str)).isin(["A4", "B2"])
+        annual_water = 686.5 * 365
+        self.assertTrue(mass.loc[is_application, "agua_l"].eq(annual_water).all())
+        self.assertTrue(mass.loc[~is_application, "agua_l"].eq(0).all())
+        pd.testing.assert_series_equal(
+            mass.loc[is_application, "masa_total_kg_eq"],
+            mass.loc[is_application, "boniga_kg"] + annual_water, check_names=False,
+        )
 
     def operational_case(self):
         resources = add_operational_emissions(
@@ -136,9 +166,9 @@ class EF31OperationalInventoryTests(unittest.TestCase):
             for col, expected in {
                 "co2_fosil_diesel_kg": 476.8725, "ch4_fosil_diesel_kg": 0.069715,
                 "n2o_combustion_diesel_kg": 0.00445665,
-                "clima_electricidad_imn_kg_co2eq": 2.209010416666667,
+                "clima_electricidad_imn_kg_co2eq": 184.78125 * 0.0415,
                 "clima_diesel_ef31_kg_co2eq": 480.16667245,
-                "impacto_calentamiento_global_kg_co2eq": 482.3756828666667,
+                "impacto_calentamiento_global_kg_co2eq": 480.16667245 + 184.78125 * 0.0415,
             }.items():
                 self.assertAlmostEqual(group[col].sum(), expected, places=10)
             self.assertEqual(group["clima_manejo_ef31_kg_co2eq"].sum(), 0)
@@ -147,6 +177,34 @@ class EF31OperationalInventoryTests(unittest.TestCase):
             self.assertEqual(group["impacto_eutrofizacion_terrestre_mol_neq"].sum(), 0)
         self.assertAlmostEqual(self.factors[("Methane (fossil)", "air unspecified", "Cambio climático")]["factor"], 29.8)
         self.assertAlmostEqual(self.factors[("Methane biogenic", "air unspecified", "Cambio climático")]["factor"], 27)
+
+    def test_change_in_washing_affects_only_electricity_climate_at_a3_b1(self) -> None:
+        emissions = load_emissions(ROOT / "processed" / "ACV_resumen_emisiones.csv")
+        params = load_parameters()
+        reference = functional_reference()
+        imn = load_imn_factors()
+        central = add_operational_emissions(build_inventory(params, reference), imn)
+        field = add_operational_emissions(build_inventory(
+            {**params, "pump_washes_per_day": 2 / 3, "pump_wash_minutes": 7},
+            reference, washing_period="Alternativa comunicada en campo",
+        ), imn)
+        central_impacts = compute_impacts(emissions, self.factors, reference, central)
+        field_impacts = compute_impacts(emissions, self.factors, reference, field)
+        annual_climate = [
+            "clima_electricidad_imn_kg_co2eq", "clima_recursos_operativos_kg_co2eq",
+            "impacto_calentamiento_global_kg_co2eq",
+        ]
+        changed = annual_climate + [key + "_por_kg_estiercol_fresco" for key in annual_climate]
+        pd.testing.assert_frame_equal(
+            central_impacts.drop(columns=changed), field_impacts.drop(columns=changed), check_exact=True,
+        )
+        expected_delta = (184.78125 - 53.22916666666667) * 0.0415
+        for row, previous in zip(central_impacts.to_dict("records"), field_impacts.to_dict("records"), strict=True):
+            delta = expected_delta if (row["Escenario"], int(row["Etapa"])) in {("A", 3), ("B", 1)} else 0
+            for key in annual_climate:
+                self.assertAlmostEqual(row[key] - previous[key], delta, places=10)
+                per_kg = key + "_por_kg_estiercol_fresco"
+                self.assertAlmostEqual(row[per_kg] - previous[per_kg], delta / reference, places=12)
 
     def test_duplicate_operational_rows_fail(self):
         emissions, resources = self.operational_case()

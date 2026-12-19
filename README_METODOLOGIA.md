@@ -51,9 +51,9 @@ Los datos crudos principales estan en `Academic_documents/`:
 
 La caracterización activa de emisiones directas usa EF 3.1: cambio climático
 en kg CO₂-eq, eutrofización terrestre en mol N-eq y eutrofización marina en kg
-N-eq. La electricidad se evalúa con IMN de consumo 2025 (0,0415 kg CO₂-eq/kWh),
-proxy temporal para el patrón operativo observado el 25-08-2026 y anualizado
-a 365 días. El diésel usa factores físicos IMN y caracterización EF 3.1 de
+N-eq. La electricidad se evalúa con IMN de consumo 2025 (0,0415 kg CO₂-eq/kWh)
+aplicado al bombeo anualizado bajo el régimen de lavado publicado. El diésel
+usa factores físicos IMN y caracterización EF 3.1 de
 CO₂ fósil, CH₄ fósil y N₂O molecular. La categoría residencial y agrícola es un
 proxy sectorial aprobado, no una categoría literal de tractor. La selección y
 su justificación se detallan en la sección 15 de `DECISIONES_METODOLOGICAS_TFG.md`.
@@ -62,6 +62,16 @@ opcional. El total climático combinado conserva la electricidad agregada IMN. E
 encuentran fuera de la frontera.
 
 ### Factores y resultados operativos
+
+El agua se anualiza desde 686,5 L/día, con 250 572,5 L por escenario.
+El bombeo usa los parámetros de `processed/acv_parametros_operativos.csv`:
+`n_lavados = 365 × frecuencia_diaria`, `h_bomba = n_lavados × minutos/60`
+y `E = h_bomba × potencia_eje/eficiencia`. Para el régimen de referencia,
+la frecuencia es 2 lavados/día y el tiempo 8,1 min por evento. La aproximación
+entre lavado y bombeo y el periodo representado se definen en la sección 15 de
+`DECISIONES_METODOLOGICAS_TFG.md`. El diésel usa `365 / días_entre_vaciados`
+y la duración de aplicación comunicada. Los 30 minutos por vaciado,
+cada tres días, dan 182,5 L/año con el supuesto de 3 L/h.
 
 La fuente manual de factores de emisión por actividad es
 `processed/acv_factores_imn_recursos_operativos.csv`, separada de los CF EF 3.1.
@@ -233,11 +243,11 @@ toda la boñiga. El TFG muestreó estiércol precompostado listo para ingresar a
 no lombricompost terminado. Ninguna de estas duraciones escala factores.
 
 La operación habitual de la tanqueta se representa mediante vaciado cada tres
-días, dos lavados por ciclo, siete minutos por lavado y treinta minutos de
-tractor/cañón por vaciado. Esta frecuencia anualiza los consumos operativos. El
-intervalo jueves por la tarde–lunes por la mañana describe únicamente la
-acumulación previa a cada muestreo líquido, con entradas continuas y dos lavados;
-no es una carga estática ni un parámetro de residencia del modelo.
+días y treinta minutos de tractor y cañón por vaciado. El intervalo jueves
+por la tarde–lunes por la mañana describe la acumulación previa al muestreo
+líquido, con entradas continuas y dos lavados en ese intervalo. El rebalse
+extraordinario durante la acumulación de purines M2 se documenta en el
+registro primario como limitación de representatividad de esa campaña.
 
 Para A3/B1, el MCF de 38 % es el proxy IPCC tabulado de un mes seleccionado como
 aproximación conservadora, no un MCF medido para tres días. No se escala como

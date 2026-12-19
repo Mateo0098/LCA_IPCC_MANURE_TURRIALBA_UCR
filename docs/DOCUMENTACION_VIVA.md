@@ -45,7 +45,7 @@ hasta resolverla y nunca se interpreta como fuente del estado vigente.
 | `docs/CONTRATO_EXPERIMENTAL_M3.md` | Diseño, checklist, trazabilidad física y criterios de completitud para ejecutar e incorporar M3 | B | Pipeline canónico, evidencia M1/M2 y decisiones metodológicas vigentes | Diseño de M3, métodos, identificadores, fuentes esperadas, ingestión o criterios de incorporación | Manual; antes y después de ejecutar M3 | Vigente como diseño, checklist histórico y contrato de completitud; M3 integrado y promovido al ACV |
 | `docs/PROTOCOLO_QA_QC_SIMAPRO_EF31.md` | Metodología, alcance, registro presencial y comparación Python–SimaPro de EF 3.1 | B | Factores e inventario elemental activos, decisiones EF/IMN y evidencia presencial | Factores, identidades de flujo, versión EF, arquitectura IMN, protocolo o resultados de la verificación | Manual; insumos numéricos generados | Vigente; sesión PROVISIONAL M1–M2 incorporada al documento integral, repetición con M3 pendiente |
 | `docs/REFERENCIAS_TFG.md` | Registro bibliográfico integral mínimo | B | Referencias utilizadas y candidatas del TFG | Citas, capítulos, metodología, fuentes o estado de verificación | Manual | Vigente; verificación bibliográfica final pendiente |
-| `Academic_documents/registro_evidencia_experimental_primaria.md` | Registro factual del muestreo, operación observada y procedimientos experimentales ejecutados | B | Confirmaciones del investigador y evidencia primaria de campo/laboratorio | Se incorpora una jornada, se confirma o corrige un procedimiento, o cambia una incertidumbre experimental | Manual, con contraste contra fuentes primarias | Vigente; incluye confirmaciones retrospectivas y cierre de elegibilidad M3-04B |
+| `Academic_documents/registro_evidencia_experimental_primaria.md` | Registro factual del muestreo, operación observada y procedimientos experimentales ejecutados | B | Confirmaciones del investigador y evidencia primaria de campo/laboratorio | Se incorpora una jornada, se confirma o corrige un procedimiento, o cambia una incertidumbre experimental | Manual, con contraste contra fuentes primarias | Vigente. Incluye el cierre de elegibilidad M3-04B y la confirmación retrospectiva del lavado y del rebalse extraordinario de purines M2 |
 | `docs/DOCUMENTACION_VIVA.md` | Índice de responsabilidad documental | A | Gobernanza documental | Se crea, retira, reclasifica o cambia de responsable un documento relevante | Manual | Vigente |
 
 ## Manifiestos y reportes generados
@@ -130,8 +130,10 @@ afectado o potencialmente obsoleto.
 
 ## Responsabilidades de recursos operativos IMN
 
-La sección 15 de `DECISIONES_METODOLOGICAS_TFG.md` gobierna la selección temporal
-y sectorial. `processed/acv_factores_imn_recursos_operativos.csv` es la fuente
+La sección 15 de `DECISIONES_METODOLOGICAS_TFG.md` gobierna el régimen central
+de lavado y la selección temporal y sectorial de los factores. El volumen diario
+procede de la publicación y la frecuencia diaria de bombeo se parametriza
+independientemente del vaciado. `processed/acv_factores_imn_recursos_operativos.csv` es la fuente
 manual de factores nacionales por actividad; la tabla EF sigue siendo exclusiva
 de caracterización. `scripts/imn_operational_factors.py` valida metadatos y
 convierte emisiones físicas dentro del generador operativo existente. LCIA,

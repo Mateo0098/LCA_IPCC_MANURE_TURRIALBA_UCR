@@ -4,8 +4,8 @@
 
 El pipeline Python caracteriza las emisiones elementales del manejo y de
 combustión de diésel mediante Environmental Footprint 3.1. La electricidad usa
-el factor agregado IMN de consumo 2025 como proxy temporal para el patrón
-operativo observado en 2026 y anualizado a 365 días. El total climático combina
+el factor agregado IMN de consumo 2025 sobre el bombeo estimado con el régimen
+publicado de mayo de 2022 a mayo de 2023. El total climático combina
 el manejo, la electricidad y el diésel; no es un resultado exclusivamente EF 3.1.
 
 `processed/acv_factores_imn_recursos_operativos.csv` contiene factores nacionales
@@ -26,7 +26,10 @@ los resultados canónicos. Sus métodos, resultados y limitaciones se incorporan
 al documento integral provisional como evidencia académica de aseguramiento de
 la calidad; la comprobación deberá repetirse después de integrar M3.
 La selección temporal y sectorial se documenta en la sección 15 de
-`DECISIONES_METODOLOGICAS_TFG.md`.
+`DECISIONES_METODOLOGICAS_TFG.md`. El inventario anualiza el agua publicada en
+base diaria y calcula el bombeo con la frecuencia diaria de lavado. El periodo
+de vaciado se usa para la aplicación con tractor y cañón. Los productores
+mantienen fuentes y parámetros explícitos para cada actividad.
 
 ## Objetivo
 
@@ -43,7 +46,8 @@ nitrógeno total de aguas verdes y purines integra M2 y M3 por Kjeldahl. Cada
 jornada elegible recibe igual peso.
 
 M3-06 promovió los estimadores definitivos y regeneró el inventario y los
-impactos. La sensibilidad, las tablas y figuras académicas y el manuscrito
+impactos. M3-07A3 consolidó la referencia publicada para el bombeo y actualizó
+su aporte climático. La sensibilidad, las tablas y figuras académicas y el manuscrito
 conservan la corrida **PROVISIONAL M1–M2** y requieren actualización. La
 verificación externa de las cantidades M3 en SimaPro también está pendiente.
 El estado de revisión y dependencias se mantiene en `docs/PLAN_CIERRE_TFG.md`.

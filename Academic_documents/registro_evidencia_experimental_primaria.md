@@ -56,6 +56,10 @@ La operación regular de lombricompostaje duraba aproximadamente 13 semanas desd
 
 En cada campaña se realizaron giras separadas para muestrear las aguas verdes del Escenario A y los purines del Escenario B. La misma tanqueta se utilizó en momentos operativos distintos para ambos materiales.
 
+**Confirmación retrospectiva del investigador (M3-07A2).** Saúl Brenes Gamboa comunicó oralmente que la sala de espera se lavaba aproximadamente dos veces cada tres días en la operación habitual. El investigador confirma que esa frecuencia aproximada también correspondía a la operación durante los periodos de acumulación de las campañas.
+
+**Confirmación retrospectiva del investigador (M3-07A2).** En condiciones habituales, la tanqueta no alcanza el rebalse. Durante la acumulación de purines de M2 ocurrió un rebalse asociado a un evento extraordinario de lluvia. Se desconoce el volumen rebalsado y su composición química. Esta condición limita la representatividad operativa de los purines de M2 para un ciclo habitual. Se conserva la elegibilidad experimental de M2 y sus resultados originales. La información disponible no permite atribuir al rebalse un efecto sobre la concentración de nitrógeno ni estimar una corrección cuantitativa.
+
 ## Protocolo real de muestreo
 
 ### Estiércol fresco

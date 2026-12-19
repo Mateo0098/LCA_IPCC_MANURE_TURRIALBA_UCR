@@ -4,9 +4,12 @@
 
 La integración experimental definitiva quedó aprobada hasta M3-05. Sus
 fuentes, exclusiones y limitaciones están documentadas en el registro primario.
-M3-06 regeneró el ACV con M3 y su revisión supervisora queda pendiente. La
-sensibilidad y los productos académicos todavía corresponden a **PROVISIONAL
-M1–M2**. La verificación Python–SimaPro con M3 sigue pendiente.
+M3-06 regeneró el ACV con M3 y su revisión supervisora fue aprobada. M3-07A
+cerró el diagnóstico de N y M3-07A2 documentó el régimen de lavado y el
+rebalse extraordinario de purines M2. M3-07A3 actualizó el aporte climático
+del bombeo según la referencia publicada y quedó pendiente de revisión
+supervisora. La sensibilidad y los productos académicos todavía corresponden
+a **PROVISIONAL M1–M2**. La verificación Python–SimaPro con M3 sigue pendiente.
 
 La primera evaluación determinística de sensibilidad del MCF del almacenamiento
 líquido y de B₀ quedó implementada sobre la corrida **PROVISIONAL M1–M2**. Esta
@@ -64,14 +67,14 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-Tras la revisión supervisora de M3-06, coordinar M3-07 con prioridad para la
-actualización de la sensibilidad y los insumos del manuscrito. Las tablas,
-figuras, narrativa, conclusiones y comprobaciones documentales deberán
-corresponder a la misma corrida.
+Tras la revisión supervisora de M3-07A3, actualizar la sensibilidad en
+M3-07B sobre la corrida vigente. El régimen de lavado comunicado en 2026
+queda como alternativa. Las tablas, figuras, narrativa, conclusiones y
+comprobaciones documentales deberán corresponder a la misma corrida.
 
 ## Dependencias y bloqueos
 
-- Dependencia principal: revisión supervisora de la corrida regenerada con M3.
+- Dependencia principal: revisión supervisora de la consolidación del inventario de lavado.
 - La discusión completa y las conclusiones finales requieren la nueva corrida y su revisión.
 - La trazabilidad final objetivos–resultados–conclusiones se realizará después de M3 sobre la corrida definitiva.
 - La verificación bibliográfica restante se limita a las fuentes activas aún
@@ -82,7 +85,7 @@ corresponder a la misma corrida.
 
 ## Próximos hitos
 
-1. Obtener la revisión supervisora del ACV regenerado en M3-06.
+1. Obtener la revisión supervisora de M3-07A3.
 2. Repetir la sensibilidad de MCF y B₀ y actualizar los productos académicos para M3.
 3. Completar la trazabilidad final entre objetivos, resultados y conclusiones.
 4. Completar, antes de la versión definitiva, los pendientes bibliográficos

@@ -86,7 +86,8 @@ def main() -> None:
                          "cantidad_anual": value, "unidad": "kg CO2-eq/año",
                          "cantidad_por_unidad_funcional": value / reference,
                          "especie_quimica": "", "compartimento": "no aplica",
-                         "procedencia": row.factores_imn, "condicion_caracterizacion": "Consumo 2025; proxy temporal de operación 2026",
+                         "procedencia": row.factores_imn,
+                         "condicion_caracterizacion": "Consumo IMN 2025 aplicado al régimen de lavado de referencia",
                          "dataset_background_pendiente": "No",
                          "observaciones_doble_conteo": "No es CO2 elemental; no caracterizar de nuevo con EF ni añadir generación eléctrica separada."})
     for scenario, storage, application, liquid in (("A", 3, 4, "aguas verdes"), ("B", 1, 2, "purín")):

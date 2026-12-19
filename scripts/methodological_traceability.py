@@ -266,11 +266,11 @@ def build_detailed_rows() -> list[dict[str, str]]:
     # Recursos operativos.
     for code in ("A3", "B1"):
         add(_row(code, "Inventario operativo", "Bombeo del agua pluvial de lavado", "Consumo eléctrico y contribución climática agregada", "O01",
-                 "E = (P_mec/η) × (365/d_ciclo) × n_lavados × (t_lavado/60); CC_elec = E × FE_IMN",
-                 "Potencia de placa y operación observada/comunicada; eficiencia supuesta; anualización",
-                 "η = 0,80 como supuesto del estudio; factor agregado IMN de consumo eléctrico 2025",
-                 "Primaria: placa, tiempos y frecuencias; No aplica: supuesto del estudio para η = 0,80; Secundaria: factor IMN; tratamiento calculado y anualizado",
-                 "Placa y registro de campo; supuesto explícito del estudio; IMN (2026)",
+                 "E = (P_mec/η) × 365 × f_lavados_diaria × (t_lavado/60); CC_elec = E × FE_IMN",
+                 "Potencia de placa y régimen publicado de mayo de 2022 a mayo de 2023. Dos lavados diarios independientes del vaciado",
+                 "η = 0,80. Los 8,1 min de lavado por evento aproximan el tiempo de bomba. Factor agregado IMN de consumo eléctrico 2025",
+                 "Primaria: placa. No aplica: supuesto del estudio para η y tiempo efectivo de bomba. Secundaria: régimen publicado e IMN. Tratamiento calculado y anualizado",
+                 "Placa, Sánchez-Romero y Brenes-Gamboa (2026), supuestos del estudio e IMN (2026)",
                  "Contribución agregada de cambio climático; no es una emisión elemental EF 3.1", f"{CODE_SOURCES['OPS']}; {CODE_SOURCES['IMN']}"))
     for code in ("A4", "B2"):
         add(_row(code, "Inventario operativo", "Combustión de diésel en tractor y cañón", "Diésel; CO₂ fósil, CH₄ fósil y N₂O", "O02",

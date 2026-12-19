@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from compute_operational_inventory import build_inventory, load_parameters
 from compute_acv_impact_equivalents import (
     EXPECTED_FACTOR_METADATA,
     compute_impacts,
@@ -14,6 +15,7 @@ from compute_acv_impact_equivalents import (
     load_factors,
     load_functional_reference,
 )
+from imn_operational_factors import DERIVED_COLUMNS, add_operational_emissions, load_imn_factors
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,20 +70,24 @@ def main() -> None:
             assert close(getattr(row, column), value), (row.Escenario, row.Etapa, column)
             assert close(getattr(row, column + "_por_kg_estiercol_fresco"), value / reference)
 
-    resources = pd.read_csv(P / "acv_inventario_recursos_operativos.csv")
     values = {(r.escenario, int(r.etapa), r.flujo): float(r.cantidad_anual) for r in resources.itertuples()}
-    assert close(values[("A", 3, "Electricidad")], 53.229166666666664)
+    operation = load_parameters()
+    expected_electricity = (
+        operation["model_year_days"] * operation["pump_washes_per_day"]
+        * operation["pump_wash_minutes"] * operation["pump_mechanical_power_kw"]
+        / (60 * operation["pump_motor_efficiency"])
+    )
+    assert close(values[("A", 3, "Electricidad")], expected_electricity)
     assert values[("A", 3, "Electricidad")] == values[("B", 1, "Electricidad")]
     assert values[("A", 4, "Diésel")] == values[("B", 2, "Diésel")] == 182.5
     assert not any("cañón" in key[2].lower() for key in values)
     assert not resources["estado_lcia_actual"].str.contains("pendiente", case=False).any()
     assert resources["dataset_background_pendiente"].eq("No").all()
-    from imn_operational_factors import load_imn_factors, add_operational_emissions, DERIVED_COLUMNS
-    from compute_operational_inventory import build_inventory, load_parameters
     imn = load_imn_factors()
     assert imn["valor"].to_dict() == {"imn_electricidad_consumo_2025": 0.0415, "imn_diesel_co2": 2.613,
         "imn_diesel_ch4_agricola": 0.382, "imn_diesel_n2o_agricola": 0.02442}
-    rebuilt = add_operational_emissions(build_inventory(load_parameters(), reference), imn)
+    electricity_climate = expected_electricity * imn.loc["imn_electricidad_consumo_2025", "valor"]
+    rebuilt = add_operational_emissions(build_inventory(operation, reference), imn)
     pd.testing.assert_frame_equal(rebuilt, resources, check_exact=False, rtol=1e-12, atol=1e-12)
     totals = pd.read_csv(P / "acv_impacto_total_por_escenario.csv").set_index("Escenario")
     management = compute_impacts(emissions, factors, reference)
@@ -90,8 +96,9 @@ def main() -> None:
     for scenario in ("A", "B"):
         part = stored[stored["Escenario"].eq(scenario)]
         for col, expected_value in {"co2_fosil_diesel_kg": 476.8725, "ch4_fosil_diesel_kg": 0.069715,
-            "n2o_combustion_diesel_kg": 0.00445665, "clima_electricidad_imn_kg_co2eq": 2.209010416666667,
-            "clima_diesel_ef31_kg_co2eq": 480.16667245, "clima_recursos_operativos_kg_co2eq": 482.3756828666667}.items():
+            "n2o_combustion_diesel_kg": 0.00445665, "clima_electricidad_imn_kg_co2eq": electricity_climate,
+            "clima_diesel_ef31_kg_co2eq": 480.16667245,
+            "clima_recursos_operativos_kg_co2eq": 480.16667245 + electricity_climate}.items():
             assert close(part[col].sum(), expected_value), col
             assert close(totals.loc[scenario, col], expected_value), col
         for col in [c for c in part if c.startswith("clima_") or c.startswith("impacto_")]:
@@ -111,6 +118,8 @@ def main() -> None:
     aggregated = foreground[foreground["tipo_flujo"].eq("resultado agregado")]
     assert len(aggregated) == 2 and aggregated["especie_quimica"].isna().all()
     assert aggregated["unidad"].eq("kg CO2-eq/año").all()
+    assert {(row.escenario, row.etapa[:2]) for row in aggregated.itertuples()} == {("A", "A3"), ("B", "B1")}
+    assert all(close(value, electricity_climate) for value in aggregated["cantidad_anual"])
     for column in ["co2_fosil_diesel_kg", "ch4_fosil_diesel_kg", "n2o_combustion_diesel_kg"]:
         exported = foreground[foreground["procedencia"].eq(column)]
         assert len(exported) == 2

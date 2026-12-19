@@ -161,6 +161,7 @@ def build_provenance_rows() -> list[dict[str, str]]:
     ]
     operational_conventions = [row for row in operational if row["parametro"] == "model_year_days"]
     published_rows = [row for row in published if row["tipo"] == "dato_publicado"]
+    published_rows.extend(row for row in operational if row["tipo_dato"] == "Dato publicado")
     literature_assumptions = [row for row in published if row["tipo"] == "supuesto_tfg"]
     temporal_rows = [row for row in published if row["tipo"] == "identidad_temporal"]
     ipcc_rows = [row for row in ledger if row["source_location"].startswith("IPCC ")]
@@ -189,7 +190,7 @@ def build_provenance_rows() -> list[dict[str, str]]:
             "subtipo_procedencia": "Comunicación presencial con informante clave basada en consulta al personal operativo",
             "tratamiento_tfg": "Comunicado como estimación operativa aproximada; anualizado de forma reproducible",
             "fuente_concreta": "Saúl Brenes Gamboa, administrador de la lechería; registro retrospectivo respaldado por la visita de campo del 25 de agosto de 2026",
-            "uso_metodologico": "Duración y frecuencia de bombeo, almacenamiento y aplicación",
+            "uso_metodologico": "Duración y frecuencia de vaciado y aplicación. El lavado comunicado queda como alternativa de sensibilidad",
         },
         {
             "id_familia": "equipment_plate",
@@ -211,7 +212,7 @@ def build_provenance_rows() -> list[dict[str, str]]:
             "subtipo_procedencia": "Datos publicados previamente para el sitio de estudio",
             "tratamiento_tfg": "Publicado; usado directamente o anualizado",
             "fuente_concreta": "Sánchez-Romero y Brenes-Gamboa (2026)",
-            "uso_metodologico": "Población, permanencia, estiércol recolectado y agua de lavado",
+            "uso_metodologico": "Población, permanencia, estiércol recolectado y régimen de referencia de lavado para agua y bombeo",
         },
         {
             "id_familia": "literature_assumption",

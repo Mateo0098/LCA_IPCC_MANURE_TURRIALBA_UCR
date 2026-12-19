@@ -140,12 +140,32 @@ eutrofización terrestre (mol N-eq) y eutrofización marina (kg N-eq). El CH₄ 
 representa como biogénico; N₂O como masa molecular; NH₃ y NOx como NO₂ se
 asignan al aire; NO₃⁻ se asigna a agua dulce como receptor continental final.
 
-El agua de lavado es pluvial y se almacena en un reservorio existente. No recibe
-cargas municipales ni se duplica al pasar a aplicación. La bomba conserva
-53,22916666666667 kWh/año en A3 o B1 y el tractor con cañón conserva
-182,5 L/año en A4 o B2; el cañón no recibe energía independiente. Los escenarios
-son alternativas completas. El patrón observado/comunicado el 25-08-2026 se
-anualiza a 365 días; no es una medición instrumental continua de un año calendario.
+### Régimen de lavado y vaciado
+
+Se adopta como referencia de lavado el régimen de Sánchez-Romero y
+Brenes-Gamboa (2026, DOI 10.15517/6135ky76) para la misma lechería entre
+mayo de 2022 y mayo de 2023: 686,5 L diarios, dos lavados diarios, 8,1 min
+por lavado y 365 días de modelado. La base por evento de los 8,1 min se
+interpreta mediante la metodología, la ecuación 1 y los cuadros 1 y 3.
+El volumen diario ya incluye los lavados y se anualiza una sola vez.
+El agua es pluvial y se almacena en un reservorio existente.
+
+El tiempo de lavado aproxima el funcionamiento efectivo de la bomba como
+supuesto del estudio. La publicación aporta tiempos de lavado y volúmenes,
+mientras la placa observada aporta 1,50 kW nominales de eje. La potencia
+eléctrica estimada es 1,875 kW con eficiencia supuesta de 0,80. La referencia
+resulta en 730 lavados, 98,55 horas de bomba y 184,78125 kWh al año por
+escenario. La publicación carece de mediciones directas de electricidad,
+potencia activa u horas de motor. El régimen publicado reconstruye la
+operación histórica y su representatividad para 2026 es limitada. El
+régimen de dos lavados cada tres días y siete minutos por lavado comunicado
+en campo en 2026 se conserva para sensibilidad.
+
+El vaciado y la aplicación conservan un ciclo independiente de tres días y
+30 minutos de tractor por vaciado, con 182,5 L/año de diésel en A4 o B2.
+El cañón usa la potencia del tractor. Esa anualización procede del régimen
+comunicado en campo, separado de la frecuencia diaria usada para el bombeo.
+Los escenarios representan alternativas completas.
 
 ### Tratamiento aprobado de recursos energéticos mediante IMN
 
@@ -161,10 +181,10 @@ una nota. Los factores y metadatos residen únicamente en
 categorías, unidades originales, incertidumbres y hash del PDF. ND no significa cero.
 
 - Electricidad: factor de **consumo 2025 = 0,0415 kg CO₂-eq/kWh** (p. 4), último
-  año disponible en esta copia, como proxy temporal explícito de operación
-  representativa observada en 2026. No se afirma actividad en 2025 ni se usa el
-  factor de generación 2024. El agregado no se descompone en gases ni se armoniza
-  artificialmente con los GWP de EF 3.1.
+  año disponible en esta copia, aplicado al consumo estimado con el régimen
+  de lavado de referencia. El año del factor corresponde a la electricidad
+  nacional y el periodo de la actividad se documenta por separado. El agregado
+  se aplica directamente al cambio climático.
 - Diésel: CO₂ general por combustible **2,613 kg/L** (p. 3); CH₄ **0,382 g/L**
   (p. 3) y N₂O **0,02442 g/L** (p. 4), categoría **Residencial y agrícola/Diésel**.
   Esta última es un proxy sectorial aprobado para la operación agrícola del
@@ -231,15 +251,14 @@ La superficie no tiene una cubierta directa ni un sellado hermético, no se
 agita y no se documentó una costra natural. Predominan condiciones anaerobias.
 La residencia operacional aproximada es de tres días.
 
-Esta residencia describe la operación habitual: la tanqueta se vacía
-aproximadamente cada tres días, con cerca de dos lavados por ciclo, siete minutos
-por lavado y treinta minutos de tractor/cañón por vaciado. De forma separada,
-antes de cada campaña de muestreo líquido la tanqueta se vació el jueves por la
-tarde y acumuló material hasta el lunes por la mañana. Durante ese intervalo de
-acumulación previo al muestreo continuaron las entradas y ocurrieron dos lavados;
-no fue una carga cerrada ni un ensayo de almacenamiento estático. Este intervalo
-no sustituye la frecuencia operativa de tres días ni constituye un nuevo
-parámetro del modelo.
+Esta residencia describe el vaciado habitual de la tanqueta. La sección 15
+distingue esa operación de la reconstrucción del régimen de lavado. Antes de
+cada campaña líquida, la tanqueta se vació el jueves por la tarde y recibió
+entradas continuas y dos lavados hasta el lunes por la mañana. El registro
+primario documenta un rebalse extraordinario durante la acumulación de purines
+de M2, con volumen y composición desconocidos. El evento limita la
+representatividad de ese ciclo para la operación habitual. Se conserva la
+elegibilidad de M2 y el balance productivo aprobado.
 
 Se adopta la zona climática `Tropical Wet`, de acuerdo con la caracterización
 climática documentada para el sitio. Para CH₄ se utiliza MCF = 38 %, valor IPCC
