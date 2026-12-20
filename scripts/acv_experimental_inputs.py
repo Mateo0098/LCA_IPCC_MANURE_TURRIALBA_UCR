@@ -57,10 +57,21 @@ def require_acv_promotion_ready() -> tuple[list[dict], list[dict]]:
 
 
 def require_manuscript_inputs(label: str) -> None:
-    estimates, _ = require_acv_promotion_ready()
+    estimates, transformations = require_acv_promotion_ready()
     has_m3 = any("M3" in row["jornadas_elegibles"].split(";") for row in estimates)
     if has_m3 and label == "PROVISIONAL M1–M2":
         raise RuntimeError(
             "La plantilla PROVISIONAL M1–M2 es incompatible con la corrida M3. "
             "Se requiere adecuar el manuscrito y actualizar sus insumos académicos."
         )
+    if label == "M3" and not has_m3:
+        raise RuntimeError("La metodología definitiva requiere la integración experimental M3.")
+    if label not in {"M3", "PROVISIONAL M1–M2"}:
+        raise ValueError(f"Versión documental desconocida: {label}")
+    if label == "M3":
+        from validate_academic_consistency import validate_m3_academic_inputs, validate_methodology_tables
+        from validate_acv_outputs import validate_promoted_inputs
+
+        validate_promoted_inputs(estimates, transformations)
+        validate_methodology_tables()
+        validate_m3_academic_inputs()

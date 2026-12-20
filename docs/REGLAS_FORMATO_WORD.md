@@ -394,6 +394,12 @@ Los cambios de formato nunca deben alterar factores, variables, operadores, valo
 
 ## 12. Validaciones obligatorias
 
+Durante la transición a M3, el reporte de validación general se genera con
+el capítulo metodológico e identifica los módulos que conserva la edición
+M1–M2. Cada capítulo se habilita para M3 cuando su narrativa e insumos son
+coherentes con la corrida definitiva. El estado de generación se registra
+en `outputs/documentos_tfg/README_DOCUMENTOS_GENERADOS.md`.
+
 Cuando se regeneren los documentos, `outputs/documentos_tfg/reporte_validacion_documentos.md` debe confirmar como mínimo:
 
 - coincidencia visual de títulos, subtítulos y párrafos con el MASTER;

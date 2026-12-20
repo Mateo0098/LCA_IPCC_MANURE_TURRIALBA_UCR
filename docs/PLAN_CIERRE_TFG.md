@@ -13,8 +13,10 @@ conjunta MCF–B₀ y la alternativa energética del bombeo. Su revisión superv
 fue aprobada. M3-07B2 evaluó la sensibilidad del nitrógeno y la clasificación
 de la eutrofización y recibió aprobación supervisora. M3-08A incorporó la
 corrida definitiva y las sensibilidades aprobadas a las tablas, figuras y
-resúmenes intermedios. Su revisión supervisora está pendiente. Los capítulos
-y el manuscrito integral conservan la versión **PROVISIONAL M1–M2**.
+resúmenes intermedios y recibió aprobación supervisora. M3-08B actualiza la
+metodología y prepara su generación controlada con insumos M3. Su revisión
+supervisora está pendiente. Resultados, conclusiones e integral conservan
+sus versiones **PROVISIONAL M1–M2**.
 La consulta al CIA sobre la comparabilidad analítica de M1 y la verificación
 Python–SimaPro con M3 siguen pendientes.
 
@@ -68,14 +70,14 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-Someter M3-08A a revisión supervisora. La actualización posterior del manuscrito
-requiere adecuar los generadores Word, sus verificaciones y sus referencias a
-las tablas y figuras M3. La caracterización Kjeldahl de líquidos sigue basada
-en M2 y M3 con la elegibilidad aprobada.
+Someter M3-08B a revisión supervisora. M3-08C actualizará la narrativa de
+resultados, discusión y conclusiones y sus controles de consistencia contra
+los productos M3. M3-08D ensamblará y validará el documento integral con los
+componentes revisados.
 
 ## Dependencias y bloqueos
 
-- La actualización integral del manuscrito parte de la revisión supervisora de M3-08A.
+- M3-08C parte de las tablas y figuras M3-08A aprobadas y del capítulo M3-08B revisado. M3-08D requiere además la validación de la narrativa de M3-08C.
 - La discusión completa y las conclusiones finales requieren la nueva corrida y su revisión.
 - La trazabilidad final objetivos–resultados–conclusiones se realizará después de M3 sobre la corrida definitiva.
 - La verificación bibliográfica restante se limita a las fuentes activas aún
@@ -86,8 +88,8 @@ en M2 y M3 con la elegibilidad aprobada.
 
 ## Próximos hitos
 
-1. Obtener la revisión supervisora de M3-08A.
-2. Actualizar el manuscrito y sus capítulos con los productos académicos M3 revisados.
+1. Revisar el capítulo y la generación de M3-08B.
+2. Actualizar resultados, discusión, conclusiones y recomendaciones en M3-08C y ensamblar el integral en M3-08D.
 3. Completar la trazabilidad final entre objetivos, resultados y conclusiones.
 4. Completar, antes de la versión definitiva, los pendientes bibliográficos
    específicos conservados en `docs/REFERENCIAS_TFG.md`.
@@ -100,4 +102,4 @@ en M2 y M3 con la elegibilidad aprobada.
 
 Después de la revisión de la corrida M3 se actualizan la sensibilidad y las tablas y gráficos, luego los documentos por capítulo y el integral. La validación académica precede a la versión PDF.
 
-La etiqueta **PROVISIONAL M1–M2** solo podrá retirarse cuando la corrida final incluya M3, las validaciones cruzadas hayan superado sus controles y la revisión académica confirme el cierre de resultados, discusión, conclusiones y referencias.
+La etiqueta del manuscrito integral **PROVISIONAL M1–M2** podrá retirarse cuando las validaciones cruzadas y la revisión académica confirmen la coherencia del conjunto definitivo de capítulos, referencias y productos M3.

@@ -236,9 +236,38 @@ def validate_m3_tables() -> None:
             assert (artifact.parent / target).is_file(), f"Referencia sin destino: {target}"
 
 
-if __name__ == "__main__":
+def validate_methodology_tables() -> None:
+    """Verify the methodology's other table inputs against their producers."""
+    from generate_thesis_tables import (
+        diccionario_variables,
+        tabla_03_flujos_icv,
+        tabla_04_parametros_modelo_acv,
+        tabla_05_factores_emision_y_caracterizacion,
+        tabla_10_procedencia_datos_icv,
+        tabla_11_trazabilidad_metodologica_a1_b2,
+    )
+
+    producers = (
+        tabla_03_flujos_icv, tabla_04_parametros_modelo_acv,
+        tabla_05_factores_emision_y_caracterizacion, tabla_10_procedencia_datos_icv,
+        tabla_11_trazabilidad_metodologica_a1_b2, diccionario_variables,
+    )
+    with tempfile.TemporaryDirectory(prefix="tfg_methodology_tables_") as folder:
+        for produce in producers:
+            expected = produce(output_dir=Path(folder))
+            actual = TABLES / expected.name
+            if actual.read_text(encoding="utf-8-sig") != expected.read_text(encoding="utf-8-sig"):
+                raise ValueError(f"La tabla {actual.name} no corresponde a los insumos M3 vigentes.")
+
+
+def validate_m3_academic_inputs() -> None:
+    """Check the published tables, figures and sensitivity inputs without writing to them."""
     validate_sensitivity_freshness()
     validate_nitrogen_freshness()
     validate_m3_tables()
     validate_graph_sources_and_freshness()
+
+
+if __name__ == "__main__":
+    validate_m3_academic_inputs()
     print("VALIDACIÓN ACADÉMICA M3: PASS (tablas, figuras y vigencia de sensibilidades)")

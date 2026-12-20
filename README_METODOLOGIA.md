@@ -490,8 +490,9 @@ productos de sensibilidad climática. Para archivos de texto se normalizan los
 saltos de línea de Windows y Linux al calcular las huellas. Antes de construir el documento,
 `scripts/generate_integral_tfg_docx.py` verifica las huellas, la completitud de
 casos, escenarios, etapas y categorías, y contrasta sin redondeo los dos casos
-de referencia MCF/B₀ con las tres categorías EF 3.1 canónicas. La incorporación
-académica de los nuevos productos sigue pendiente. Se utiliza una
+de referencia MCF/B₀ con las tres categorías EF 3.1 canónicas. La metodología M3 verifica la vigencia de los dos bloques de sensibilidad y
+documenta el procedimiento. La interpretación de resultados y el ensamblaje
+integral se actualizan en las siguientes unidades. Se utiliza una
 tolerancia relativa de `1e-11` y absoluta de `1e-12`, limitada al ruido de punto
 flotante. Si la sensibilidad está incompleta, alterada u obsoleta, la generación
 se detiene y debe ejecutarse nuevamente:
@@ -596,8 +597,9 @@ figuras de sensibilidad publicadas. El resumen académico coteja las huellas
 de ambos bloques de sensibilidad antes de presentar sus resultados. La
 reducción de A respecto a B usa B como denominador; la comparación de B
 respecto a A usa A. Las tres categorías usan 1 kg de estiércol fresco manejado
-como unidad funcional. Las salidas Word conservan la versión provisional
-hasta la adecuación coordinada de capítulos y manuscrito.
+como unidad funcional. El capítulo de metodología M3 se genera con el comando
+indicado en el README principal. Para el estado de los demás documentos, consulte
+\`outputs/documentos_tfg/README_DOCUMENTOS_GENERADOS.md\`.
 
 ## Orden recomendado de ejecución
 

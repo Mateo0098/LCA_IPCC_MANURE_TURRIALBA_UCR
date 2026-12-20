@@ -1,37 +1,11 @@
-# Validación de documentos generados
+# Validación de la metodología M3
 
-- Método activo de caracterización: Environmental Footprint 3.1.
-- Categorías y unidades EF 3.1 visibles: Sí.
-- Ausencia de unidades históricas activas: Sí.
-- Ausencia de etiquetas internas prohibidas: Sí.
-- Electricidad IMN agregada y combustión de diésel IMN–EF 3.1: incluidas, sin procesos de fondo pendientes.
-- Agua de lavado descrita como pluvial, sin carga de potabilización municipal: Sí.
-- El cañón no recibe una entrada energética independiente: Sí.
-- Escenario A identificado como operación habitual y Escenario B como alternativa materializada temporalmente: Sí.
-- Tanqueta de almacenamiento y cañón VAIA de aplicación diferenciados: Sí.
-- Frecuencia operativa de tres días diferenciada del intervalo jueves–lunes previo al muestreo: Sí.
-- A1 descrita como tres a cuatro semanas y A2 como 13 semanas posteriores a A1, sin afirmar muestreo de lombricompost terminado: Sí.
-- MCF de 38 % descrito como aproximación conservadora del IPCC, no como medición específica para tres días ni factor escalado linealmente: Sí.
-- Sensibilidad determinística MCF/B₀ incorporada al integral y delimitada como PROVISIONAL M1–M2: Sí.
-- Figura académica de sensibilidad disponible y sin título interno: Sí.
-- Ausencia de 3,5 días como parámetro canónico de anualización: Sí.
-- Ecuaciones de metodología en OMML: Sí (26 objetos).
-- Ecuaciones integrales seleccionadas en OMML: Sí (26 ecuaciones numeradas; 123 símbolos OMML en definiciones).
-- Definiciones posteriores de símbolos y unidades en el integral: Sí.
-- Ausencia de sintaxis LaTeX visible: Sí.
-- Ausencia de anglicismos editoriales acordados en prosa visible: Sí.
-- Ausencia de formas planas auditadas (`m2`, `m3`, `kgCO2`, `gPO4-3`): Sí.
-- Campañas M2/M3 preservadas sin conversión a m²/m³: Sí.
-- Magnitudes de superficie con espacio y superíndice: Sí.
-- Potencias de diez con exponentes compuestos: Sí.
-- Ausencia de húmedad y regresiones gramaticales auditadas: Sí.
-- Etiquetas NOx en español: Sí.
-- Documento de conclusiones cubierto por el manifiesto y la validación: Sí.
-- Documento integral provisional cubierto por el manifiesto: Sí.
-- Reporte específico del documento integral disponible: Sí.
-- CIA desarrollada como Centro de Investigaciones Agronómicas: Sí.
-- ISO y EMEP sin atribución mecánica de siglas inglesas, y EEA correctamente identificada: Sí.
-- Primeras apariciones exhaustivas y candidatos no registrados validados: Sí.
-- Política de precisión numérica científica aplicada a prosa, tablas y figuras: Sí.
-- Documento maestro protegido sin cambios: Sí.
-- Títulos y captions en negro, captions únicos, tablas con bordes horizontales y ecuaciones OMML seleccionables: aplicados por los generadores canónicos.
+- Integración experimental, promoción, tablas, figuras y sensibilidades M3: verificadas.
+- SHA-256 del MASTER antes y después de la generación: `98ABDE3EC5A22FA052EFA595AAC26729EA070EACA670BDC41097C4BF2E5E327C`.
+- Cada tabla contiene datos, título único, encabezados en negrita y bordes horizontales: Sí.
+- Cada figura tiene título superior único; sus cuatro imágenes coinciden con las fuentes: Sí.
+- Títulos y encabezados negros: Sí.
+- Ecuaciones OMML editables y numeradas de forma consecutiva: Sí.
+- Nomenclatura A1–B2, campañas, codificación y ausencia de etiquetas internas: Sí.
+
+Los productos narrativos M1–M2 y su validación histórica permanecen en [reporte_validacion_provisional_m1_m2.md](reporte_validacion_provisional_m1_m2.md).

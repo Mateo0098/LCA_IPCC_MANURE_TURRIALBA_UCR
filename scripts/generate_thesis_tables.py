@@ -185,9 +185,9 @@ def _experimental_basis(material: str, variable: str) -> tuple[str, str]:
     return "Masa húmeda", "% m/m"
 
 
-def _write(df: pd.DataFrame, name: str) -> Path:
-    OUTPUTS.mkdir(parents=True, exist_ok=True)
-    path = OUTPUTS / name
+def _write(df: pd.DataFrame, name: str, output_dir: Path = OUTPUTS) -> Path:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    path = output_dir / name
     cleaned = df.copy()
     for column in cleaned.columns:
         if pd.api.types.is_numeric_dtype(cleaned[column]):
@@ -286,7 +286,7 @@ def tabla_02_caracterizacion_muestras() -> Path:
     return _write(pd.DataFrame(rows), "tabla_02_caracterizacion_muestras.csv")
 
 
-def tabla_03_flujos_icv() -> Path:
+def tabla_03_flujos_icv(*, output_dir: Path = OUTPUTS) -> Path:
     mass = _read_csv("masa_total_escenario_etapa.csv")
     rows = []
     flow_defs = [
@@ -333,10 +333,10 @@ def tabla_03_flujos_icv() -> Path:
                 "formula_origen": row.get("formula", ""),
                 "observaciones": f"Overrides: boniga={row.get('factor_boniga_override')}; agua={row.get('factor_agua_override')}; masa={row.get('factor_masa_total_override')}",
             })
-    return _write(pd.DataFrame(rows), "tabla_03_flujos_icv.csv")
+    return _write(pd.DataFrame(rows), "tabla_03_flujos_icv.csv", output_dir)
 
 
-def tabla_04_parametros_modelo_acv() -> Path:
+def tabla_04_parametros_modelo_acv(*, output_dir: Path = OUTPUTS) -> Path:
     params = _read_csv("acv_parametros_escenario_etapa.csv")
     mass = _read_csv("masa_total_escenario_etapa.csv")
     selection = _read_csv("ipcc_sistema_manejo_por_etapa.csv")
@@ -397,10 +397,10 @@ def tabla_04_parametros_modelo_acv() -> Path:
                 "fuente_dato": row.get(source_col, "") if source_col else "processed/ipcc_sistemas_manejo_estiercol_factores.csv; processed/ipcc_factores_manejo_overrides_etapa.csv; processed/masa_total_escenario_etapa.csv",
                 "observaciones": row_observation,
             })
-    return _write(pd.DataFrame(rows), "tabla_04_parametros_modelo_acv.csv")
+    return _write(pd.DataFrame(rows), "tabla_04_parametros_modelo_acv.csv", output_dir)
 
 
-def tabla_05_factores_emision_y_caracterizacion() -> Path:
+def tabla_05_factores_emision_y_caracterizacion(*, output_dir: Path = OUTPUTS) -> Path:
     rows = []
     ipcc = _read_csv("ipcc_sistemas_manejo_estiercol_factores.csv")
     for _, row in ipcc.iterrows():
@@ -522,7 +522,7 @@ def tabla_05_factores_emision_y_caracterizacion() -> Path:
             "observaciones": "Relación exacta entre masas molares.",
         })
 
-    return _write(pd.DataFrame(rows), "tabla_05_factores_emision_y_caracterizacion.csv")
+    return _write(pd.DataFrame(rows), "tabla_05_factores_emision_y_caracterizacion.csv", output_dir)
 
 
 def tabla_06_emisiones_por_etapa() -> Path:
@@ -673,20 +673,21 @@ def tabla_09_comparacion_escenarios() -> Path:
     return _write(pd.DataFrame(rows), "tabla_09_comparacion_escenarios.csv")
 
 
-def tabla_10_procedencia_datos_icv() -> Path:
+def tabla_10_procedencia_datos_icv(*, output_dir: Path = OUTPUTS) -> Path:
     """Genera la matriz académica de procedencia sin recalcular el inventario."""
 
     rows = build_provenance_rows()
-    return _write(pd.DataFrame(rows)[academic_columns()], "tabla_10_procedencia_datos_icv.csv")
+    return _write(pd.DataFrame(rows)[academic_columns()], "tabla_10_procedencia_datos_icv.csv", output_dir)
 
 
-def tabla_11_trazabilidad_metodologica_a1_b2() -> Path:
+def tabla_11_trazabilidad_metodologica_a1_b2(*, output_dir: Path = OUTPUTS) -> Path:
     """Genera la vista académica detallada sin recalcular el modelo científico."""
 
     rows = build_methodological_rows()
     return _write(
         pd.DataFrame(rows)[methodological_columns()],
         "tabla_11_trazabilidad_metodologica_a1_b2.csv",
+        output_dir,
     )
 
 
@@ -771,7 +772,7 @@ def tabla_15_recursos_operativos() -> Path:
     return _write(resources[list(fields)].rename(columns=fields), "tabla_15_recursos_operativos.csv")
 
 
-def diccionario_variables() -> Path:
+def diccionario_variables(*, output_dir: Path = OUTPUTS) -> Path:
     rows = [
         ("escenario", "Identificador del escenario de manejo", "A o B", "Tablas de escenarios y resultados"),
         ("etapa", "Numero de etapa dentro del escenario", "adimensional", "Scripts ACV_Escenario*.py"),
@@ -788,7 +789,7 @@ def diccionario_variables() -> Path:
         ("resultado_equivalente", "Resultado de impacto ambiental por sustancia", "kg CO2-eq/año, mol N-eq/año o kg N-eq/año", "tabla_07_impactos_por_etapa.csv"),
     ]
     df = pd.DataFrame(rows, columns=["variable", "definicion", "unidad", "fuente_o_calculo"])
-    return _write(df, "diccionario_variables.csv")
+    return _write(df, "diccionario_variables.csv", output_dir)
 
 
 def _markdown_table(columns: list[str], rows) -> str:

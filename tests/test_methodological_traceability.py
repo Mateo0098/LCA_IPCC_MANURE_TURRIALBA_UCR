@@ -13,6 +13,7 @@ from methodological_traceability import (  # noqa: E402
     build_detailed_rows,
     build_summary_rows,
 )
+from generate_methodology_docx import format_df, parameter_detail, parameter_long_summary  # noqa: E402
 
 
 def rows_by_key() -> dict[tuple[str, str], dict[str, str]]:
@@ -44,6 +45,24 @@ def test_equivalent_mass_is_never_presented_as_nitrogen_basis() -> None:
         output = rows[key]["salida_o_uso_posterior"]
         assert "no constituye nueva masa de N" in output
         assert "base de las ecuaciones de emisiones del suelo" in output
+
+
+def test_methodology_parameter_tables_preserve_management_and_application_boundaries() -> None:
+    summary = format_df(parameter_long_summary())
+    expected_stages = {"A1", "A2", "A3", "B1"}
+    for parameter in ("MCF", "EF3"):
+        rows = summary.loc[summary["Variable principal"].eq(parameter), "Etapa del sistema"]
+        assert len(rows) == 4
+        assert set(rows.str[:2]) == expected_stages
+    liquid = summary.loc[summary["Etapa del sistema"].str[:2].isin({"A3", "B1"}), "Sistema de manejo"]
+    assert set(liquid) == {"Almacenamiento líquido sin costra natural"}
+
+    detail = format_df(parameter_detail())
+    application = detail.loc[detail["Etapa del sistema"].str[:2].isin({"A4", "B2"})]
+    assert set(application["Etapa del sistema"].str[:2]) == {"A4", "B2"}
+    assert not set(application["Parámetro"]) & {
+        "MCF", "EF3", "Fracción de volatilización de referencia", "Fracción de N por la vía hídrica",
+    }
 
 
 def test_fresh_initialization_and_interstage_propagation_are_distinct() -> None:

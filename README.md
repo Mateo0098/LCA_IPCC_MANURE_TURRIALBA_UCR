@@ -52,8 +52,10 @@ incluidos los umbrales de inversión y la alternativa energética de bombeo.
 M3-07B2 evalúa la sensibilidad de la eutrofización a la concentración de N
 fresco, la generación de estiércol y las cargas líquidas de aplicación.
 Las tablas y figuras de tesis incorporan la corrida definitiva M3 y las
-sensibilidades aprobadas. M3-08A queda pendiente de revisión supervisora.
-El manuscrito y los capítulos conservan la versión **PROVISIONAL M1–M2**.
+sensibilidades aprobadas y cuentan con revisión supervisora. M3-08B actualiza
+el capítulo de metodología y su generación. Los módulos de resultados y
+conclusiones y el manuscrito integral publicado conservan la versión
+**PROVISIONAL M1–M2** mientras se actualiza su narrativa.
 Sigue pendiente la verificación externa de M3 con SimaPro.
 El estado de revisión y dependencias se mantiene en `docs/PLAN_CIERRE_TFG.md`.
 
@@ -158,6 +160,11 @@ tablas aprobadas de sensibilidad en su ubicación original. Los CSV de tesis
 conservan la precisión de cálculo. El resumen presenta las cifras según la
 política editorial y distingue los diagnósticos condicionados de los casos
 con balance cerrado.
+
+Con los insumos M3 ya publicados, genere el capítulo de metodología y sus
+manifiestos con \`python scripts/generate_methodology_docx.py\`. El productor
+verifica la promoción y la vigencia de tablas, gráficos y sensibilidades. Los
+otros generadores Word mantienen el bloqueo de plantillas M1–M2 ante M3.
 
 ## Fronteras activas
 
