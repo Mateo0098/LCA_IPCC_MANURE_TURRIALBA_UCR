@@ -23,6 +23,8 @@
 - Ecuación de reducción porcentual nativa, numerada e introducida en prosa: Sí.
 - Resultados anuales, funcionales y reducciones sobre B corresponden a la corrida M3: Sí.
 - Referencias citadas y nomenclatura de las seis etapas: Sí.
+- Aportes de N₂O por frontera y aporte neto de CH₄ cotejados con emisiones e impactos: Sí.
+- N líquido en Tablas 1, A1, 12 y C1 cotejado con medias, masas y transferencias vigentes: Sí.
 
 ## Conclusiones y recomendaciones
 

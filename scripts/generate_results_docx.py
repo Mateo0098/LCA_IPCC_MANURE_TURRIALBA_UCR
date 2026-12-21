@@ -1782,6 +1782,115 @@ def main() -> None:
     generate_chapter("Resultados y discusión", OUT_DOCX, build_results, validate_m3_document)
 
 
+def validate_climate_attribution(paragraphs):
+    from m3_results_content import TABLES, num, read
+    from validate_academic_consistency import close
+
+    emissions = read(TABLES / "tabla_06_emisiones_por_etapa.csv")
+    contributions = read(TABLES / "tabla_07_impactos_por_etapa.csv")
+    keys = ["escenario", "etapa", "sustancia"]
+    manure = emissions[emissions.sustancia.isin(("CH4", "N2O"))].groupby(keys)["valor"].sum()
+    climate = contributions[
+        contributions.categoria_impacto.eq("Cambio climático") & contributions.sustancia.isin(("CH4", "N2O"))
+    ].set_index(keys).sort_index()
+    if not climate.index.is_unique or not manure.index.isin(climate.index).all():
+        return False
+    # La tabla de impactos conserva ceros explícitos aunque el inventario omita esas emisiones.
+    impacts = manure.reindex(climate.index, fill_value=0) * climate.factor_caracterizacion
+    if not all(close(value, official) for value, official in zip(impacts, climate.resultado_equivalente, strict=True)):
+        return False
+
+    n2o = impacts.xs("N2O", level="sustancia")
+    a_prior = n2o.loc["A"].drop(4).sum()
+    a_applied = n2o.at[("A", 4)]
+    b_prior = n2o.loc["B"].drop(2).sum()
+    b_applied = n2o.at[("B", 2)]
+    methane = impacts.xs("CH4", level="sustancia").groupby(level="escenario").sum()
+    total = read(PROCESSED_TOTALS).set_index("Escenario")["impacto_calentamiento_global_kg_co2eq"]
+    share = 100 * (methane["B"] - methane["A"]) / (total["B"] - total["A"])
+    a_text = f"{num(a_prior)} y {num(a_applied)} kg CO₂-eq/año en A"
+    b_text = f"{num(b_prior)} y {num(b_applied)} kg CO₂-eq/año en B"
+    return (
+        any(p.startswith("El N₂O directo e indirecto") and a_text in p and b_text in p for p in paragraphs)
+        and any(
+            f"{num(methane['A'])} y {num(methane['B'])} kg CO₂-eq/año" in p
+            and f"{fixed(share, 1)} % de la diferencia climática total B − A" in p
+            for p in paragraphs
+        )
+    )
+
+
+def validate_liquid_loads(tables, paragraphs):
+    from m3_results_content import PROCESSED, SENSITIVITY, num, read
+    from validate_academic_consistency import close
+
+    stages = {"A4": "Aguas verdes", "B2": "Purines"}
+    campaigns = read(PROCESSED / "muestreos_resumen_intrajornada.csv")
+    surveys = campaigns[campaigns.variable.eq("N total") & campaigns.metodo.eq("Kjeldahl")].set_index(
+        ["material", "jornada"])["promedio_jornada"]
+    masses = read(PROCESSED / "masa_total_escenario_etapa.csv").set_index(
+        ["escenario", "etapa"])["masa_total_kg_eq"]
+    nitrogen = read(PROCESSED / "reactive_n_ledger.csv").set_index("stage")["n_total_in_kg"]
+    sensitivity = read(SENSITIVITY / "sensibilidad_n_contraste_liquidos.csv")
+    if len(sensitivity) != 6:
+        return False
+
+    word_rows = {
+        label: [tuple(cell.text for cell in row.cells) for row in tables[label].rows[1:]]
+        for label in ("Tabla 1", "Tabla A1", "Tabla 12", "Tabla C1")
+    }
+    loads = {(period, stage): (propagated, extrapolated)
+             for period, stage, propagated, _, extrapolated, _ in word_rows["Tabla 12"]}
+    diagnostic = {(period, stage): (concentration, share)
+                  for period, stage, concentration, _, _, share in word_rows["Tabla C1"]}
+    integrated = {}
+    by_campaign = {}
+    b2_loads = {}
+    for row in sensitivity.to_dict("records"):
+        period, stage = row["Referencia Kjeldahl"], row["Etapa"]
+        code = stage[:2]
+        material = stages[code]
+        values = surveys.loc[material.lower()]
+        mean = values.loc[["M2", "M3"]].mean()
+        concentration = {"M2": values.at["M2"], "M3": values.at["M3"], "Media M2–M3": mean}[period]
+        mass = masses.at[(code[0], int(code[1]))]
+        propagated = nitrogen.at[stage]
+        extrapolated = concentration * mass / 100
+        fraction = extrapolated / propagated
+        displayed_concentration = fixed(concentration, 2, strip_trailing_zeros=False)
+        integrated[material] = fixed(mean, 2, strip_trailing_zeros=False)
+        if period in ("M2", "M3"):
+            by_campaign[(material, period)] = displayed_concentration
+            if code == "B2":
+                b2_loads[period] = extrapolated
+        pair = (period, stage)
+        if not (
+            close(row["Masa teórica (kg/año)"], mass)
+            and close(row["N experimental (% m/m)"], concentration)
+            and close(row["N extrapolado (kg N/año)"], extrapolated)
+            and close(row["N modelado (kg N/año)"], propagated)
+            and close(row["Fracción de la carga modelada"], fraction)
+            and loads.get(pair) == (num(propagated, 3), num(extrapolated, 3))
+            and diagnostic.get(pair) == (displayed_concentration, fixed(100 * fraction, 1))
+        ):
+            return False
+    word_integrated = {material: concentration for material, determination, _, _, concentration in word_rows["Tabla 1"]
+                       if material in stages.values() and determination == "Nitrógeno total"}
+    word_campaigns = {(material, period): concentration
+                      for material, determination, period, concentration, _, _ in word_rows["Tabla A1"]
+                      if material in stages.values() and determination == "Nitrógeno total"}
+    return (
+        len(loads) == len(diagnostic) == 6
+        and word_integrated == integrated
+        and word_campaigns == by_campaign
+        and any(
+            p.startswith("Para B2 se usó la misma masa teórica anual")
+            and f"{num(b2_loads['M2'], 3)} kg N/año en M2 y {num(b2_loads['M3'], 3)} kg N/año en M3" in p
+            for p in paragraphs
+        )
+    )
+
+
 def validate_m3_document(path):
     from m3_document_validation import validate_common
     from m3_results_content import FIGURES, TABLES, num, read
@@ -1793,6 +1902,7 @@ def validate_m3_document(path):
     comparisons = read(TABLES / "tabla_09_comparacion_escenarios.csv")
     paragraphs = [p.text for p in doc.paragraphs if p.style.name == "Normal"]
     labels = [p.text for p in doc.paragraphs if p.style.name == "Rótulo académico"]
+    tables_by_label = dict(zip((label for label in labels if label.startswith("Tabla ")), doc.tables))
     equation = [p for p in doc.paragraphs if p._p.xpath("./m:oMath")]
     checks.update({
         "Tablas con datos, encabezado en negrita, bordes horizontales y un título superior":
@@ -1826,6 +1936,11 @@ def validate_m3_document(path):
             all(official[1] in visible for official in OFFICIAL_STAGE_NAMES.values())
             and all(visible.count(doi) == 1 for doi in (
                 "10.3390/su11195173", "10.2134/jeq2010.0102", "10.15517/6135ky76", "10.1002/jeq2.70186")),
+        "Aportes de N₂O por frontera y aporte neto de CH₄ cotejados con emisiones e impactos":
+            validate_climate_attribution(paragraphs),
+        "N líquido en Tablas 1, A1, 12 y C1 cotejado con medias, masas y transferencias vigentes":
+            {"Tabla 1", "Tabla A1", "Tabla 12", "Tabla C1"}.issubset(tables_by_label)
+            and validate_liquid_loads(tables_by_label, paragraphs),
     })
     return checks
 

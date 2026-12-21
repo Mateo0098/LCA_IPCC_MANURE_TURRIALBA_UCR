@@ -17,8 +17,10 @@ resúmenes intermedios y recibió aprobación supervisora. M3-08B actualiza la
 metodología y prepara su generación controlada con insumos M3. Su revisión
 supervisora fue aprobada. M3-08C actualiza los capítulos autónomos de
 resultados y discusión y de conclusiones y recomendaciones, junto con la
-correspondencia entre objetivos y evidencia. Su revisión supervisora está
-pendiente. El manuscrito integral conserva su versión **PROVISIONAL M1–M2**.
+correspondencia entre objetivos y evidencia. La revisión confirmó las magnitudes
+centrales y los umbrales. M3-08C1 corrige la presentación de los aportes
+climáticos y los contrastes de N. La corrección queda pendiente de revisión
+supervisora. El manuscrito integral conserva su versión **PROVISIONAL M1–M2**.
 La consulta al CIA sobre la comparabilidad analítica de M1 y la verificación
 Python–SimaPro con M3 siguen pendientes.
 
@@ -72,7 +74,7 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-Someter M3-08C a revisión supervisora. M3-08D depende de esta revisión para
+Someter M3-08C1 a revisión supervisora. M3-08D depende de esta revisión para
 ensamblar y validar el documento integral con los capítulos M3 aprobados.
 
 ## Dependencias y bloqueos

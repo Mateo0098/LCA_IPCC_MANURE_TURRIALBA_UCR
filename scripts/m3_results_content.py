@@ -41,8 +41,9 @@ def table(doc, introduction, caption, columns, rows, *, compact=False):
     weights = {
         "Etapa del sistema": 3.05, "Campaña": 1.1, "Campañas": 1.35, "Material": 1.55,
         "Determinación": 1.5, "Categoría": 2.0, "Unidad": 1.55, "Unidad anual": 1.55,
-        "A": 1.0, "B": 1.0, "B − A": 1.05, "Reducción (%)": 1.1, "Exclusiones": 1.05,
+        "A": 1.0, "B": 1.0, "B − A": 1.05, "Reducción (%)": 1.1, "Exclusiones": 1.40,
         "Referencia": 1.35, "N Kjeldahl": 1.1, "N modelado": 1.1, "TAN": 1.0, "Carga (%)": 1.0,
+        "N extrapolado": 1.85,
     }
     add_dataframe_table(doc, caption, pd.DataFrame(rows, columns=columns), column_weights=weights)
     if compact or len(rows) <= 4:
@@ -73,7 +74,7 @@ def characterization(doc):
         "Las diferencias de proporción no cuantifican por sí solas pérdidas de materia orgánica."
     )
     doc.add_paragraph(
-        "La unidad experimental dentro de cada campaña fue la muestra compuesta. Las réplicas "
+        "La unidad de caracterización dentro de cada campaña fue la muestra compuesta. Las réplicas "
         "analíticas se usaron para obtener su promedio. En M1 las muestras de gravimetría de cada "
         "sólido y las remitidas a análisis elemental eran conjuntos físicos independientes. En M2 y "
         "M3 los laboratorios compartieron la identidad física de las muestras del sólido "
@@ -90,9 +91,9 @@ def characterization(doc):
         f"Los {first('LASA')} determinaron el nitrógeno (N) del estiércol fresco por Kjeldahl en "
         f"base húmeda. El {first('CIA')} usó Dumas para el precompostado acondicionado a 80 °C "
         "durante 48 h. El carbono y la relación C/N describen esa base analítica. La conversión "
-        "del N del precompostado a base húmeda utiliza la materia seca obtenida independientemente "
-        "a 105 °C durante 16 h. El secado del laboratorio que determinó N no se usó para "
-        "reconstruir humedad, y la conversión conserva su carácter de estimación."
+        "del N del precompostado a base húmeda usa la materia seca determinada de forma "
+        "independiente en Bioenergía según el protocolo de 105 °C y 16 h. Ese tiempo corresponde "
+        "al protocolo. En M3 la hora exacta de retiro del horno quedó sin registro."
     )
     samples = read(TABLES / "tabla_02_caracterizacion_muestras.csv")
     rows = []
@@ -112,7 +113,7 @@ def characterization(doc):
     doc.add_paragraph(
         "Nota. Composición en porcentaje másico, salvo la relación C/N, que es adimensional. "
         "La dispersión corresponde a la desviación estándar entre promedios de campaña. "
-        "El N líquido se muestra a la resolución de reporte."
+        "El N líquido se muestra con los dos decimales de reporte del CIA."
     )
     doc.add_paragraph(
         "Para el N total líquido se integraron las jornadas M2 y M3 por Kjeldahl en base húmeda. "
@@ -208,7 +209,7 @@ def inventory(doc, ledger):
         "(CH₄), N₂O directo e indirecto, amoníaco (NH₃), óxidos de nitrógeno (NOₓ, como "
         "NO₂) y nitrato (NO₃⁻), además de los gases fósiles de la operación."
     )
-    return bench
+    return bench, a2_n
 
 
 def impacts(doc):
@@ -261,7 +262,15 @@ def impacts(doc):
     climate = contributions[contributions.categoria_impacto.eq("Cambio climático")]
     by_gas = climate.groupby(["sustancia", "escenario"])["resultado_equivalente"].sum()
     methane = by_gas["CH4"]
-    n2o = by_gas["N2O"]
+    n2o = climate.loc[climate.sustancia.eq("N2O")].set_index(["escenario", "etapa"])["resultado_equivalente"]
+    a_before = n2o.loc["A", [1, 2, 3]].sum()
+    a_application = n2o.at[("A", 4)]
+    b_before = n2o.at[("B", 1)]
+    b_application = n2o.at[("B", 2)]
+    climate_gap = comparison.loc[
+        comparison.categoria_impacto.eq("Cambio climático"), "diferencia_absoluta_B_menos_A"
+    ].item()
+    methane_share = 100 * (methane["B"] - methane["A"]) / climate_gap
     operational = read(PROCESSED / "acv_impacto_total_por_escenario.csv").iloc[0]
     periods = read(SENSITIVITY / "sensibilidad_n_por_etapa.csv")
     solids = periods[periods.Caso.eq("Central")].set_index("stage")["vs_for_ch4_kg_per_year"]
@@ -269,11 +278,19 @@ def impacts(doc):
     b1_sv = solids[solids.index.str.startswith("B1:")].item()
     doc.add_paragraph(
         f"El almacenamiento dominó el impacto climático de las dos rutas. El sustrato metanogénico "
-        f"modelado fue {num(a3_sv)} kg SV/año en A3 y {num(b1_sv)} kg SV/año en B1. El manejo "
-        f"generó aportes de CH₄ de {num(methane['A'])} y {num(methane['B'])} kg CO₂-eq/año "
-        f"en A y B, respectivamente. El N₂O de manejo aportó {num(n2o['A'])} y {num(n2o['B'])} "
-        "kg CO₂-eq/año. En la ruta sólida las emisiones directas de N₂O son relevantes, "
-        "mientras que en la ruta B las emisiones indirectas de N₂O superaron a las directas."
+        f"modelado fue {num(a3_sv)} kg SV/año en A3 y {num(b1_sv)} kg SV/año en B1. En todas "
+        f"las etapas, el CH₄ del estiércol aportó {num(methane['A'])} y {num(methane['B'])} "
+        "kg CO₂-eq/año en A y B, respectivamente. El mayor aporte neto de CH₄ del estiércol "
+        f"en B, dominado por B1, explicó el {fixed(methane_share, 1)} % de la diferencia climática total B − A."
+    )
+    doc.add_paragraph(
+        "El N₂O directo e indirecto asociado al estiércol se atribuyó al manejo previo "
+        "(A1, A2, A3 y B1) y a la aplicación al suelo (A4 y B2). Los aportes fueron "
+        f"{num(a_before)} y {num(a_application)} kg CO₂-eq/año "
+        f"en A, y {num(b_before)} y {num(b_application)} kg CO₂-eq/año en B, respectivamente. "
+        "En A predominó A1 por las emisiones directas e indirectas del precomposteo. En B "
+        "predominó B2, donde las emisiones directas e indirectas se asocian a la carga aplicada. "
+        "El N₂O del diésel se contabilizó con los recursos operativos."
     )
     doc.add_paragraph(
         f"Por escenario, los recursos operativos aportaron {num(operational.clima_recursos_operativos_kg_co2eq)} "
@@ -302,7 +319,7 @@ def impacts(doc):
     )
 
 
-def climate_sensitivity(doc, benchmark):
+def climate_sensitivity(doc, benchmark, a2_experimental_n, a2_propagated_n):
     doc.add_heading("4. Sensibilidad climática y contraste del lombricompostaje", level=2)
     doc.add_paragraph(
         f"El {first('MCF')} de 38 % en A3 y B1 usa la referencia mensual del "
@@ -360,12 +377,21 @@ def climate_sensitivity(doc, benchmark):
           ("Indicador y unidad", "Estimación en A2", "Experimento"),
           [(label, num(r.valor_ipcc, 3), num(r.valor_experimental, 4))
            for label, r in zip(labels, benchmark.itertuples(index=False), strict=True)])
+    n2o_adopted = benchmark.loc[benchmark.indicador.eq("N2O directo por materia seca de entrada"),
+                                "valor_experimental"].item()
+    n2o_ratio = benchmark.loc[benchmark.indicador.eq("N2O-N directo por N inicial"), "valor_ipcc"].item()
+    ef3 = read(PROCESSED / "reactive_n_ledger_parameters.csv").set_index("parameter").at["a2_ef3", "value"]
     doc.add_paragraph(
-        "El valor de N₂O de Jjagwe et al. se adoptó en el orden de decenas de mg/kg MS, "
-        "consistente con los resultados, la figura de emisiones y el potencial de calentamiento "
-        "publicado. El resumen consigna una unidad incompatible con ese orden de magnitud. "
-        "El cociente de N₂O-N usa el N experimental de entrada de A2 estimado a partir de "
-        "Dumas y materia seca. En Uganda, el N Kjeldahl inicial fue 1,44 % en MS. "
+        "La sección 3.3 de Jjagwe et al. informa aproximadamente 40 mg N₂O/kg MS. "
+        f"Ante la discrepancia de unidades en el resumen, se adoptaron {num(n2o_adopted)} mg N₂O/kg MS "
+        "para el contraste, según el criterio descrito en la metodología."
+    )
+    doc.add_paragraph(
+        f"El cociente de contraste de A2 ({num(n2o_ratio, 3)} kg N₂O-N/kg N) divide el N₂O-N "
+        f"directo modelado por {num(a2_experimental_n, 3)} kg N/año, estimados con Dumas, "
+        "materia seca y la masa inferida. En el inventario, el factor de emisión "
+        f"EF₃ de {num(ef3)} kg N₂O-N/kg N se aplica a los {num(a2_propagated_n, 3)} kg N/año "
+        "propagados desde A1. En Uganda el N Kjeldahl inicial fue 1,44 % en MS. "
         "Las diferencias de sustrato, condiciones y diseño limitan la transferibilidad. La "
         "falta de detección de NH₃ y la especiación incompleta del N atmosférico impiden "
         "construir un contraste equivalente de eutrofización."
@@ -403,10 +429,20 @@ def nitrogen_sensitivity(doc, liquid, sensitivity, thresholds):
         "una prueba del supuesto de generación, sin estimar su frecuencia real."
     )
     doc.add_heading("5.1 Cargas líquidas y diagnóstico condicionado", level=3)
+    b2 = liquid[liquid.Etapa.str.startswith("B2:")].set_index("Referencia Kjeldahl")
     doc.add_paragraph(
-        "El N Kjeldahl medido en base húmeda se multiplicó por la masa anual teórica de "
-        "la mezcla de cada escenario. La extrapolación carece de medición emparejada de "
-        "descargas. Mantener el TAN de la transferencia original al reemplazar solamente "
+        "Los porcentajes Kjeldahl de la Tabla C1 pueden coincidir a la resolución del informe del CIA. "
+        "La carga se obtuvo al multiplicar la media de los valores electrónicos en base húmeda "
+        "por la masa teórica anual de la mezcla y dividir por 100, antes de redondear. La carga "
+        "porcentual es 100 veces el cociente entre el N extrapolado y el propagado. Los decimales "
+        "adicionales de las medias en la metodología permiten reproducir el cálculo. Cada "
+        "determinación individual conserva la precisión de reporte del CIA."
+    )
+    doc.add_paragraph(
+        f"Para B2 se usó la misma masa teórica anual de {num(b2.at['M2', 'Masa teórica (kg/año)'], 5)} "
+        f"kg de mezcla. La carga extrapolada fue de {num(b2.at['M2', 'N extrapolado (kg N/año)'], 3)} "
+        f"kg N/año en M2 y {num(b2.at['M3', 'N extrapolado (kg N/año)'], 3)} kg N/año en M3. "
+        "Las descargas anuales quedaron sin medición. Mantener el TAN de la transferencia original al reemplazar solamente "
         "el N total produciría un TAN superior al N total en todos los contrastes del estudio, "
         "una relación físicamente incompatible. El diagnóstico escala N total y TAN en A4 y "
         "B2 por un mismo factor en cada etapa y conserva su razón modelada. Las salidas de "
@@ -416,7 +452,7 @@ def nitrogen_sensitivity(doc, liquid, sensitivity, thresholds):
           "las extrapoladas para la aplicación. El contraste de N y TAN y los cruces se "
           "desglosan en el Apéndice C.",
           "Tabla 12. Cargas de N y TAN líquidas propagadas y extrapoladas (kg N/año).",
-          ("Campaña", "Etapa del sistema", "N propagado", "TAN propagado", "N extrapolado",
+          ("Caso", "Etapa del sistema", "N propagado", "TAN propagado", "N extrapolado",
            "Diferencia de N"),
           [(r["Referencia Kjeldahl"], r["Etapa"], *(num(r[k], 3) for k in (
               "N modelado (kg N/año)", "TAN modelado (kg N/año)", "N extrapolado (kg N/año)",
@@ -499,8 +535,11 @@ def appendices(doc, ledger, liquid, thresholds):
            "Compuestas / réplicas", "Exclusiones"), rows)
     doc.add_paragraph(
         "Nota. La dispersión corresponde a la desviación estándar entre muestras compuestas. "
-        "Se muestra cuando está disponible y se resuelve a la precisión de presentación. "
-        "En N líquido se conserva la resolución de reporte."
+        "El N líquido se presenta con los dos decimales de reporte del CIA. En las determinaciones "
+        "externas con cero réplicas individuales registradas se dispuso de un resultado por muestra "
+        "compuesta. Ese cero describe el desglose disponible y deja indeterminado el número de "
+        "réplicas que pudo realizar el laboratorio. Las exclusiones de incineraciones "
+        "se registran en su propia columna."
     )
     doc.add_heading("Apéndice B. Emisiones y rutas del nitrógeno", level=2)
     emissions = read(TABLES / "tabla_06_emisiones_por_etapa.csv")
@@ -536,6 +575,11 @@ def appendices(doc, ledger, liquid, thresholds):
           [(r["Referencia Kjeldahl"], r["Etapa"], fixed(r["N experimental (% m/m)"], 2),
             num(r["N modelado (% m/m)"], 3), num(r["TAN condicionado (kg N/año)"], 3),
             fixed(100 * r["Fracción de la carga modelada"], 1)) for r in liquid.to_dict("records")])
+    doc.add_paragraph(
+        "Nota. Los porcentajes Kjeldahl pueden coincidir al redondear a dos decimales. "
+        "La carga extrapolada es la media Kjeldahl sin redondear multiplicada por la masa "
+        "teórica de mezcla y dividida por 100. Carga (%) es 100 × (N extrapolado / N propagado)."
+    )
     table(doc, "La Tabla C2 cuantifica los cruces de la Figura 2. Cada cruce corresponde "
           "a la carga de A4 indicada y conserva la relación TAN/N de B2.",
           "Tabla C2. Cargas críticas para la igualdad de impactos en B2.",
@@ -575,9 +619,10 @@ def build_results(destination):
     comparisons = read(SENSITIVITY / "sensibilidad_n_comparacion.csv")
     thresholds = read(SENSITIVITY / "sensibilidad_n_umbral_aplicacion.csv")
     characterization(doc)
-    benchmark = inventory(doc, ledger)
+    benchmark, a2_experimental_n = inventory(doc, ledger)
     impacts(doc)
-    climate_sensitivity(doc, benchmark)
+    a2_propagated_n = ledger.loc[ledger.stage.str.startswith("A2:"), "n_total_in_kg"].item()
+    climate_sensitivity(doc, benchmark, a2_experimental_n, a2_propagated_n)
     nitrogen_sensitivity(doc, liquid, comparisons, thresholds)
     bibliography(doc, ("IPCC2019", "Jjagwe2019", "Pfluke2011", "SanchezBrenes2026", "VanBoxmeer2026"))
     add_acronyms(doc)

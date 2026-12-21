@@ -85,7 +85,10 @@ outputs que describen.
   `python scripts/generate_results_docx.py` y
   `python scripts/generate_conclusions_docx.py` para los capítulos autónomos.
   Los productores verifican cada Word candidato antes de guardarlo y actualizan
-  el manifiesto y el reporte compartidos. El productor de metodología valida
+  el manifiesto y el reporte compartidos. El control de resultados coteja en el
+  Word el desglose climático de N₂O, el aporte neto de CH₄ a la brecha y la
+  conversión de N líquido a cargas a partir de las medias de cálculo.
+  El productor de metodología valida
   además, por regeneración temporal, las tablas que consume y verifica que
   las fotografías se compongan a partir de los originales protegidos.
 
