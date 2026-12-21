@@ -15,8 +15,10 @@ de la eutrofización y recibió aprobación supervisora. M3-08A incorporó la
 corrida definitiva y las sensibilidades aprobadas a las tablas, figuras y
 resúmenes intermedios y recibió aprobación supervisora. M3-08B actualiza la
 metodología y prepara su generación controlada con insumos M3. Su revisión
-supervisora está pendiente. Resultados, conclusiones e integral conservan
-sus versiones **PROVISIONAL M1–M2**.
+supervisora fue aprobada. M3-08C actualiza los capítulos autónomos de
+resultados y discusión y de conclusiones y recomendaciones, junto con la
+correspondencia entre objetivos y evidencia. Su revisión supervisora está
+pendiente. El manuscrito integral conserva su versión **PROVISIONAL M1–M2**.
 La consulta al CIA sobre la comparabilidad analítica de M1 y la verificación
 Python–SimaPro con M3 siguen pendientes.
 
@@ -46,7 +48,7 @@ PROVISIONAL M1–M2 ni anticipan resultados de M3 o de la repetición de SimaPro
 | OBS-13 | Unidad 3B | Cerrada tras revisión supervisora; se conserva el límite de identificación del horno | Catálogo fotográfico, registro primario y generador de figuras integrales |
 | OBS-14 | Unidad 4A | Cerrada tras revisión supervisora | Generador integral, utilidad OMML y reglas de formato Word |
 | OBS-15 | Unidad 4B | Cerrada tras revisión supervisora en la Unidad 6 | Registro bibliográfico, factores IMN y generadores académicos |
-| OBS-16 | Unidades 5A–5B y unidad de incorporación académica | Contraste provisional M1–M2 incorporado y validado técnicamente en metodología, resultados, discusión y conclusiones; revisión supervisora pendiente. La actualización científica definitiva permanece pendiente después de M3 | Generador integral, decisiones metodológicas, ledger de N, salidas auxiliares QA/QC y fuentes experimentales |
+| OBS-16 | Unidades 5A–5B y M3-08B–C | Contraste de N actualizado en los capítulos autónomos M3. Revisión supervisora de la discusión e incorporación al integral pendientes | Capítulos M3, decisiones metodológicas, balance de N, sensibilidades y fuentes experimentales |
 
 ## Integración experimental de M3
 
@@ -70,27 +72,25 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-Someter M3-08B a revisión supervisora. M3-08C actualizará la narrativa de
-resultados, discusión y conclusiones y sus controles de consistencia contra
-los productos M3. M3-08D ensamblará y validará el documento integral con los
-componentes revisados.
+Someter M3-08C a revisión supervisora. M3-08D depende de esta revisión para
+ensamblar y validar el documento integral con los capítulos M3 aprobados.
 
 ## Dependencias y bloqueos
 
 - M3-08C parte de las tablas y figuras M3-08A aprobadas y del capítulo M3-08B revisado. M3-08D requiere además la validación de la narrativa de M3-08C.
-- La discusión completa y las conclusiones finales requieren la nueva corrida y su revisión.
-- La trazabilidad final objetivos–resultados–conclusiones se realizará después de M3 sobre la corrida definitiva.
+- Los capítulos M3 de discusión y conclusiones, y su trazabilidad, deben
+  recibir revisión supervisora antes de incorporarlos al integral.
 - La verificación bibliográfica restante se limita a las fuentes activas aún
   marcadas de forma específica en `docs/REFERENCIAS_TFG.md`; no reabre las
   referencias ya cotejadas ni impide el cierre académico provisional pre-M3.
-- La repetición definitiva de la verificación EF 3.1 requiere primero regenerar
-  y validar el ACV con M3 y después acceder nuevamente a la instalación UCR de SimaPro.
+- La verificación externa EF 3.1 de la corrida M3 depende del acceso a la
+  instalación UCR de SimaPro.
 
 ## Próximos hitos
 
-1. Revisar el capítulo y la generación de M3-08B.
-2. Actualizar resultados, discusión, conclusiones y recomendaciones en M3-08C y ensamblar el integral en M3-08D.
-3. Completar la trazabilidad final entre objetivos, resultados y conclusiones.
+1. Revisar los capítulos autónomos y la comprobación de objetivos de M3-08C.
+2. Ensamblar y validar el documento integral en M3-08D.
+3. Verificar la continuidad de referencias y objetivos tras el ensamblaje.
 4. Completar, antes de la versión definitiva, los pendientes bibliográficos
    específicos conservados en `docs/REFERENCIAS_TFG.md`.
 5. Efectuar después de M3 la revisión editorial e institucional final del

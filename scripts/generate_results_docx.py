@@ -1776,38 +1776,58 @@ def write_ef31_validation(master_hash_before: str, master_hash_after: str) -> No
 
 
 def main() -> None:
-    from acv_experimental_inputs import require_manuscript_inputs
+    from m3_document_validation import generate_chapter
+    from m3_results_content import build_results
 
-    require_manuscript_inputs(PROVISIONAL_LABEL)
-    validate_inputs()
-    master_hash_before = sha256_file(REFERENCE_DOCX)
-    build_document()
-    visible = "\n".join(paragraph.text for paragraph in Document(OUT_DOCX).paragraphs)
-    if PROVISIONAL_LABEL not in visible or "M3" not in visible:
-        raise RuntimeError("Los resultados no quedaron identificados como PROVISIONAL M1–M2 pendientes de M3.")
-    corruptions = find_campaign_unit_corruptions(visible)
-    if corruptions:
-        raise RuntimeError(
-            "Los resultados confunden campañas M2/M3 con unidades físicas: "
-            + ", ".join(corruptions)
-        )
-    master_hash_after = assert_reference_docx_intact(REFERENCE_DOCX, master_hash_before)
-    write_format_report(master_hash_before, master_hash_after)
-    write_readme(master_hash_before, master_hash_after)
-    write_factor_references_report(
-        pd.read_csv(TABLES["tabla_05"], encoding="utf-8-sig"),
-        master_hash_before,
-        master_hash_after,
-    )
-    write_ef31_validation(master_hash_before, master_hash_after)
-    print(f"Documento generado: {OUT_DOCX.relative_to(ROOT)}")
-    print(f"README generado: {README_OUT.relative_to(ROOT)}")
-    print(f"Reporte generado: {VALIDATION_OUT.relative_to(ROOT)}")
-    print(f"Reporte de formato generado: {FORMAT_REPORT_OUT.relative_to(ROOT)}")
-    print(
-        "Reporte de referencias generado: "
-        f"{FACTOR_REFERENCES_REPORT_OUT.relative_to(ROOT)}"
-    )
+    generate_chapter("Resultados y discusión", OUT_DOCX, build_results, validate_m3_document)
+
+
+def validate_m3_document(path):
+    from m3_document_validation import validate_common
+    from m3_results_content import FIGURES, TABLES, num, read
+
+    doc, visible, checks = validate_common(path)
+    tables = table_title_diagnostics(path)
+    figures = figure_title_diagnostics(path)
+    xml = extract_docx_xml(path)
+    comparisons = read(TABLES / "tabla_09_comparacion_escenarios.csv")
+    paragraphs = [p.text for p in doc.paragraphs if p.style.name == "Normal"]
+    labels = [p.text for p in doc.paragraphs if p.style.name == "Rótulo académico"]
+    equation = [p for p in doc.paragraphs if p._p.xpath("./m:oMath")]
+    checks.update({
+        "Tablas con datos, encabezado en negrita, bordes horizontales y un título superior":
+            tables["one_caption_per_table"] and not any(v for k, v in tables.items() if k != "one_caption_per_table")
+            and all(len(table.rows) > 1 for table in doc.tables)
+            and table_headers_bold(xml) and tables_horizontal_only(xml),
+        "Figuras M3 verificadas con títulos únicos sobre las imágenes":
+            figures["captions_above_images"] and figures["images_have_caption"] and not figures["duplicate_captions"]
+            and len(doc.inline_shapes) == len(FIGURES)
+            and {part.blob for part in doc.part.package.image_parts} == {figure.read_bytes() for figure in FIGURES},
+        "Numeración consecutiva y referencias cruzadas en prosa":
+            labels == [*(f"Tabla {index}" for index in range(1, 9)), "Figura 1", "Tabla 9", "Tabla 10",
+                       "Tabla 11", "Tabla 12", "Tabla 13", "Figura 2",
+                       "Tabla A1", "Tabla B1", "Tabla B2", "Tabla B3", "Tabla C1", "Tabla C2"]
+            and all(any(re.search(rf"\b{label}\b", p) for p in paragraphs) for label in labels)
+            and all(any(f"Apéndice {letter}" in p for p in paragraphs) for letter in "ABC"),
+        "Ecuación de reducción porcentual nativa, numerada e introducida en prosa":
+            len(equation) == 1 and equation[0].text.strip() == "(1)"
+            and bool(equation[0]._p.xpath(".//m:f")) and any("ecuación (1)" in p for p in paragraphs),
+        "Resultados anuales, funcionales y reducciones sobre B corresponden a la corrida M3":
+            len(doc.tables) > 6 and all(
+                [cell.text for cell in doc.tables[5].rows[i].cells][2:6] == [
+                    num(r.escenario_A), num(r.escenario_B), num(r.diferencia_absoluta_B_menos_A),
+                    fixed(r.reduccion_porcentual_A_vs_B, 1)]
+                and [cell.text for cell in doc.tables[6].rows[i].cells][2:5] == [
+                    num(r.A_por_kg_estiercol_fresco), num(r.B_por_kg_estiercol_fresco),
+                    num(r.diferencia_B_menos_A_por_kg_estiercol_fresco)]
+                for i, r in enumerate(comparisons.itertuples(index=False), 1)
+            ),
+        "Referencias citadas y nomenclatura de las seis etapas":
+            all(official[1] in visible for official in OFFICIAL_STAGE_NAMES.values())
+            and all(visible.count(doi) == 1 for doi in (
+                "10.3390/su11195173", "10.2134/jeq2010.0102", "10.15517/6135ky76", "10.1002/jeq2.70186")),
+    })
+    return checks
 
 
 if __name__ == "__main__":

@@ -59,12 +59,12 @@ hasta resolverla y nunca se interpreta como fuente del estado vigente.
 | `outputs/tablas_tesis/tabla_14_balance_n_tan.csv` y `outputs/tablas_tesis/tabla_15_recursos_operativos.csv` | Presentación tabular del balance productivo de N y del inventario operativo | `scripts/generate_thesis_tables.py` | Balance de N/TAN o inventario de recursos | Generados desde las salidas del ACV vigente |
 | `outputs/tablas_tesis/tabla_10_procedencia_datos_icv.csv` | Matriz académica por familias sobre procedencia, tratamiento, fuente concreta y uso metodológico de los datos del ICV | `scripts/inventory_data_provenance.py`; `scripts/generate_thesis_tables.py` | Fuentes experimentales, operativas, bibliográficas, factores, convenciones o reglas de clasificación | Generado y validado contra fuentes vigentes |
 | `outputs/tablas_tesis/tabla_11_trazabilidad_metodologica_a1_b2.csv` | Matriz académica por etapa que relaciona fenómeno, ecuación vigente, actividad, factor, procedencia, fuente y uso posterior | `scripts/methodological_traceability.py`; `scripts/generate_thesis_tables.py` | Ecuaciones productivas, fuentes responsables, factores, datos de actividad o arquitectura inventario–caracterización | Generado desde fuentes vigentes; no recalcula el modelo científico |
-| `outputs/documentos_tfg/README_DOCUMENTOS_GENERADOS.md` | Estado de los documentos, tablas y figuras | `scripts/generate_methodology_docx.py` durante M3-08B | Transición de capítulos, figuras o formato | Generado; metodología M3 y estado explícito de los módulos M1–M2 |
-| `outputs/documentos_tfg/reporte_validacion_documentos.md` | Validación del capítulo habilitado para M3 | `scripts/generate_methodology_docx.py` durante M3-08B | Capítulo metodológico, insumos o reglas documentales | Generado con la metodología M3 |
+| `outputs/documentos_tfg/README_DOCUMENTOS_GENERADOS.md` | Estado de los capítulos autónomos y del manuscrito integral | `scripts/m3_document_validation.py` con los productores de los capítulos M3 | Transición de capítulos, figuras o formato | Generado con estado por capítulo |
+| `outputs/documentos_tfg/reporte_validacion_documentos.md` | Validación técnica de los capítulos autónomos M3 | `scripts/m3_document_validation.py` con los productores de los capítulos M3 | Capítulos, insumos o reglas documentales | Generado con controles por capítulo |
 | `outputs/documentos_tfg/reporte_validacion_documento_integral.md` | Validación estructural del TFG integral provisional | `scripts/generate_integral_tfg_docx.py` | Ensamblador, MASTER, referencias, tablas, figuras o estructura integral | Generado |
-| `outputs/documentos_tfg/reporte_formato_master.md` | Perfil aplicado desde el MASTER | `scripts/generate_results_docx.py` | Formato o generadores Word | Generado |
-| `outputs/documentos_tfg/reporte_relacion_apendices.md` | Relación entre prosa y apéndices | `scripts/generate_results_docx.py` | Contenido o estructura de documentos | Generado |
-| `outputs/documentos_tfg/reporte_referencias_factores.md` | Trazabilidad de factores citados | `scripts/generate_results_docx.py` | Factores, referencias o documentos | Generado |
+| `outputs/documentos_tfg/reporte_formato_master.md` | Perfil aplicado desde el MASTER | `scripts/generate_results_docx.py` | Formato o generadores Word | Histórico M1–M2 |
+| `outputs/documentos_tfg/reporte_relacion_apendices.md` | Relación entre prosa y apéndices | `scripts/generate_results_docx.py` | Contenido o estructura de documentos | Histórico M1–M2 |
+| `outputs/documentos_tfg/reporte_referencias_factores.md` | Trazabilidad de factores citados | `scripts/generate_results_docx.py` | Factores, referencias o documentos | Histórico M1–M2 |
 | `outputs/documentos_tfg/reporte_validacion_provisional_m1_m2.md` | Evidencia de la validación académica provisional | Generador histórico recuperable desde Git | Solo corresponde al manuscrito M1–M2 | Histórico; permanece íntegro hasta la actualización académica |
 | `outputs/documentos_tfg/trazabilidad_conclusiones_tfg.md` | Matriz de conclusiones y objetivos | `scripts/generate_conclusions_docx.py` | Conclusiones, objetivos o resultados | Generado |
 | `outputs/qa_qc_simapro_ef31/MANIFIESTO_QA_QC.md` | Estado, exclusiones y huellas de los insumos reproducibles para verificación externa EF 3.1 | `scripts/generate_simapro_ef31_qa.py` | Factores EF 3.1, inventario foreground o impactos canónicos | Generado; independiente de la evidencia histórica presencial |
@@ -80,8 +80,12 @@ outputs que describen.
   las entradas de la promoción. `scripts/validate_acv_outputs.py` valida el
   inventario e impactos de la corrida M3. `scripts/validate_academic_consistency.py`
   comprueba tablas y gráficos M3, referencias de sus manifiestos y vigencia
-  de las sensibilidades. Conserva los controles de conclusiones para la
-  actualización coordinada del manuscrito. El productor de metodología valida
+  de las sensibilidades. La validación de dominancia en las conclusiones usa
+  los impactos vigentes por etapa. Desde la raíz se ejecutan
+  `python scripts/generate_results_docx.py` y
+  `python scripts/generate_conclusions_docx.py` para los capítulos autónomos.
+  Los productores verifican cada Word candidato antes de guardarlo y actualizan
+  el manifiesto y el reporte compartidos. El productor de metodología valida
   además, por regeneración temporal, las tablas que consume y verifica que
   las fotografías se compongan a partir de los originales protegidos.
 

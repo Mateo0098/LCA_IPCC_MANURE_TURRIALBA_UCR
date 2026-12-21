@@ -1,8 +1,6 @@
 from __future__ import annotations
 
-import subprocess
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -31,18 +29,8 @@ class ConclusionSemanticTests(unittest.TestCase):
             raise AssertionError("No se encontró una única conclusión C2.")
         cls.c2 = candidates[0]
         cls.table_path = TABLES / "tabla_07_impactos_por_etapa.csv"
-        if any("PROVISIONAL M1–M2" in paragraph.text for paragraph in document.paragraphs):
-            # El capítulo histórico se valida contra las tablas de su propia corrida.
-            baseline = "f6c47dd7a29ebe5f9931bdf7b1c684aeb519a732"
-            source = cls.table_path.relative_to(ROOT).as_posix()
-            historical_table = subprocess.check_output(
-                ["git", "-c", f"safe.directory={ROOT.as_posix()}", "show", f"{baseline}:{source}"],
-                cwd=ROOT,
-            )
-            directory = tempfile.TemporaryDirectory()
-            cls.addClassCleanup(directory.cleanup)
-            cls.table_path = Path(directory.name) / cls.table_path.name
-            cls.table_path.write_bytes(historical_table)
+        if document.core_properties.version != "M3":
+            raise AssertionError("La prueba debe usar el cap?tulo vigente de M3.")
         cls.dominants = canonical_stage_dominants(cls.table_path)
 
     def test_current_c2_is_semantically_valid(self) -> None:

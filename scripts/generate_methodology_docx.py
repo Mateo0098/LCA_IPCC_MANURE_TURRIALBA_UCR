@@ -323,7 +323,9 @@ def text_width(doc: Document) -> Emu:
     return Emu(section.page_width - section.left_margin - section.right_margin)
 
 
-def add_dataframe_table(doc: Document, caption: str, df: pd.DataFrame) -> None:
+def add_dataframe_table(
+    doc: Document, caption: str, df: pd.DataFrame, *, column_weights: dict[str, float] | None = None
+) -> None:
     if caption:
         add_caption(doc, caption)
     table = doc.add_table(rows=1, cols=len(df.columns))
@@ -336,6 +338,7 @@ def add_dataframe_table(doc: Document, caption: str, df: pd.DataFrame) -> None:
         "Proceso y actividad": 3.0, "Factor, fuente y uso": 4.0,
         "Procedencia y tratamiento": 2.6, "Fuente y uso": 2.8,
     }
+    weights.update(column_weights or {})
     ratios = [weights.get(column, 1.5) for column in df.columns]
     widths = [Emu(text_width(doc) * ratio / sum(ratios)) for ratio in ratios]
     for column, width in zip(table.columns, widths, strict=True):
@@ -1119,33 +1122,9 @@ def validate_document(path: Path, photo_paths: tuple[Path, ...]) -> dict[str, bo
 
 
 def write_document_manifest(checks: dict[str, bool], master_hash: str) -> None:
-    (OUT_DIR / "README_DOCUMENTOS_GENERADOS.md").write_text(
-        "# Documentos académicos generados\n\n"
-        "| Producto | Estado |\n|---|---|\n"
-        "| [Metodología](metodologia_desarrollada_tfg.docx) | Corrida definitiva M3. |\n"
-        "| [Exportación PDF previa](metodologia_desarrollada_tfg.pdf) | Exportación histórica anterior a la actualización M3. |\n"
-        "| [Resultados](resultados_desarrollados_tfg.docx) | PROVISIONAL M1–M2. Actualización pendiente. |\n"
-        "| [Conclusiones](conclusiones_desarrolladas_tfg.docx) | PROVISIONAL M1–M2. Actualización pendiente. |\n"
-        "| [Manuscrito integral](TFG_ACV_Estiercol_INTEGRAL_PROVISIONAL_M1_M2.docx) | PROVISIONAL M1–M2. Ensamblaje M3 pendiente. |\n\n"
-        "Genere el capítulo desde la raíz con `python scripts/generate_methodology_docx.py`. "
-        "El productor comprueba la integración y promoción M3 y la vigencia de tablas, figuras y sensibilidades. "
-        "Los generadores con narrativa M1–M2 están bloqueados frente al inventario M3.\n\n"
-        "El capítulo utiliza las tablas académicas M3, el gráfico de masa equivalente por etapa "
-        "y tres composiciones fotográficas derivadas de la evidencia primaria. Consulte "
-        "el [manifiesto de figuras](../graficos_tesis/README_GRAFICOS.md) y el "
-        "[reporte de validación](reporte_validacion_documentos.md). Los reportes auxiliares "
-        "de formato, referencias, apéndices, conclusiones e integral corresponden a la generación previa.\n",
-        encoding="utf-8",
-    )
-    (OUT_DIR / "reporte_validacion_documentos.md").write_text(
-        "# Validación de la metodología M3\n\n"
-        "- Integración experimental, promoción, tablas, figuras y sensibilidades M3: verificadas.\n"
-        f"- SHA-256 del MASTER antes y después de la generación: `{master_hash}`.\n"
-        + "".join(f"- {check}: {'Sí' if passed else 'No'}.\n" for check, passed in checks.items())
-        + "\nLos productos narrativos M1–M2 y su validación histórica permanecen en "
-        "[reporte_validacion_provisional_m1_m2.md](reporte_validacion_provisional_m1_m2.md).\n",
-        encoding="utf-8",
-    )
+    from m3_document_validation import write_document_manifest as write_manifest
+
+    write_manifest("Metodología", checks, master_hash)
 
 
 def main() -> None:

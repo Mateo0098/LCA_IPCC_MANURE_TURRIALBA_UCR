@@ -13,11 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from master_word_format import apply_master_format, finalize_document_format  # noqa: E402
-from reference_docx_utils import (  # noqa: E402
-    assert_reference_docx_intact,
-    get_reference_docx_path,
-    sha256_file,
-)
 from quantitative_comparison import Comparison, dominant  # noqa: E402
 from scientific_numeric_presentation import fixed, significant  # noqa: E402
 
@@ -514,37 +509,156 @@ def validate_outputs(conclusions: list[dict[str, str]]) -> None:
 
 
 def main() -> None:
-    from acv_experimental_inputs import require_manuscript_inputs
+    from m3_document_validation import generate_chapter
 
-    require_manuscript_inputs(PROVISIONAL_LABEL)
-    reference = get_reference_docx_path(ROOT)
-    if reference != MASTER:
-        raise RuntimeError("La ruta validada del documento maestro no coincide con la esperada.")
-    before_hash = sha256_file(MASTER)
-    objectives = extract_objectives()
+    generate_chapter("Conclusiones y recomendaciones", OUT_DOCX, build_m3_document, validate_m3_document,
+                     companion=(OUT_TRACE, write_m3_trace))
+
+
+def m3_conclusions():
+    from validate_academic_consistency import canonical_stage_dominants
+
     totals = impact_totals()
-    percentage = comparisons(totals)
-    reference_flow, normalized_values = processed_indicators(totals)
-    collected_fraction, remainder_fraction = flow_inventory(reference_flow)
-    stages = stage_totals()
-    validate_stage_sums(stages, totals)
-    conclusions = build_conclusions(
-        totals,
-        normalized_values,
-        percentage,
-        stages,
-        reference_flow,
-        collected_fraction,
-        remainder_fraction,
-    )
-    write_docx(conclusions)
-    after_hash = assert_reference_docx_intact(MASTER, before_hash)
-    write_trace(objectives, conclusions, after_hash)
-    validate_outputs(conclusions)
-    print(f"Documento generado: {OUT_DOCX.relative_to(ROOT)}")
-    print(f"Trazabilidad generada: {OUT_TRACE.relative_to(ROOT)}")
-    print(f"Conclusiones sustantivas: {len(conclusions)}")
-    print(f"Hash del master sin cambios: {after_hash}")
+    comparisons(totals)
+    reference_flow, normalized = processed_indicators(totals)
+    collected, remainder = flow_inventory(reference_flow)
+    validate_stage_sums(stage_totals(), totals)
+    dominant_stages = canonical_stage_dominants()
+    dominance = []
+    for category, marker in (
+        ("Cambio climático", "En calentamiento global"),
+        ("Eutrofización terrestre", "En eutrofización terrestre"),
+        ("Eutrofización marina", "En eutrofización marina"),
+    ):
+        a, a_share = dominant_stages[("A", category)]
+        b, b_share = dominant_stages[("B", category)]
+        dominance.append(f"{marker}, {a} aportó {fixed(a_share, 1)} % del total del Escenario A "
+                         f"y {b} aportó {fixed(b_share, 1)} % del total del Escenario B.")
+    reduction = {name: fixed(100 * (totals[("B", name)] - totals[("A", name)]) /
+                             totals[("B", name)], 1) for name in EXPECTED_CATEGORIES}
+    return [
+        ("C1", "OE1", "Secciones 1 y 2. Caracterización, transformación, flujos y balances.",
+         f"El inventario representó {significant(reference_flow, 5)} kg/año de estiércol fresco "
+         f"manejado. A1: Precomposteo recibió {fixed(100 * collected, 1)} % y transfirió la masa "
+         f"precompostada a A2: Lombricompostaje. Las aguas verdes recibieron {fixed(100 * remainder, 1)} % "
+         "del estiércol y el agua de lavado. El escenario B manejó el estiércol íntegro como "
+         "purines. El inventario cuantificó los recursos operativos y las emisiones y preservó "
+         "la transferencia secuencial de nitrógeno total y nitrógeno amoniacal total. La "
+         "caracterización y las cargas extrapoladas de las muestras establecieron contrastes "
+         "experimentales con las estimaciones del inventario."),
+        ("C2", "OE2", "Sección 3. Impactos por etapa y contribución de sustancias.",
+         "Las cargas ambientales se concentraron en etapas específicas, según el escenario "
+         "y la categoría. " + " ".join(dominance) +
+         " La mayor carga de sólidos volátiles en B1 amplió la diferencia climática. "
+         "Las contribuciones de amoníaco y nitrato explicaron la mayor parte de las diferencias "
+         "terrestre y marina, respectivamente."),
+        ("C3", "OG, OE2", "Sección 3. Totales anuales y comparación por unidad funcional.",
+         f"En el caso central, el escenario A redujo el impacto estimado respecto a B en "
+         f"{reduction['Cambio climático']} % para cambio climático, "
+         f"{reduction['Eutrofización terrestre']} % para eutrofización terrestre y "
+         f"{reduction['Eutrofización marina']} % para eutrofización marina. Por unidad "
+         "funcional, los impactos de A y B fueron, respectivamente, "
+         f"{significant(normalized[('A', 'Cambio climático')], 4)} y "
+         f"{significant(normalized[('B', 'Cambio climático')], 4)} kg CO₂-eq, "
+         f"{significant(normalized[('A', 'Eutrofización terrestre')], 4)} y "
+         f"{significant(normalized[('B', 'Eutrofización terrestre')], 4)} mol N-eq, y "
+         f"{significant(normalized[('A', 'Eutrofización marina')], 4)} y "
+         f"{significant(normalized[('B', 'Eutrofización marina')], 4)} kg N-eq por kg de "
+         "estiércol fresco manejado. La comparación se circunscribe a las etapas, "
+         "categorías y condiciones modeladas para la lechería de Turrialba."),
+        ("C4", "OG, OE2", "Secciones 4 y 5. Sensibilidades condicionadas y alcance de la clasificación.",
+         "La clasificación climática dependió del factor común de conversión de metano del "
+         "almacenamiento. La alternativa de bombeo tuvo un efecto equivalente en ambos escenarios. "
+         "En eutrofización, A conservó el menor impacto ante cambios en el nitrógeno fresco "
+         "común y en el supuesto de generación diaria con balance cerrado. En el diagnóstico "
+         "que perturbó la aplicación, el orden se invirtió en ambas categorías para M3 y la "
+         "media M2–M3. Las diferencias de transferencia de ese diagnóstico quedaron sin destino "
+         "cuantificado. La clasificación central describe las condiciones del inventario y su "
+         "transferencia a otra operación requiere comprobar residencia, descargas y composición.")
+    ]
+
+
+RECOMMENDATIONS = (
+    ("Medir la residencia y el metano en almacenamiento",
+     "Registrar las horas de entrada, agitación, bombeo y vaciado, junto con temperatura y "
+     "volumen residual. Medir flujos de metano durante ciclos completos de aguas verdes y "
+     "purines, incluida la agitación, y determinar la carga de sólidos volátiles. Esto "
+     "permitiría contrastar el factor de conversión de metano que condiciona la comparación."),
+    ("Cerrar el balance de nitrógeno entre almacenamiento y aplicación",
+     "Medir el volumen de descarga y tomar muestras emparejadas al ingreso, al vaciado y "
+     "al aplicar en campo. Determinar nitrógeno total y amoniacal en las mismas muestras "
+     "homogeneizadas. Registrar los rebalses, su volumen, composición y destino cuando sea "
+     "posible, y documentar su incidencia por separado de los ciclos habituales."),
+    ("Cuantificar la variación temporal y las pérdidas en campo",
+     "Repetir el muestreo en ciclos operativos de distintas épocas. Registrar lavado, "
+     "lluvia y operación durante cada ciclo. Priorizar mediciones de volatilización en "
+     "la aplicación y de nitrato en el agua de escorrentía y drenaje. En la ruta sólida, "
+     "pesar el lote antes y después del precomposteo y emparejar las muestras para "
+     "contrastar la transferencia de masa y de nitrógeno."),
+)
+
+# Transcripción de los objetivos de la propuesta para esta correspondencia.
+M3_OBJECTIVES = {
+    "OG": "Desarrollar un Análisis de Ciclo de Vida del manejo del estiércol del ganado de una "
+          "lechería especializada, para estimación del impacto ambiental.",
+    "OE1": "Realizar el inventario para el Análisis de Ciclo de Vida del estiércol bovino manejado "
+           "mediante lombricompostaje y el aplicado como purines directamente en los campos de pastoreo.",
+    "OE2": "Evaluar el impacto ambiental del estiércol bovino manejado mediante lombricompostaje "
+           "y el aplicado como purines directamente en los campos de pastoreo.",
+}
+
+
+def build_m3_document(destination):
+    from m3_document_validation import add_page_numbers
+
+    document = Document()
+    profile = apply_master_format(document, MASTER)
+    add_page_numbers(document)
+    document.core_properties.version = "M3"
+    document.add_heading("Conclusiones y recomendaciones", level=1)
+    document.add_heading("1. Conclusiones", level=2)
+    for _, _, _, text in m3_conclusions():
+        document.add_paragraph(text)
+    recommendations_title = document.add_heading("2. Recomendaciones", level=2)
+    recommendations_title.paragraph_format.page_break_before = True
+    for title, text in RECOMMENDATIONS:
+        document.add_heading(title, level=3)
+        document.add_paragraph(text)
+    finalize_document_format(document, profile)
+    document.save(destination)
+
+
+def write_m3_trace(destination):
+    lines = ["# Correspondencia entre objetivos, resultados y conclusiones de M3", ""]
+    lines.extend(f"- **{key}**. {value}" for key, value in M3_OBJECTIVES.items())
+    lines.extend(("", "| Objetivos | Evidencia en resultados y discusión | Conclusión |",
+                  "|---|---|---|"))
+    lines.extend(f"| {objective} | {source} | {label}. {escape_markdown(text)} |"
+                 for label, objective, source, text in m3_conclusions())
+    destination.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def validate_m3_document(path):
+    from m3_document_validation import validate_common
+    from validate_academic_consistency import validate_c2_semantics
+
+    doc, visible, checks = validate_common(path)
+    paragraphs = [paragraph.text for paragraph in doc.paragraphs]
+    conclusions = [text for _, _, _, text in m3_conclusions()]
+    validate_c2_semantics(conclusions[1])
+    checks.update({
+        "Conclusiones completas y concordantes con resultados vigentes": all(
+            paragraphs.count(text) == 1 for text in conclusions),
+        "Recomendaciones de campo y de investigación": all(
+            paragraphs.count(text) == 1 for _, text in RECOMMENDATIONS),
+        "La unidad funcional distingue el flujo manejado y las unidades de impacto":
+            "kg de estiércol fresco manejado" in visible
+            and all(unit in conclusions[2] for unit in ("kg CO₂-eq", "mol N-eq", "kg N-eq"))
+            and not re.search(r"kg PO[4₄]-eq|tal y como fue recolectado", visible),
+        "Capítulo de texto sin tablas, ecuaciones ni figuras": not (
+            doc.tables or doc.inline_shapes or doc.element.body.xpath(".//m:oMath")),
+    })
+    return checks
 
 
 if __name__ == "__main__":
