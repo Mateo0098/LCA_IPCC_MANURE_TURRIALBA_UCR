@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import generate_acv_sensitivity as sensitivity  # noqa: E402
 import generate_integral_tfg_docx as integral  # noqa: E402
+import validate_academic_consistency as academic_validation  # noqa: E402
 
 
 def _sha256(path: Path) -> str:
@@ -130,12 +131,13 @@ class AcvSensitivityFreshnessTests(unittest.TestCase):
     def test_integral_input_validation_invokes_freshness_guard(self) -> None:
         message = "freshness guard invoked"
         with patch.object(
-            integral.acv_sensitivity_source,
+            academic_validation,
             "validate_sensitivity_freshness",
             side_effect=RuntimeError(message),
-        ):
+        ) as guard:
             with self.assertRaisesRegex(RuntimeError, message):
                 integral.validate_inputs()
+        guard.assert_called_once_with()
 
 
 if __name__ == "__main__":

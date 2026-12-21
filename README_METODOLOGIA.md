@@ -491,8 +491,9 @@ saltos de línea de Windows y Linux al calcular las huellas. Antes de construir 
 `scripts/generate_integral_tfg_docx.py` verifica las huellas, la completitud de
 casos, escenarios, etapas y categorías, y contrasta sin redondeo los dos casos
 de referencia MCF/B₀ con las tres categorías EF 3.1 canónicas. La metodología M3 verifica la vigencia de los dos bloques de sensibilidad y
-documenta el procedimiento. La interpretación de resultados y el ensamblaje
-integral se actualizan en las siguientes unidades. Se utiliza una
+documenta el procedimiento. El manuscrito integral M3 reúne la metodología,
+la interpretación y las conclusiones de los productores de los capítulos
+aprobados. Se utiliza una
 tolerancia relativa de `1e-11` y absoluta de `1e-12`, limitada al ruido de punto
 flotante. Si la sensibilidad está incompleta, alterada u obsoleta, la generación
 se detiene y debe ejecutarse nuevamente:

@@ -673,12 +673,15 @@ def effective_factors() -> pd.DataFrame:
     )
 
 
+REFERENCE_KEYS = {
+    "AndreasiBassi2023", "ConejoMoralesWingChing2020", "EMEPEEA2023", "IMN2026",
+    "IPCC2019", "Jjagwe2019", "Komakech2016", "Leitner2020", "Moller2004",
+    "SanchezBrenes2026", "VanderZaag2013", "VanderZaag2018", "VargasSarmiento2023",
+}
+
+
 def add_methodology_references(doc: Document) -> None:
-    keys = {
-        "AndreasiBassi2023", "ConejoMoralesWingChing2020", "EMEPEEA2023", "IMN2026",
-        "IPCC2019", "Jjagwe2019", "Komakech2016", "Leitner2020", "Moller2004",
-        "SanchezBrenes2026", "VanderZaag2013", "VanderZaag2018", "VargasSarmiento2023",
-    }
+    keys = REFERENCE_KEYS
     references = ROOT / "docs" / "REFERENCIAS_TFG.md"
     entries = {}
     for line in references.read_text(encoding="utf-8").splitlines():
@@ -706,12 +709,27 @@ def build_document(photo_paths: tuple[Path, ...], destination: Path) -> None:
     field.set(qn("w:instr"), "PAGE")
     footer._p.append(field)
     footer.style.font.name = profile.font_name
-    context = methodology_context()
-
     doc.add_paragraph(
         "Metodología desarrollada del Análisis de Ciclo de Vida", style="Title"
     )
+    add_methodology_body(doc, photo_paths)
+    doc.add_heading("23. Referencias metodológicas", level=2)
+    add_methodology_references(doc)
+    add_methodology_appendices(doc)
 
+    body_text = "\n".join(paragraph.text for paragraph in doc.paragraphs)
+    first_section = doc.paragraphs[1]
+    heading = doc.add_heading("Lista de siglas y abreviaturas", level=2)
+    first_section._p.addprevious(heading._p)
+    for entry in used_acronyms(body_text):
+        paragraph = doc.add_paragraph(f"{entry.code} — {entry.list_definition}")
+        first_section._p.addprevious(paragraph._p)
+    finalize_document_format(doc, profile)
+    doc.save(destination)
+
+
+def add_methodology_body(doc, photo_paths):
+    context = methodology_context()
     doc.add_heading("1. Enfoque metodológico general del ACV", level=2)
     add_paragraphs(doc, [
         "El estudio se desarrolló como un análisis de ciclo de vida (ACV) aplicado al manejo del estiércol bovino en una lechería especializada de Turrialba, Costa Rica. El procedimiento metodológico comprendió la definición de meta y alcance, la construcción del Inventario de Ciclo de Vida, la estimación de emisiones por etapa y la conversión de dichas emisiones a indicadores de impacto ambiental.",
@@ -1001,9 +1019,7 @@ def build_document(photo_paths: tuple[Path, ...], destination: Path) -> None:
         "La aplicación de factores de manejo refleja categorías aproximadas y la transferibilidad de los factores es especialmente relevante para el MCF mensual y para las pérdidas de N en A2. La transformación de masa en A1 se apoya en un supuesto de conservación de cenizas y no identifica las causas de pérdida de masa húmeda. La representatividad temporal y las limitaciones de replicación y trazabilidad térmica acotan las inferencias de las mediciones.",
     ])
 
-    doc.add_heading("23. Referencias metodológicas", level=2)
-    add_methodology_references(doc)
-
+def add_methodology_appendices(doc):
     doc.add_heading("Apéndices internos de metodología", level=1)
     add_paragraphs(doc, ["Los apéndices internos reúnen material técnico de apoyo. La Tabla 7 presenta parámetros completos del modelo ACV, la Tabla 8 presenta factores de emisión y caracterización, la Tabla 9 presenta el diccionario de variables metodológicas, la Tabla 10 conserva la trazabilidad detallada de procedencia y la Tabla 11 desarrolla la trazabilidad metodológica por etapa."])
 
@@ -1027,16 +1043,6 @@ def build_document(photo_paths: tuple[Path, ...], destination: Path) -> None:
     doc.add_heading("Apéndice interno E. Matriz detallada de trazabilidad metodológica por etapa A1–B2", level=2)
     add_paragraphs(doc, ["La Tabla 11 vincula cada etapa y su dato de actividad con el factor aplicado, la fuente y el uso posterior. Las ecuaciones se desarrollan en el cuerpo del capítulo. Las filas de caracterización se mantienen separadas de las filas que generan emisiones o consumos."])
     add_dataframe_table(doc, "Tabla 11. Matriz detallada de trazabilidad metodológica por etapa A1–B2.", format_df(methodological_detail()))
-
-    body_text = "\n".join(paragraph.text for paragraph in doc.paragraphs)
-    first_section = doc.paragraphs[1]
-    heading = doc.add_heading("Lista de siglas y abreviaturas", level=2)
-    first_section._p.addprevious(heading._p)
-    for entry in used_acronyms(body_text):
-        paragraph = doc.add_paragraph(f"{entry.code} — {entry.list_definition}")
-        first_section._p.addprevious(paragraph._p)
-    finalize_document_format(doc, profile)
-    doc.save(destination)
 
 
 def validate_physical_temporal_text(text: str) -> None:

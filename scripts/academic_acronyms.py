@@ -113,6 +113,11 @@ IGNORED_ACRONYM_CANDIDATES: dict[str, str] = {
     "PR": "denominación de serie de una balanza analítica",
     "VAIA": "marca del equipo",
     "VS": "símbolo de variable en una ecuación",
+    **{code: "identificador primario de incineración" for code in ("BI31", "BI32")},
+    **{code: "identificador de objetivo" for code in ("OG", "OE1", "OE2")},
+    **{code: "identificador de conclusión" for code in ("C1", "C2", "C3", "C4")},
+    **{code: "símbolo definido junto a una ecuación" for code in ("FEIMN", "HN", "MD", "MR", "MU")},
+    "DOI": "identificador bibliográfico",
 }
 
 _CANDIDATE_PATTERN = re.compile(

@@ -17,6 +17,8 @@ from reference_docx_utils import assert_reference_docx_intact, get_reference_doc
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "outputs" / "documentos_tfg"
+INTEGRAL_FILENAME = "TFG_ACV_Estiercol_INTEGRAL_M3.docx"
+INTEGRAL_VALIDATION = "reporte_validacion_documento_integral.md"
 CHAPTERS = {
     "Metodología": ("metodologia_desarrollada_tfg.docx", "generate_methodology_docx.py"),
     "Resultados y discusión": ("resultados_desarrollados_tfg.docx", "generate_results_docx.py"),
@@ -77,25 +79,38 @@ def write_document_manifest(chapter, checks, master_hash):
         "manuscrito provisional. La comprobación agregada de M3 en SimaPro continúa pendiente.\n",
         encoding="utf-8",
     )
+    write_document_index(sections)
+
+
+def write_document_index(sections=None):
+    if sections is None:
+        report = OUT_DIR / "reporte_validacion_documentos.md"
+        sections = re.findall(r"(?m)^## ([^\n]+)$", report.read_text(encoding="utf-8"))
     rows = []
     for name, (filename, _) in CHAPTERS.items():
         state = "Corrida definitiva M3." if name in sections else "Validación de este capítulo pendiente."
         rows.append(f"| [{name}]({filename}) | {state} |\n")
     commands = "".join(f"- `python scripts/{script}`\n" for _, script in CHAPTERS.values())
+    integral_ready = all((OUT_DIR / name).is_file() for name in (INTEGRAL_FILENAME, INTEGRAL_VALIDATION))
+    integral_row = (
+        f"| [Manuscrito integral]({INTEGRAL_FILENAME}) | M3 en revisión académica. "
+        f"[Validación estructural]({INTEGRAL_VALIDATION}). |\n"
+        if integral_ready else "| Manuscrito integral M3 | Ensamblaje local pendiente. |\n"
+    )
     (OUT_DIR / "README_DOCUMENTOS_GENERADOS.md").write_text(
         "# Documentos académicos generados\n\n| Producto | Estado |\n|---|---|\n"
         + "".join(rows)
         + "| [Exportación PDF previa de metodología](metodologia_desarrollada_tfg.pdf) | "
         "Exportación histórica anterior a M3. |\n"
-        "| [Manuscrito integral](TFG_ACV_Estiercol_INTEGRAL_PROVISIONAL_M1_M2.docx) | "
-        "Provisional M1–M2. Ensamblaje de M3 pendiente. |\n\n"
+        + integral_row + "\n"
         "Comandos de generación desde la raíz del repositorio.\n\n"
         + commands
+        + "- `python scripts/generate_integral_tfg_docx.py`\n"
         + "\nLos productores comprueban la integración, promoción y vigencia académica de M3. "
         "Consulte el [reporte de validación](reporte_validacion_documentos.md), la "
         "[correspondencia con los objetivos](trazabilidad_conclusiones_tfg.md) y el "
         "[manifiesto de figuras](../graficos_tesis/README_GRAFICOS.md). "
-        "Los reportes auxiliares de formato, referencias, apéndices e integral documentan "
+        "Los reportes auxiliares históricos de formato, referencias y apéndices documentan "
         "la generación histórica.\n",
         encoding="utf-8",
     )

@@ -47,12 +47,6 @@ class IntegralAcademicCorrectionsTests(unittest.TestCase):
         self.assertIn("39,43 mg N₂O/kg", paragraph)
         self.assertIn("sin tratarla como una validación del modelo", paragraph)
 
-    def test_svg_hash_salt_is_stable(self) -> None:
-        self.assertEqual(
-            integral.SVG_HASHSALT,
-            "lca-ipcc-manure-turrialba-ucr",
-        )
-
     def test_page_numbering_is_continuous_and_hidden_on_cover(self) -> None:
         document = Document()
         document.add_section(WD_SECTION.NEW_PAGE)
@@ -60,7 +54,7 @@ class IntegralAcademicCorrectionsTests(unittest.TestCase):
 
         self.assertTrue(document.sections[0].different_first_page_header_footer)
         self.assertIn(
-            integral.PROVISIONAL_LABEL,
+            integral.VERSION_LABEL,
             "\n".join(
                 paragraph.text
                 for paragraph in document.sections[0].first_page_header.paragraphs
@@ -114,56 +108,10 @@ class IntegralAcademicCorrectionsTests(unittest.TestCase):
         )
         self.assertEqual(marker.text, "__LISTA_SIGLAS__")
 
-    def test_nitrogen_contrast_table_supports_positive_negative_and_zero(self) -> None:
-        context = {
-            "A1": {"reference": 8.0, "model": 10.0, "difference": 2.0, "relative": 25.0},
-            "A3": {"reference": 0.012, "model": 0.010, "difference": -0.002, "relative": -16.666},
-            "B1": {"reference": 0.02, "model": 0.02, "difference": 0.0, "relative": 0.0},
-        }
-        table = integral.nitrogen_contrast_table(context)
-
-        self.assertEqual(table.iloc[0]["Diferencia absoluta (modelo − referencia)"], "+2,0 kg N/año")
-        self.assertEqual(table.iloc[1]["Diferencia absoluta (modelo − referencia)"], "−0,0020 puntos porcentuales")
-        self.assertEqual(table.iloc[2]["Diferencia absoluta (modelo − referencia)"], "0,0000 puntos porcentuales")
-        self.assertEqual(table.iloc[0]["Diferencia relativa"], "+25,0 %")
-        self.assertEqual(table.iloc[1]["Diferencia relativa"], "−16,7 %")
-        self.assertEqual(table.iloc[2]["Diferencia relativa"], "0,0 %")
-
-    def test_nitrogen_narrative_tracks_positive_negative_and_zero(self) -> None:
-        context = {
-            "A1": {"reference": 8.0, "model": 10.0, "difference": 2.0, "relative": 25.0},
-            "A3": {"reference": 0.012, "model": 0.010, "difference": -0.002, "relative": -16.666},
-            "B1": {"reference": 0.02, "model": 0.02, "difference": 0.0, "relative": 0.0},
-        }
-        results = "\n".join(integral.nitrogen_results_paragraphs(context))
-        discussion = "\n".join(integral.nitrogen_discussion_paragraphs(context))
-        conclusion = integral.nitrogen_conclusion_text(context)
-
-        self.assertIn("conservó más N residual", results)
-        self.assertIn("concentración modelada fue menor", results)
-        self.assertIn("no se distinguió de la medición M2", results)
-        self.assertIn("superó a la referencia derivada", discussion)
-        self.assertIn("16,7 % menor", discussion)
-        self.assertIn("no mostró una diferencia visible", discussion)
-        self.assertIn(
-            "superó la referencia en A1, fue inferior a la referencia en aguas verdes y no mostró diferencia visible respecto de la referencia en purines",
-            conclusion,
-        )
-
-    def test_rounded_zero_has_no_false_positive_or_negative_sign(self) -> None:
+    def test_renumbering_does_not_replace_new_labels_twice(self) -> None:
         self.assertEqual(
-            integral.nitrogen_direction_wording(
-                0.004,
-                2,
-                positive="positivo",
-                negative="negativo",
-                zero="cero",
-            ),
-            "cero",
-        )
-        self.assertEqual(
-            integral.format_spanish_number(-0.004, 2, explicit_sign=True),
-            "0,00",
+            integral.renumber("Tabla 1, Tabla 7 y Tabla 12", integral.RESULTS_LABELS),
+            "Tabla 7, Tabla 13 y Tabla 18",
         )
 
 

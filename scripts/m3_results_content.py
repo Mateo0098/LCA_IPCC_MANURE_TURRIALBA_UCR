@@ -21,6 +21,7 @@ FIGURES = (
     SENSITIVITY / "figura_sensibilidad_climatica.png",
     SENSITIVITY / "figura_umbral_eutrofizacion.png",
 )
+REFERENCE_KEYS = ("IPCC2019", "Jjagwe2019", "Pfluke2011", "SanchezBrenes2026", "VanBoxmeer2026")
 
 
 def read(path):
@@ -44,6 +45,7 @@ def table(doc, introduction, caption, columns, rows, *, compact=False):
         "A": 1.0, "B": 1.0, "B − A": 1.05, "Reducción (%)": 1.1, "Exclusiones": 1.40,
         "Referencia": 1.35, "N Kjeldahl": 1.1, "N modelado": 1.1, "TAN": 1.0, "Carga (%)": 1.0,
         "N extrapolado": 1.85,
+        "Evidencia": 3.4,
     }
     add_dataframe_table(doc, caption, pd.DataFrame(rows, columns=columns), column_weights=weights)
     if compact or len(rows) <= 4:
@@ -607,6 +609,26 @@ def build_results(destination):
     add_page_numbers(doc)
     doc.core_properties.version = "M3"
     doc.add_heading("Resultados y discusión", level=1)
+    ledger, liquid, comparisons, thresholds = result_inputs()
+    benchmark, a2_experimental_n = add_results_body(doc, ledger)
+    add_discussion_body(doc, ledger, liquid, comparisons, thresholds, benchmark, a2_experimental_n)
+    bibliography(doc, REFERENCE_KEYS)
+    add_acronyms(doc)
+    appendices(doc, ledger, liquid, thresholds)
+    finalize_document_format(doc, profile)
+    doc.save(destination)
+
+
+def result_inputs():
+    return (
+        read(PROCESSED / "reactive_n_ledger.csv"),
+        read(SENSITIVITY / "sensibilidad_n_contraste_liquidos.csv"),
+        read(SENSITIVITY / "sensibilidad_n_comparacion.csv"),
+        read(SENSITIVITY / "sensibilidad_n_umbral_aplicacion.csv"),
+    )
+
+
+def add_results_body(doc, ledger):
     doc.add_paragraph(
         f"El {first('ACV')} compara dos formas de manejo del estiércol generado en la sala "
         "de ordeño de la lechería de Turrialba. El escenario A separa una ruta sólida con "
@@ -614,18 +636,13 @@ def build_results(destination):
         "todo el estiércol como purines y lo aplica a campos de pastoreo. Se presentan "
         "los resultados de la integración experimental y de la evaluación de las dos rutas."
     )
-    ledger = read(PROCESSED / "reactive_n_ledger.csv")
-    liquid = read(SENSITIVITY / "sensibilidad_n_contraste_liquidos.csv")
-    comparisons = read(SENSITIVITY / "sensibilidad_n_comparacion.csv")
-    thresholds = read(SENSITIVITY / "sensibilidad_n_umbral_aplicacion.csv")
     characterization(doc)
     benchmark, a2_experimental_n = inventory(doc, ledger)
     impacts(doc)
+    return benchmark, a2_experimental_n
+
+
+def add_discussion_body(doc, ledger, liquid, comparisons, thresholds, benchmark, a2_experimental_n):
     a2_propagated_n = ledger.loc[ledger.stage.str.startswith("A2:"), "n_total_in_kg"].item()
     climate_sensitivity(doc, benchmark, a2_experimental_n, a2_propagated_n)
     nitrogen_sensitivity(doc, liquid, comparisons, thresholds)
-    bibliography(doc, ("IPCC2019", "Jjagwe2019", "Pfluke2011", "SanchezBrenes2026", "VanBoxmeer2026"))
-    add_acronyms(doc)
-    appendices(doc, ledger, liquid, thresholds)
-    finalize_document_format(doc, profile)
-    doc.save(destination)

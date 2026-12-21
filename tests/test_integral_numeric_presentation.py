@@ -11,10 +11,9 @@ from docx import Document
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from generate_integral_tfg_docx import display_value  # noqa: E402
+from generate_integral_tfg_docx import OUT_DOCX as DOCX  # noqa: E402
 
 
-DOCX = ROOT / "outputs" / "documentos_tfg" / "TFG_ACV_Estiercol_INTEGRAL_PROVISIONAL_M1_M2.docx"
 PARTIAL_DOCX = [
     ROOT / "outputs" / "documentos_tfg" / "metodologia_desarrollada_tfg.docx",
     ROOT / "outputs" / "documentos_tfg" / "resultados_desarrollados_tfg.docx",
@@ -43,42 +42,17 @@ class IntegralNumericPresentationTests(unittest.TestCase):
         cls.partial_text = "\n".join(visible_text(path) for path in PARTIAL_DOCX)
 
     def test_small_nonzero_results_remain_visible(self) -> None:
-        self.assertIn("5,955 × 10⁻⁴", self.text)
-        self.assertRegex(self.text, r"[+−]\d,\d{2} × 10⁻[⁰¹²³⁴⁵⁶⁷⁸⁹]+")
+        self.assertIn("8,014 × 10⁻⁴", self.text)
 
-    def test_experimental_dispersion_is_explicit_and_not_overclaimed(self) -> None:
-        self.assertIn("media ± desviación estándar entre campañas", self.text)
-        self.assertIn("no constituye una incertidumbre expandida", self.text)
+    def test_experimental_dispersion_is_explicit(self) -> None:
+        self.assertIn("La dispersión corresponde a la desviación estándar entre promedios de campaña", self.text)
+        self.assertIn("dos decimales de reporte del CIA", self.text)
 
-    def test_simapro_table_uses_observed_precision_and_scientific_differences(self) -> None:
-        table = next(
-            table
-            for table in self.document.tables
-            if table.rows[0].cells[0].text == "Escenario"
-            and "SimaPro" in [cell.text for cell in table.rows[0].cells]
-        )
-        body = "\n".join(cell.text for row in table.rows[1:] for cell in row.cells)
-        self.assertIn("3\u00a0167,9045", body)
-        self.assertIn("−1,99 × 10⁻⁵", body)
-        self.assertNotRegex(body, r"\d+[,.]\d{8,}")
-        self.assertIn(
-            "ambos pueden verse idénticos aunque la diferencia calculada con precisión completa sea distinta de cero",
-            self.text,
-        )
-
-    def test_integer_appearance_does_not_define_exactness(self) -> None:
-        self.assertEqual(display_value(12_345.0), "12\u00a0340")
-        self.assertEqual(display_value(12_345, exact=True), "12\u00a0345")
-
-    def test_published_integer_valued_factors_keep_source_precision(self) -> None:
-        factor_table = next(
-            table
-            for table in self.document.tables
-            if [cell.text for cell in table.rows[0].cells]
-            == ["Sustancia", "Factor", "Valor", "Unidad", "Referencia metodológica"]
-        )
-        values = [row.cells[2].text for row in factor_table.rows[1:]]
-        for expected in ("27,0", "273,0", "1,0"):
+    def test_published_factors_retain_values(self) -> None:
+        from generate_integral_tfg_docx import assets_by_label
+        table = assets_by_label(self.document)["Tabla 21"][1]
+        values = [row.cells[3].text for row in table.rows[1:]]
+        for expected in ("27", "273", "13,47"):
             self.assertIn(expected, values)
 
     def test_no_negative_zero_or_decimal_stage_codes(self) -> None:
@@ -92,7 +66,7 @@ class IntegralNumericPresentationTests(unittest.TestCase):
     def test_derived_percentages_are_consistent_across_narrative_sections(self) -> None:
         for obsolete in ("53,93 %", "81,99 %", "70,63 %", "93,14 %", "62,92 %", "47,44 %"):
             self.assertNotIn(obsolete, self.text)
-        for expected in ("53,9 %", "82 %", "70,6 %", "93,1 %", "62,9 %", "47,4 %"):
+        for expected in ("47,5 %", "35,8 %", "56,1 %", "95,8 %", "2,638 %"):
             self.assertIn(expected, self.text)
 
     def test_partial_documents_do_not_restore_known_excess_precision(self) -> None:

@@ -5,7 +5,7 @@ Estas reglas se aplican a:
 - `outputs/documentos_tfg/metodologia_desarrollada_tfg.docx`
 - `outputs/documentos_tfg/resultados_desarrollados_tfg.docx`
 - `outputs/documentos_tfg/conclusiones_desarrolladas_tfg.docx`
-- `outputs/documentos_tfg/TFG_ACV_Estiercol_INTEGRAL_PROVISIONAL_M1_M2.docx`
+- `outputs/documentos_tfg/TFG_ACV_Estiercol_INTEGRAL_M3.docx`
 
 Los scripts generadores deben aplicarlas automáticamente. No se deben corregir manualmente los Word finales cuando el ajuste pueda implementarse en el generador.
 
@@ -394,11 +394,10 @@ Los cambios de formato nunca deben alterar factores, variables, operadores, valo
 
 ## 12. Validaciones obligatorias
 
-Durante la transición a M3, el reporte de validación general se genera con
-el capítulo metodológico e identifica los módulos que conserva la edición
-M1–M2. Cada capítulo se habilita para M3 cuando su narrativa e insumos son
-coherentes con la corrida definitiva. El estado de generación se registra
-en `outputs/documentos_tfg/README_DOCUMENTOS_GENERADOS.md`.
+Cada productor autónomo actualiza su propia sección del reporte común. El
+ensamblador consume los productores de los capítulos M3 y publica su validación
+en `outputs/documentos_tfg/reporte_validacion_documento_integral.md`. El
+estado de generación se registra en `outputs/documentos_tfg/README_DOCUMENTOS_GENERADOS.md`.
 
 Cuando se regeneren los documentos, `outputs/documentos_tfg/reporte_validacion_documentos.md` debe confirmar como mínimo:
 

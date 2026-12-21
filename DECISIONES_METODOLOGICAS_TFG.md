@@ -537,9 +537,9 @@ En la aplicación al suelo, `N_returned_EMEP = N_applic - NH3-N_application` rep
 ## 9. Estado de la corrida y del manuscrito
 
 El ACV usa ambas fronteras experimentales definitivas según la sección 12.
-El manuscrito y sus productos académicos conservan la identificación
-**PROVISIONAL M1–M2** hasta actualizarse con la corrida M3. El estado de la
-revisión y las dependencias de cierre se documentan en el plan operativo.
+El manuscrito integral y sus productos académicos incorporan la corrida M3.
+El plan operativo documenta la revisión académica del manuscrito y las
+dependencias de cierre, incluida la verificación externa de EF 3.1 con M3.
 
 ## 10. Regla para futuras regeneraciones
 

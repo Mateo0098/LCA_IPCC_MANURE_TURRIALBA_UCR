@@ -22,9 +22,8 @@ a reimportar. La electricidad agregada IMN no se caracteriza de nuevo. El
 protocolo, los casos reproducibles y el estado de la verificación se documentan
 en `docs/PROTOCOLO_QA_QC_SIMAPRO_EF31.md`. La sesión presencial
 PROVISIONAL M1–M2 se ejecutó el 2026-10-07; su evidencia permanece separada de
-los resultados canónicos. Sus métodos, resultados y limitaciones se incorporan
-al documento integral provisional como evidencia académica de aseguramiento de
-la calidad; la comprobación deberá repetirse después de integrar M3.
+los resultados canónicos. El manuscrito M3 menciona esa sesión como antecedente
+histórico y mantiene pendiente la comprobación de la corrida actual.
 La selección temporal y sectorial se documenta en la sección 15 de
 `DECISIONES_METODOLOGICAS_TFG.md`. El inventario anualiza el agua publicada en
 base diaria y calcula el bombeo con la frecuencia diaria de lavado. El periodo
@@ -53,9 +52,9 @@ M3-07B2 evalúa la sensibilidad de la eutrofización a la concentración de N
 fresco, la generación de estiércol y las cargas líquidas de aplicación.
 Las tablas y figuras de tesis incorporan la corrida definitiva M3 y las
 sensibilidades aprobadas y cuentan con revisión supervisora. M3-08B actualiza
-el capítulo de metodología y su generación. Los módulos de resultados y
-conclusiones y el manuscrito integral publicado conservan la versión
-**PROVISIONAL M1–M2** mientras se actualiza su narrativa.
+el capítulo de metodología y su generación. M3-08C y M3-08C1 actualizan
+resultados, discusión y conclusiones. M3-08D reúne los capítulos aprobados
+en el manuscrito integral con M3 para revisión académica.
 Sigue pendiente la verificación externa de M3 con SimaPro.
 El estado de revisión y dependencias se mantiene en `docs/PLAN_CIERRE_TFG.md`.
 
@@ -259,7 +258,7 @@ generada se consulta en `auditoria_integracion_estadistica_interjornada.md`.
 - `outputs/documentos_tfg/metodologia_desarrollada_tfg.docx`
 - `outputs/documentos_tfg/resultados_desarrollados_tfg.docx`
 - `outputs/documentos_tfg/conclusiones_desarrolladas_tfg.docx`
-- `outputs/documentos_tfg/TFG_ACV_Estiercol_INTEGRAL_PROVISIONAL_M1_M2.docx`
+- `outputs/documentos_tfg/TFG_ACV_Estiercol_INTEGRAL_M3.docx`
 - `outputs/documentos_tfg/reporte_validacion_documento_integral.md`
 - `outputs/documentos_tfg/reporte_validacion_provisional_m1_m2.md` (registro histórico del manuscrito provisional)
 

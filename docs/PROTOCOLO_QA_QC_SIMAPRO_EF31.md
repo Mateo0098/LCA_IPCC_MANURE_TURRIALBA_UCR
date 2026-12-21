@@ -239,16 +239,13 @@ de integrar y validar M3.
 
 ## Incorporación académica
 
-La evidencia de la sesión PROVISIONAL M1–M2 se incorporó al documento integral
-mediante una subsección metodológica, resultados unitarios y agregados, una
-interpretación delimitada y un apéndice de trazabilidad. El generador académico
-lee el registro presencial, el resumen Python regenerable y el registro agregado
-fechado; no reimporta las observaciones al pipeline científico ni recalcula los
-resultados canónicos a partir de SimaPro.
+La evidencia de la sesión PROVISIONAL M1–M2 se incorporó al manuscrito de esa
+corrida mediante resultados unitarios y agregados y un apéndice de trazabilidad.
+Los registros fechados, el resumen Python de esa sesión y sus respaldos
+conservan la evidencia. El manuscrito integral con M3 menciona la sesión como
+antecedente histórico. Su ensamblador trabaja con las salidas canónicas de M3.
 
 La conclusión se limita a la consistencia de la caracterización comprobada y no
 se extiende a la corrección del inventario, a los factores de emisión, a los
 procesos de fondo, a la electricidad IMN, a la comparación general de escenarios
-ni a M3. La evidencia PROVISIONAL M1–M2 deberá sustituirse por una nueva
-comprobación agregada después de incorporar y validar M3 antes de presentarla
-como verificación definitiva.
+ni a M3. La comprobación agregada de la corrida M3 continúa pendiente.

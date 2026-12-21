@@ -19,8 +19,9 @@ supervisora fue aprobada. M3-08C actualiza los capítulos autónomos de
 resultados y discusión y de conclusiones y recomendaciones, junto con la
 correspondencia entre objetivos y evidencia. La revisión confirmó las magnitudes
 centrales y los umbrales. M3-08C1 corrige la presentación de los aportes
-climáticos y los contrastes de N. La corrección queda pendiente de revisión
-supervisora. El manuscrito integral conserva su versión **PROVISIONAL M1–M2**.
+climáticos y los contrastes de N. La revisión supervisora aprobó M3-08C y
+M3-08C1 en `f9a48ca1c0849a35ec48edb977d4bcb5b12aac07`. M3-08D ensambla el
+manuscrito integral con M3 y queda pendiente de revisión supervisora.
 La consulta al CIA sobre la comparabilidad analítica de M1 y la verificación
 Python–SimaPro con M3 siguen pendientes.
 
@@ -50,7 +51,7 @@ PROVISIONAL M1–M2 ni anticipan resultados de M3 o de la repetición de SimaPro
 | OBS-13 | Unidad 3B | Cerrada tras revisión supervisora; se conserva el límite de identificación del horno | Catálogo fotográfico, registro primario y generador de figuras integrales |
 | OBS-14 | Unidad 4A | Cerrada tras revisión supervisora | Generador integral, utilidad OMML y reglas de formato Word |
 | OBS-15 | Unidad 4B | Cerrada tras revisión supervisora en la Unidad 6 | Registro bibliográfico, factores IMN y generadores académicos |
-| OBS-16 | Unidades 5A–5B y M3-08B–C | Contraste de N actualizado en los capítulos autónomos M3. Revisión supervisora de la discusión e incorporación al integral pendientes | Capítulos M3, decisiones metodológicas, balance de N, sensibilidades y fuentes experimentales |
+| OBS-16 | Unidades 5A–5B y M3-08B–D | Contraste de N actualizado en los capítulos aprobados e incorporado al integral en las secciones 4.13, 5.2 y 6.2.1 y los apéndices G y H. Revisión del ensamblaje pendiente. Sigue pendiente la comparabilidad analítica de M1 líquido | Capítulos M3, decisiones metodológicas, balance de N, sensibilidades y fuentes experimentales |
 
 ## Integración experimental de M3
 
@@ -74,14 +75,13 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-Someter M3-08C1 a revisión supervisora. M3-08D depende de esta revisión para
-ensamblar y validar el documento integral con los capítulos M3 aprobados.
+Someter a revisión supervisora el ensamblaje M3-08D y sus controles de
+referencias, estructura, continuidad y correspondencia entre objetivos y evidencia.
 
 ## Dependencias y bloqueos
 
-- M3-08C parte de las tablas y figuras M3-08A aprobadas y del capítulo M3-08B revisado. M3-08D requiere además la validación de la narrativa de M3-08C.
-- Los capítulos M3 de discusión y conclusiones, y su trazabilidad, deben
-  recibir revisión supervisora antes de incorporarlos al integral.
+- M3-08D parte de la metodología M3-08B, los resultados corregidos de M3-08C1,
+  y las conclusiones y trazabilidad de M3-08C.
 - La verificación bibliográfica restante se limita a las fuentes activas aún
   marcadas de forma específica en `docs/REFERENCIAS_TFG.md`; no reabre las
   referencias ya cotejadas ni impide el cierre académico provisional pre-M3.
@@ -90,18 +90,18 @@ ensamblar y validar el documento integral con los capítulos M3 aprobados.
 
 ## Próximos hitos
 
-1. Revisar los capítulos autónomos y la comprobación de objetivos de M3-08C.
-2. Ensamblar y validar el documento integral en M3-08D.
-3. Verificar la continuidad de referencias y objetivos tras el ensamblaje.
-4. Completar, antes de la versión definitiva, los pendientes bibliográficos
+1. Revisar el ensamblaje M3-08D, las referencias y la correspondencia de objetivos.
+2. Completar, antes de la versión definitiva, los pendientes bibliográficos
    específicos conservados en `docs/REFERENCIAS_TFG.md`.
-5. Efectuar después de M3 la revisión editorial e institucional final del
+3. Efectuar después de M3 la revisión editorial e institucional final del
    documento integral definitivo.
-6. Repetir la comprobación agregada EF 3.1 en SimaPro con la corrida M3 y
+4. Repetir la comprobación agregada EF 3.1 en SimaPro con la corrida M3 y
    actualizar la sección académica antes de tratarla como verificación definitiva.
 
 ## Paso de provisional a definitivo
 
 Después de la revisión de la corrida M3 se actualizan la sensibilidad y las tablas y gráficos, luego los documentos por capítulo y el integral. La validación académica precede a la versión PDF.
 
-La etiqueta del manuscrito integral **PROVISIONAL M1–M2** podrá retirarse cuando las validaciones cruzadas y la revisión académica confirmen la coherencia del conjunto definitivo de capítulos, referencias y productos M3.
+La ruta vigente es `outputs/documentos_tfg/TFG_ACV_Estiercol_INTEGRAL_M3.docx`.
+El manuscrito está identificado como versión con M3 en revisión académica. El
+PDF definitivo y el cierre institucional dependen de las revisiones restantes.

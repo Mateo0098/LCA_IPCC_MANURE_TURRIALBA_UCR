@@ -1,193 +1,34 @@
-# Validación del documento integral provisional
+# Validación del manuscrito integral con M3
 
-- Estado general: **PASS**.
-- Documento: `TFG_ACV_Estiercol_INTEGRAL_PROVISIONAL_M1_M2.docx`.
-- Tablas con numeración global: 27.
-- Figuras con numeración global: 11.
-- Ecuaciones con numeración global: 26.
-- Entradas conservadas en el registro bibliográfico: 45.
-- Referencias citadas incluidas en la bibliografía visible: 42.
-- SHA-256 del MASTER antes: `98ABDE3EC5A22FA052EFA595AAC26729EA070EACA670BDC41097C4BF2E5E327C`.
-- SHA-256 del MASTER después: `98ABDE3EC5A22FA052EFA595AAC26729EA070EACA670BDC41097C4BF2E5E327C`.
+- Documento: [TFG_ACV_Estiercol_INTEGRAL_M3.docx](TFG_ACV_Estiercol_INTEGRAL_M3.docx).
+- SHA-256: `395120BB3335354E80D15BA3B143B6E7DA2832B3035E0541A0BF68C131266E99`.
+- Estado: versión con M3 en revisión académica.
+- La verificación externa de la caracterización EF 3.1 con M3 sigue pendiente.
 
-## Comprobaciones
+## Controles estructurales y de contenido
 
-- PASS — El DOCX abre como paquete válido.
-- PASS — El objetivo general se conserva literalmente.
-- PASS — El primer objetivo específico se conserva literalmente.
-- PASS — El segundo objetivo específico se conserva literalmente.
-- PASS — La etiqueta PROVISIONAL M1–M2 es visible.
-- PASS — El índice es un campo Word navegable y actualizable con niveles 1–3.
-- PASS — La numeración de página es continua y la portada no muestra número.
-- PASS — La portada identifica una fecha editorial provisional coherente.
-- PASS — El estado de M3 distingue evidencia parcial, completitud analítica e integración.
-- PASS — Las campañas M1, M2 y M3 se definen antes de su desarrollo metodológico.
-- PASS — Los escenarios y las etapas A1–A4 y B1–B2 se presentan antes del marco metodológico.
-- PASS — El PCG se define sin remitir a antecedentes posteriores.
-- PASS — No queda lenguaje editorial del proceso de elaboración.
-- PASS — Las campañas M2/M3 no se confunden con unidades m²/m³.
-- PASS — La jerarquía académica prevista está completa.
-- PASS — Todos los apéndices se mencionan en el cuerpo antes de aparecer.
-- PASS — El Apéndice C se divide en dos vistas completas y enlazadas.
-- PASS — El Apéndice C usa sección horizontal y el Apéndice D vuelve a vertical.
-- PASS — La referencia IMN conserva la discrepancia editorial verificable.
-- PASS — Las notas de las tablas de factores y emisiones distinguen edición, cero y frontera.
-- PASS — La bibliografía visible coincide con las referencias citadas gobernadas.
-- PASS — Las candidatas internas no aparecen en la bibliografía visible.
-- PASS — El registro conserva 45 entradas clasificadas sin claves duplicadas.
-- PASS — La procedencia y el tratamiento se distinguen.
-- PASS — Los análisis externos del TFG se conservan como fuente primaria.
-- PASS — No se fuerza una fuente terciaria cuantitativa.
-- PASS — No hay marcadores accidentales.
-- PASS — No hay rutas internas visibles.
-- PASS — No hay etiquetas técnicas internas prohibidas.
-- PASS — No hay errores visibles de codificación.
-- PASS — No reaparecen errores objetivos de los bloques heredados corregidos.
-- PASS — Las citas heredadas corregidas corresponden al registro bibliográfico.
-- PASS — La primera mención cuantitativa de Jjagwe advierte la discrepancia sin cambiar el contraste.
-- PASS — Las unidades anuales conservan la tilde.
-- PASS — No hay etapas con decimales.
-- PASS — No hay delimitadores visibles de ecuaciones.
-- PASS — Las ecuaciones formales seleccionadas son objetos OMML.
-- PASS — Cada ecuación formal tiene definiciones posteriores con símbolos OMML.
-- PASS — Las definiciones matemáticas declaran unidades o naturaleza adimensional.
-- PASS — No quedan variables con guion bajo en la prosa de las definiciones.
-- PASS — No hay ecuaciones OMML duplicadas.
-- PASS — Las relaciones obligatorias de masa están cubiertas.
-- PASS — La transformación A1→A2 conserva cálculo por jornada e integración temporal.
-- PASS — La conversión de SV a base húmeda es explícita.
-- PASS — La inicialización de N total desde masa fresca es explícita.
-- PASS — La mineralización antecede al TAN disponible.
-- PASS — El cierre conjunto de TAN es explícito.
-- PASS — Komakech aparece una sola vez y solo para A2.
-- PASS — Las relaciones operativas distinguen electricidad y diésel.
-- PASS — M3 no interviene en las ecuaciones.
-- PASS — La masa equivalente no se usa como base de N.
-- PASS — La cobertura documental se vincula con los identificadores metodológicos vigentes.
-- PASS — Las ecuaciones recuperadas conservan correspondencia con las fuentes productivas.
-- PASS — No queda sintaxis LaTeX fuente visible.
-- PASS — La lista de siglas y abreviaturas está presente.
-- PASS — La lista de siglas cierra los preliminares.
-- PASS — La lista de siglas deriva del registro y contiene solo usos reales.
-- PASS — Todas las entradas utilizadas del registro tienen primera aparición válida.
-- PASS — No hay candidatos reales a sigla sin clasificar.
-- PASS — TAN se identifica como sigla de origen inglés.
-- PASS — CIA se desarrolla como Centro de Investigaciones Agronómicas.
-- PASS — CIA no se desarrolla como Ciudad de la Investigación.
-- PASS — ISO se presenta sin atribuirle siglas inglesas.
-- PASS — EMEP usa su denominación abreviada oficial sin expansión mecánica.
-- PASS — EEA conserva el tratamiento de sigla inglesa.
-- PASS — No se usa campaña A/B para las alternativas.
-- PASS — No quedan anglicismos editoriales acordados.
-- PASS — No quedan formas planas auditadas de unidades o fórmulas.
-- PASS — Las magnitudes de superficie auditadas usan espacio y superíndice.
-- PASS — No quedan m2 o m3 planos junto a magnitudes.
-- PASS — Las potencias científicas negativas usan exponentes compuestos.
-- PASS — No queda la forma ortográfica incorrecta húmedad.
-- PASS — No quedan regresiones gramaticales del normalizador.
-- PASS — Las etiquetas NOx están en español y con notación química.
-- PASS — Las fórmulas principales conservan notación científica.
-- PASS — El comité asesor completo procede del MASTER.
-- PASS — La portada no usa párrafos vacíos como separadores.
-- PASS — La portada distribuye sus bloques mediante espaciado estructural.
-- PASS — La portada conserva un único salto al terminar y una cadena indivisible.
-- PASS — La numeración de ecuaciones usa tabulaciones estructurales.
-- PASS — La Figura 1 representa emisiones en A1–A4 y B1–B2.
-- PASS — La prosa antecede a tablas, figuras y todas las ecuaciones.
-- PASS — El MASTER conserva su hash registrado.
-- PASS — La salida está fuera del directorio protegido.
-- PASS — Las fuentes reproducibles del diagrama de fronteras existen.
-- PASS — Las figuras fotográficas reproducibles existen.
-- PASS — Las figuras insertadas coinciden con las previstas.
-- PASS — Las tablas insertadas coinciden con las previstas.
-- PASS — El Escenario A se identifica como operación habitual.
-- PASS — El Escenario B se identifica como materializado temporalmente.
-- PASS — La tanqueta y el cañón tienen funciones distintas.
-- PASS — Se distingue el intervalo previo al muestreo.
-- PASS — M1 y M2 se identifican como campañas experimentales elegibles.
-- PASS — M3 tiene evidencia gravimétrica parcial, pero permanece fuera de la corrida productiva.
-- PASS — La muestra de precompostado se ubica antes de A2.
-- PASS — La procedencia física de sólidos y líquidos está documentada.
-- PASS — La distribución de laboratorios es coherente.
-- PASS — El protocolo del Laboratorio de Bioenergía conserva condiciones confirmadas.
-- PASS — La evidencia fotográfica posterior no se atribuye a M1 o M2.
-- PASS — La identificación instrumental permanece limitada a lo verificable.
-- PASS — La figura de muestreo identifica el recipiente, el rastrillo y la conservación.
-- PASS — Leitner sustenta el procedimiento adoptado de sólidos volátiles.
-- PASS — Jjagwe sustenta las condiciones adoptadas de sólidos totales.
-- PASS — La discusión histórica de seis horas no aparece en el manuscrito.
-- PASS — Las bases analíticas del precompostado se mantienen separadas.
-- PASS — El N del precompostado no reinicializa A2.
-- PASS — El muestreo líquido no sustituye la frecuencia anual.
-- PASS — Los datos productivos y de contraste se distinguen.
-- PASS — La integración conserva la jerarquía y el peso temporal.
-- PASS — La transformación A1→A2 se calcula primero por campaña.
-- PASS — La trazabilidad experimental del cuerpo está presente.
-- PASS — El apéndice experimental contiene diseño y resultados esenciales.
-- PASS — El apéndice de balances permite auditar la propagación de N total y TAN.
-- PASS — El contraste provisional de N está presente en el cuerpo de resultados.
-- PASS — Los valores visibles del contraste coinciden con los productos responsables.
-- PASS — El contraste de N usa redondeo académico sin perder la precisión interna.
-- PASS — La metodología define bases, diferencias y denominadores del contraste de N.
-- PASS — Las referencias derivadas no se presentan como mediciones independientes.
-- PASS — La discusión interpreta A1, aguas verdes y purines sin atribución causal.
-- PASS — El manuscrito separa cierre matemático, plausibilidad y validación experimental.
-- PASS — El contraste de N queda conectado con las conclusiones y la trazabilidad.
-- PASS — Las masas gestionadas por etapa son visibles.
-- PASS — Las pérdidas físicas de N permiten conciliar el balance por etapa.
-- PASS — Las rutas de emisiones se presentan de forma desagregada por etapa.
-- PASS — Las contribuciones climáticas de manejo, electricidad y diésel permanecen separadas.
-- PASS — Las emisiones físicas de la combustión del diésel son visibles.
-- PASS — La inconsistencia interna de N₂O en Jjagwe se declara sin cambiar el valor aprobado.
-- PASS — La identificación instrumental no añade modelos no confirmados.
-- PASS — A1 se describe sin precisión falsa.
-- PASS — A2 se describe como operación regular posterior a A1.
-- PASS — No se atribuye una muestra de lombricompost terminado.
-- PASS — El MCF se identifica como aproximación no medida a tres días.
-- PASS — El marco teórico separa inventario, modelado de emisiones y evaluación de impactos.
-- PASS — El marco teórico distingue factores metodológicos de datos de actividad.
-- PASS — El IPCC se presenta con sus funciones activas.
-- PASS — EMEP/EEA complementa y no sustituye al IPCC.
-- PASS — Komakech permanece acotado a NH₃ de A2.
-- PASS — EF 3.1 se describe como caracterización y no como generación de emisiones.
-- PASS — Python conserva la responsabilidad de los cálculos del ACV.
-- PASS — SimaPro se limita a la verificación independiente documentada.
-- PASS — La verificación unitaria conserva su alcance y clasificación.
-- PASS — Las seis comparaciones agregadas proceden de los registros estructurados.
-- PASS — El subtotal climático SimaPro no se confunde con el total del ACV.
-- PASS — La interpretación de la concordancia permanece delimitada.
-- PASS — Las recomendaciones separan cierre del TFG, investigación futura y evaluación del manejo.
-- PASS — La incertidumbre necesaria para el cierre se distingue del análisis posterior.
-- PASS — La sensibilidad determinística provisional está incorporada y delimitada.
-- PASS — Las propuestas experimentales priorizan variables según impactos e incertidumbres.
-- PASS — La comparación de escenarios no prescribe prematuramente una alternativa.
-- PASS — Las recomendaciones no contienen tareas informáticas o editoriales.
-- PASS — SimaPro no sustituye ni reconstruye el ACV calculado en Python.
-- PASS — Los factores IMN conservan funciones diferenciadas.
-- PASS — No se presenta 3,5 días como parámetro canónico.
-- PASS — No hay rótulos duplicados.
-- PASS — La numeración global de tablas es continua.
-- PASS — La numeración global de figuras es continua.
-- PASS — La numeración global de ecuaciones es continua.
-- PASS — Las tablas no duplican columnas de etapa.
-- PASS — No se asocian purines con etapas del Escenario A.
-- PASS — La política científica evita decimales excesivos no justificados.
-- PASS — Los resultados pequeños no nulos permanecen visibles en notación científica.
-- PASS — No se muestran ceros negativos.
-- PASS — La dispersión experimental se identifica sin presentarla como incertidumbre expandida.
-- PASS — La comparación Python–SimaPro conserva la precisión observada y diferencias no nulas.
-- PASS — Los ejes de las figuras usan coma decimal en sus etiquetas numéricas.
-- PASS — Años, campañas y códigos de etapa permanecen como identificadores exactos.
+- Paquete Word íntegro y versión académica M3: Sí.
+- Portada con comité del MASTER y objetivos literales: Sí.
+- Contenido nativo, automático y con hipervínculos: Sí.
+- Paginación continua y portada sin número: Sí.
+- Capítulos, apéndices y llamados completos: Sí.
+- Material de ambos capítulos conservado con exactitud en tablas, imágenes y ecuaciones: Sí.
+- Tablas nativas, numeración única, encabezados repetibles y bordes horizontales: Sí.
+- Figuras con numeración única y títulos arriba: Sí.
+- Tablas y figuras introducidas en prosa: Sí.
+- Ecuaciones editables, numeradas y acompañadas de definiciones: Sí.
+- Encabezados, títulos y rótulos en negro: Sí.
+- Lista de siglas y primeras apariciones: Sí.
+- Bibliografía consolidada sin entradas duplicadas: Sí.
+- Narrativa de M3 y atribución climática cotejada con inventario e impactos: Sí.
+- Contraste de N líquido cotejado con medias, masas y transferencias vigentes: Sí.
+- Cuatro conclusiones trazadas a OG, OE1 y OE2 y recomendaciones conservadas: Sí.
+- SimaPro identificado como antecedente y comprobación de M3 pendiente: Sí.
+- Sin cifras históricas de comparación, etiquetas internas ni unidades corruptas: Sí.
 
-## Auditoría de siglas y abreviaturas
+## DOCX de referencia y capítulos autónomos
 
-- Entradas registradas y utilizadas: 29.
-- Candidatos no registrados: ninguno.
-- Exclusiones clasificadas disponibles: 37.
-
-## Alcance de la validación
-
-- La validación comprueba estructura, objetivos, identificación provisional, integridad del paquete, numeración editorial, rutas visibles, figuras, tablas e integridad del MASTER.
-- La validación comprueba además la política de precisión numérica: ausencia de decimales excesivos, cero negativo y pérdida de magnitudes pequeñas; tratamiento explícito de la dispersión experimental; coherencia Python–SimaPro; identificadores exactos; y coma decimal en figuras.
-- La revisión visual y la validación científica supervisora permanecen separadas de estas comprobaciones programáticas.
-- La bibliografía visible contiene únicamente las referencias citadas; las candidatas no utilizadas permanecen gobernadas en el registro integral.
+- `MASTER_escrito/TFG_ACV_Estiercol_MASTER.docx`: `98ABDE3EC5A22FA052EFA595AAC26729EA070EACA670BDC41097C4BF2E5E327C` antes y después.
+- `outputs/documentos_tfg/metodologia_desarrollada_tfg.docx`: `43C408E862D8DA563B3912D295F7990C4D3F5E6629A02B4966F4B5615E4899F5` antes y después.
+- `outputs/documentos_tfg/resultados_desarrollados_tfg.docx`: `BA8B4A82662AECD6C64D06DA0EA87CF4947EE2001FC29F1878FE9B9E4F35C17D` antes y después.
+- `outputs/documentos_tfg/conclusiones_desarrolladas_tfg.docx`: `8688C4A2BD5E04C84BC2FF7C931DF265F15AE2EDE21E1EE9F9D7AE1345CD253F` antes y después.
