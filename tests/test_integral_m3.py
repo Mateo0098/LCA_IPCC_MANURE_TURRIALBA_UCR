@@ -53,6 +53,13 @@ def test_validation_rejects_a_false_attribution_to_simapro(tmp_path, chapters):
 
 
 @pytest.mark.parametrize(("original", "replacement", "failure"), [
+    ("09:00 y las 11:00", "09:00 y las 14:00", "Muestreo de gases en Uganda"),
+    ("infirieron el caudal", "midieron el caudal", "Muestreo de gases en Uganda"),
+    ("Finca Santa Lucía de la Universidad Nacional", "Finca Santa Lucía de la UCR", "Justificación"),
+    ("Barrantes Calderón (2019)", "Barrantes (2019)", "Justificación"),
+    ("Salazar Sperberg, 2012", "Salazar, 2012", "Cada referencia"),
+    ("Fernández Mora (2014)", "Fernández (2014)", "Cada referencia"),
+    ("MAG, 2018", "MAG, 2017", "Cada referencia"),
     ("Calderón Araya y Chaves Solera (2020)", "Calderón Araya y Chaves (2020)", "Cada referencia"),
     ("INEC, 2024", "INEC, 2023", "Cada referencia"),
     ("figura 3 del artículo", "Figura 4 del artículo", "Figura 3 externa"),
@@ -122,7 +129,7 @@ def test_registry_requires_matching_authors_and_year(key, valid, invalid):
     assert integral.uncited_references(references, "\n".join(integral.acronym_scope(doc))) == references
 
 
-@pytest.mark.parametrize("index", [28, 31])
+@pytest.mark.parametrize("index", [28, 30, 31])
 def test_institution_and_year_share_one_parenthesis(index):
     doc = Document()
     original = integral.MASTER_PARAGRAPH_OVERRIDES[index]
@@ -130,6 +137,54 @@ def test_institution_and_year_share_one_parenthesis(index):
     integral.introduce_unexpanded_acronyms(doc)
     assert paragraph.text == original
     assert integral.first_mentions_are_valid([original])
+
+
+def test_justification_preserves_scopes_and_national_estimates():
+    doc = Document(integral.OUT_DOCX)
+    paragraphs = [p.text for p in doc.paragraphs]
+    text = integral.section_text(paragraphs, "1.1")
+    for phrase in (
+        "INEC, 2024) estimó que en 2023", "1\u00a0510\u00a0563 cabezas", "40,2 % del hato",
+        "Cámara Nacional de Productores de Leche, difundida por Garza (2021)",
+        "26\u00a0000", "Pacífico Central", "Monteverde", "Salazar Sperberg, 2012",
+        "206,6 de los 2\u00a0962,8 Gg", "7,0 % de las emisiones de GEI del sector",
+        "0,214 de los 1,841 Gg de CH₄", "11,6 % del metano de esa categoría",
+        "Hou et al. (2015)", "en bandas que con la aplicación superficial",
+        "únicamente fertilizante nitrogenado sintético (Zhou et al., 2017)",
+        "Baek et al. (2020) señalan estos riesgos", "codigestión anaerobia",
+        "la alimentación representaba el 52 %", "Finca Santa Lucía de la Universidad Nacional",
+        "Centro Agronómico Tropical de Investigación y Enseñanza redujo en un 50 %",
+        "factura de fertilizantes químicos en las áreas con fertirriego",
+        "Sede del Atlántico de la Universidad de Costa Rica (UCR)",
+    ):
+        assert phrase in text
+    for obsolete in ("20 vacas", "500 kg", "vertederos", "sin tratamiento previo", "(MAG), 2018"):
+        assert obsolete not in text
+    assert "2,5 a 4 L/m² de superficie lavada por ordeño" in integral.section_text(paragraphs, "2.1")
+    assert "686,5 L/día" in integral.section_text(paragraphs, "4.8")
+
+
+def test_vermicomposting_sources_and_measurement_scope():
+    doc = Document(integral.OUT_DOCX)
+    paragraphs = [p.text for p in doc.paragraphs]
+    visible = "\n".join(integral.acronym_scope(doc))
+    entries = integral.read_reference_registry()
+    active = integral.visible_reference_entries(entries)
+    assert {e["key"] for e in entries} - {e["key"] for e in active} == integral.INTERNAL_CANDIDATE_REFERENCE_KEYS
+    assert "Komakech2014" in integral.INTERNAL_CANDIDATE_REFERENCE_KEYS
+    assert "Characterization of municipal waste in Kampala" not in "\n".join(paragraphs)
+    assert "Komakech et al., 2014" not in visible
+    products = integral.section_text(paragraphs, "2.2.1")
+    assert "alimentación animal (Komakech et al., 2016)" in products
+    assert "acuicultura (Jjagwe et al., 2019)" in products
+    study = integral.section_text(paragraphs, "2.6")
+    assert "midieron una sola vez" not in study
+    assert "09:00 y las 11:00, antes de la alimentación del mediodía" in study
+    assert "14:00 y las 17:00, después" in study
+    assert "concentraciones medidas y del caudal estimado" in study
+    assert "cuatro muestreos de un solo día" in study and "semanas 4, 8 y 12" in study
+    assert "12,8 g NH₃/Mg húmedo de entrada (Komakech et al., 2016)" in visible
+    assert "39,43 mg N₂O/kg" in study
 
 
 def test_chapter_manifest_update_preserves_integral_and_other_chapters(tmp_path, monkeypatch):

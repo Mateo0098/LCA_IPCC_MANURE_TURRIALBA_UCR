@@ -26,8 +26,10 @@ científicos de los capítulos y solicitó correcciones de referencias, siglas,
 sensibilidad, lectura de las cargas y diagrama de fronteras. M3-08D1 incorpora
 esas correcciones. ChatGPT aprobó el ensamblaje M3-08D y M3-08D1 en
 `3d320ef7891ea18b45bb76c057b195cc3a9e51b2`. La versión académica sigue
-en revisión. M3-09A, dedicada a siete fuentes del contexto ganadero y del
-manejo de excretas, queda en revisión supervisora.
+en revisión. ChatGPT aprobó M3-09A en
+`138cbd2b93c4512767d602a570d2566c3873815a`. M3-09B queda en revisión
+supervisora. Abarca la justificación, los productos del lombricompostaje y
+la precisión del muestreo de gases en el antecedente de Uganda.
 La consulta al CIA sobre la comparabilidad analítica de M1 y la verificación
 Python–SimaPro con M3 siguen pendientes.
 
@@ -81,9 +83,9 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-Revisar el cotejo bibliográfico y las correcciones de M3-09A en las secciones
-1.1, 2.1, 2.2.2 y 4.2. Quedan para otra unidad las demás fuentes y la
-atribución al JRC en las Tablas 6 y 21.
+Revisar M3-09B en 1.1, 2.2.1 y 2.6. Se mantiene el aviso de disponibilidad
+del enlace de PLATICAR. Se reservan las demás referencias, la atribución
+al JRC en las Tablas 6 y 21 y la edición final para unidades posteriores.
 
 ## Dependencias y bloqueos
 
@@ -97,7 +99,7 @@ atribución al JRC en las Tablas 6 y 21.
 
 ## Próximos hitos
 
-1. Revisar las siete referencias y sus pasajes en el integral de M3-09A.
+1. Revisar las atribuciones y la distinción entre concentraciones medidas y factores estimados en M3-09B.
 2. Completar, antes de la versión definitiva, los pendientes bibliográficos
    específicos conservados en `docs/REFERENCIAS_TFG.md`.
 3. Efectuar después de M3 la revisión editorial e institucional final del

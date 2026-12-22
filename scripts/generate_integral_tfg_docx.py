@@ -88,7 +88,6 @@ REQUIRED_REFERENCE_KEYS = {
     "ISO140442006",
     "ILCD2010",
     "Jjagwe2019",
-    "Komakech2014",
     "Komakech2015",
     "Komakech2016",
     "Kupper2020",
@@ -114,6 +113,7 @@ INTERNAL_CANDIDATE_REFERENCE_KEYS = {
     "Anton2004",
     "Cordero2013",
     "Ecobilan1999",
+    "Komakech2014",
 }
 
 
@@ -123,78 +123,67 @@ MASTER_PARAGRAPH_OVERRIDES = {
     28: (
         "El Instituto Nacional de Estadística y Censos (INEC, 2024) estimó que en 2023 el hato bovino "
         "de Costa Rica era de 1\u00a0510\u00a0563 cabezas. El ganado de leche y el de doble propósito "
-        "representaban en conjunto el 40,2 % del hato. El sector lácteo de Costa Rica, compuesto por "
-        "alrededor de 26 mil fincas y 2\u00a0500 empresas formales, beneficia directamente a unas 200 mil "
-        "familias en el país. Se calcula que esta industria contribuye aproximadamente con el 1 % del "
-        "Producto Interno Bruto (PIB), produciendo anualmente 1\u00a0148 millones de litros de leche y "
-        "generando exportaciones por un valor de $153 millones (Garza, 2021)."
+        "representaban en conjunto el 40,2 % del hato. Una estimación de la Cámara Nacional de "
+        "Productores de Leche, difundida por Garza (2021), situaba en unas 26\u00a0000 las fincas vinculadas "
+        "al sector lácteo."
     ),
     29: (
-        "La situación actual y futura de la ganadería depende de la presión ejercida por las fuerzas "
-        "del mercado, influidas por factores como el cambio climático y el incremento de la demanda "
-        "de alimentos. Estos factores están promoviendo el uso de tecnologías limpias, que incluyen "
-        "la implementación de nuevos recursos forrajeros, la reducción de gases de efecto invernadero "
-        "y el manejo de residuos (Ministerio de Agricultura y Ganadería [MAG], 2018). Uno de los "
-        "principales inconvenientes de esta actividad son los residuos generados, ya que se calcula "
-        "que un rebaño de 20 vacas puede producir más de 500 kg de estiércol al día (Salazar, 2012)."
+        "En las lecherías con pastoreo, solo una parte de las heces y la orina que el ganado excreta a "
+        "lo largo del día se recoge en las instalaciones. Esa fracción depende del tiempo que los "
+        "animales permanecen en ellas antes y durante el ordeño. El agua de lavado y la lluvia que se "
+        "incorporan a las excretas aumentan el volumen de purín que debe manejarse (Salazar Sperberg, "
+        "2012)."
     ),
     30: (
-        "Estos residuos contienen recursos que podrían cubrir la demanda de energía y nutrientes "
-        "esenciales para las plantas (Komakech et al., 2014), pero estos recursos se desperdician "
-        "cuando los desechos son arrojados a vertederos. Debido a esto, los residuos generados por los "
-        "sistemas de producción animal han sido empleados durante muchos años para incrementar la "
-        "productividad de las cosechas. Según el manejo de la finca, el purín puede contener estiércol, "
-        "agua de lavado y de lluvia, restos de alimento balanceado y material de cama (Rojas-Molina y "
-        "Elizondo-Salazar, 2020)."
+        "El purín también puede contener restos de alimento balanceado y material de cama (Rojas-Molina "
+        "y Elizondo-Salazar, 2020). Su aplicación en pasturas permite aprovechar los nutrientes de las "
+        "excretas. En la región Pacífico Central de Costa Rica, el Ministerio de Agricultura y "
+        "Ganadería (MAG, 2018) documentó el diseño de sistemas de riego con purines en fincas lecheras "
+        "de Monteverde y un aumento en la oferta de pasto asociado a su uso."
     ),
     31: (
         "El Instituto Meteorológico Nacional (IMN, 2021) documentó que los productores de leche de "
-        "Costa Rica recurrían cada vez más al riego de pasturas con purines. Kupper et al. (2020) "
-        "revisaron las emisiones de amoníaco y de gases de efecto invernadero (GEI) durante el "
-        "almacenamiento de purines. Para el aprovechamiento de los residuos sólidos mediante "
-        "lombricompostaje, Garro Alfaro (2017) recomienda precompostar la mezcla de estiércol y "
-        "residuos vegetales y dejarla enfriar antes de alimentar a las lombrices. El humus resultante "
-        "aporta nutrientes y su actividad microbiana favorece la disponibilidad de minerales para las "
-        "plantas."
+        "Costa Rica recurrían cada vez más al riego de pasturas con purines. Durante el almacenamiento "
+        "de purines bovinos y porcinos se emiten amoníaco y gases de efecto invernadero (GEI), en "
+        "cantidades que varían según las condiciones de almacenamiento (Kupper et al., 2020)."
     ),
     32: (
-        "El uso de purines o del estiércol bovino sin tratamiento previo influye en la calidad del aire "
-        "al aumentar las emisiones de amoníaco y óxido nitroso (Hou et al., 2015; Zhou et al., 2017). "
-        "Komakech et al. (2016) también registraron emisiones de metano, óxido nitroso y amoníaco "
-        "durante el lombricompostaje. En Costa Rica, la gestión del estiércol aportó 206,6 de los "
-        "2\u00a0962,8 Gg de CO₂ equivalente emitidos por el sector agrícola en 2017, es decir, el 7,0 % de "
-        "las emisiones de GEI del sector. Ese año, el ganado de leche aportó 0,214 de los 1,841 Gg de "
-        "CH₄ emitidos por la gestión del estiércol de todas las especies ganaderas, lo que representó "
-        "el 11,6 % del metano de esa categoría (IMN, 2021)."
+        "La técnica de aplicación también influye en las pérdidas de nitrógeno. Hou et al. (2015) "
+        "compararon medidas de mitigación en distintas etapas del manejo del estiércol y observaron "
+        "menores emisiones de amoníaco con la aplicación en bandas que con la aplicación superficial de "
+        "referencia. En ensayos de campo, los suelos fertilizados con estiércol emitieron, en promedio, "
+        "más óxido nitroso que los que recibieron únicamente fertilizante nitrogenado sintético (Zhou "
+        "et al., 2017)."
     ),
     33: (
-        "Por otra parte, la gestión inadecuada de estos residuos puede generar problemas ambientales, "
-        "como la contaminación del suelo y de las aguas subterráneas. Además, puede causar "
-        "eutrofización en cuerpos de agua debido al alto contenido de materia orgánica y nutrientes, "
-        "como nitrógeno y fósforo, que se desplazan por escorrentía e infiltración (Baek et al., 2020)."
+        "Además de las emisiones atmosféricas, la aplicación directa de estiércol y el compostaje al "
+        "aire libre pueden contribuir a la contaminación del suelo y de las aguas subterráneas y a la "
+        "eutrofización. Baek et al. (2020) señalan estos riesgos al presentar su estudio sobre la "
+        "producción de metano mediante codigestión anaerobia."
+    ),
+    34: (
+        "Otra opción para aprovechar la fracción sólida es el lombricompostaje. Garro Alfaro (2017) "
+        "recomienda precompostar la mezcla de estiércol y residuos vegetales y dejarla enfriar antes de "
+        "alimentar a las lombrices. El humus resultante aporta nutrientes y su actividad microbiana "
+        "favorece la disponibilidad de minerales para las plantas. En Uganda, Komakech et al. (2016) "
+        "midieron concentraciones de metano, óxido nitroso y amoníaco en reactores de lombricompostaje "
+        "y estimaron los factores de emisión de estos gases."
     ),
     35: (
-        "Es fundamental investigar el impacto ambiental de los métodos de tratamiento de los residuos "
-        "generados en esta actividad para tomar decisiones informadas, basadas en datos concretos, que "
-        "ayuden a reducir los efectos negativos sobre el medio ambiente y la salud humana. Asimismo, "
-        "es crucial fomentar alternativas para una gestión adecuada de los residuos y contribuir al "
-        "cumplimiento de la Agenda 2030 y sus objetivos de desarrollo sostenible, entre ellos el 3, "
-        "salud y bienestar; el 6, agua limpia y saneamiento; el 12, producción y consumo responsables; "
-        "y el 13, acción por el clima."
+        "En Costa Rica, la gestión del estiércol aportó 206,6 de los 2\u00a0962,8 Gg de CO₂ equivalente "
+        "emitidos por el sector agrícola en 2017, es decir, el 7,0 % de las emisiones de GEI del "
+        "sector. Ese año, el ganado de leche aportó 0,214 de los 1,841 Gg de CH₄ emitidos por la "
+        "gestión del estiércol de todas las especies ganaderas, lo que representó el 11,6 % del metano "
+        "de esa categoría (IMN, 2021)."
     ),
     36: (
-        "Además de reducir el impacto ambiental, la producción sostenible en lecherías busca disminuir "
-        "los costos de producción y aprovechar los recursos de manera eficiente, considerando que el "
-        "52 % de los costos de la producción lechera corresponde a la alimentación del ganado. A medida "
-        "que se adopte una gestión adecuada de los recursos forrajeros disponibles y se utilicen "
-        "alimentos producidos localmente, aumentarán las oportunidades de reducir los costos de "
-        "producción de leche (Barrantes, 2019). Las iniciativas que consideran los ejes económico, "
-        "social y ambiental han mostrado resultados favorables en otras lecherías de la comunidad y "
-        "permiten a los productores contribuir a la conservación de los ecosistemas y los recursos "
-        "hídricos mediante el manejo integral de la cosecha, el suelo y los desechos. Se ha reportado "
-        "una reducción del 50 % en la factura de fertilizantes como resultado del aprovechamiento de "
-        "los residuos de la actividad productiva como fertilizantes orgánicos en las fincas "
-        "(Fernández, 2014)."
+        "El costo de alimentar al ganado motiva la búsqueda de alternativas para producir forraje. "
+        "Según una estimación de instituciones y universidades públicas divulgada por Barrantes "
+        "Calderón (2019), la alimentación representaba el 52 % de los costos de producción de leche. En "
+        "la Finca Santa Lucía de la Universidad Nacional, se transformaban las excretas en abono para "
+        "los pastos (Barrantes Calderón, 2019). En Turrialba, Fernández Mora (2014) informó que la "
+        "finca comercial del Centro Agronómico Tropical de Investigación y Enseñanza redujo en un 50 % "
+        "la factura de fertilizantes químicos en las áreas con fertirriego."
     ),
     39: (
         "El procesamiento del estiércol practicado en la lechería de la Sede del Atlántico consiste en "
@@ -247,13 +236,11 @@ MASTER_PARAGRAPH_OVERRIDES = {
         "de Turrialba descrito en la sección 4.8."
     ),
     58: (
-        "El lombricompostaje, que consiste en la biodegradación de residuos orgánicos mediante "
-        "lombrices y microorganismos, se ha identificado como una tecnología efectiva y relativamente "
-        "económica para el manejo del estiércol bovino. Esta técnica también se considera un proceso "
-        "bioecológicamente sostenible, ya que produce recursos biológicos renovables con valor "
-        "agregado. De este modo se generan tanto lombricompost, un producto rico en nutrientes para "
-        "las plantas, como biomasa de lombrices, que puede emplearse como alimento para animales, aves "
-        "o en acuicultura (Komakech et al., 2014)."
+        "En el lombricompostaje, las lombrices y los microorganismos transforman los residuos orgánicos "
+        "en un abono rico en nutrientes para las plantas. Además del lombricompost, se obtiene biomasa "
+        "de lombrices que puede utilizarse como fuente de proteína en la alimentación animal (Komakech "
+        "et al., 2016). Entre sus posibles usos se encuentran la alimentación de aves y la acuicultura "
+        "(Jjagwe et al., 2019)."
     ),
     61: (
         "Rojas-Molina y Elizondo-Salazar (2020) evaluaron el uso de purines como fuente de nutrientes "
@@ -408,18 +395,19 @@ MASTER_PARAGRAPH_OVERRIDES = {
         "y literatura especializada."
     ),
     83: (
-        "La evaluación de impactos estimó el cambio climático y la eutrofización de cada sistema. Los "
-        "factores de emisión directa del lombricompostaje fueron 10,8 g, 62,3 g y 12,8 g por megagramo "
-        "de residuos orgánicos para metano, óxido nitroso y amoníaco, respectivamente. El sistema "
-        "mostró un desempeño favorable en cambio climático y eutrofización; sin embargo, la disposición "
-        "inadecuada del lombricompost generado podría aumentar el riesgo de eutrofización."
+        "En una jornada de abril de 2014, Komakech et al. (2016) tomaron muestras de gas en cada uno de "
+        "los tres reactores de lombricompostaje de Uganda a las 09:00 y las 11:00, antes de la "
+        "alimentación del mediodía, y a las 14:00 y las 17:00, después de ella. Midieron las "
+        "concentraciones de CH₄, N₂O y NH₃. El flujo de aire era demasiado bajo para medirlo "
+        "directamente, por lo que infirieron el caudal a partir del índice de respiración dinámica."
     ),
     84: (
-        "Komakech et al. (2016) analizaron las emisiones gaseosas directas de CH₄, N₂O y NH₃ de "
-        "sistemas de lombricompostaje con estiércol bovino como sustrato. Sin embargo, las emisiones se "
-        "midieron una sola vez durante un ciclo completo, por lo que no se obtuvo información sobre su "
-        "variación entre etapas. El estudio de Jjagwe et al. (2019) se llevó a cabo para abordar esta "
-        "limitación."
+        "A partir de las concentraciones medidas y del caudal estimado, los autores calcularon factores "
+        "de emisión de 10,8 g de CH₄, 62,3 g de N₂O y 12,8 g de NH₃ por megagramo de residuos "
+        "orgánicos. El lombricompostaje mostró un desempeño favorable en cambio climático y "
+        "eutrofización, aunque la disposición inadecuada del abono podía aumentar el riesgo de "
+        "eutrofización. Los cuatro muestreos de un solo día no permitieron determinar cómo variaban las "
+        "emisiones entre las etapas del ciclo en esos reactores."
     ),
     86: (
         "El resumen de Jjagwe et al. (2019) imprime emisiones acumuladas de 102 g CO₂/kg de residuo, "
@@ -509,17 +497,19 @@ def add_master_paragraphs(document: Document, master: Document, indexes: range |
             raise RuntimeError(
                 f"La corrección académica gobernada del párrafo {index} no produjo cambios."
             )
-        if index == 29:
-            value = value.replace(
-                "Ministerio de Agricultura y Ganadería [MAG]",
-                "Ministerio de Agricultura y Ganadería (MAG)",
-                1,
-            )
-        elif index == 74:
+        if index == 74:
             value = value.replace(
                 "Directrices del IPCC",
                 "Directrices del Grupo Intergubernamental de Expertos sobre el Cambio Climático "
                 "(IPCC, por sus siglas en inglés)",
+                1,
+            )
+        elif index == 85:
+            value = value.replace(
+                "Jjagwe et al. (2019) realizaron mediciones a lo largo de todo un ciclo de compostaje "
+                "con una duración de 12 semanas.",
+                "Para estudiar esa variación, Jjagwe et al. (2019) midieron los gases al final de las "
+                "semanas 4, 8 y 12 de cada uno de cuatro ciclos de lombricompostaje.",
                 1,
             )
         values.append(re.sub(r"(?<=\d)%", " %", value))
@@ -938,6 +928,13 @@ def add_opening_chapters(document, master):
     add_chapter(document, "1. Introducción")
     document.add_heading("1.1 Justificación", level=2)
     add_master_paragraphs(document, master, range(28, 37))
+    document.add_paragraph(
+        "En la lechería de la Sede del Atlántico de la Universidad de Costa Rica (UCR), la pregunta "
+        "es cómo cambia el impacto ambiental del manejo de las excretas cuando se separan los sólidos "
+        "para el lombricompostaje o se manejan conjuntamente con el agua de lavado. La comparación "
+        "requiere conocer los flujos de cada alternativa en esta lechería. Las cifras económicas de "
+        "los otros casos no forman parte de esa evaluación."
+    )
     document.add_heading("1.2 Delimitación del problema", level=2)
     add_master_paragraphs(document, master, [39, 40])
     add_text(
@@ -1015,7 +1012,7 @@ def add_opening_chapters(document, master):
 
 def institutional_citation(entry, text: str) -> bool:
     """Reconoce el desarrollo completo con la sigla y el año en un solo paréntesis."""
-    return entry.code in {"INEC", "IMN"} and bool(re.search(
+    return entry.code in {"INEC", "IMN", "MAG"} and bool(re.search(
         re.escape(entry.first_mention.removesuffix(")")) + r", \d{4}\)", text
     ))
 
@@ -1513,6 +1510,8 @@ def validate_document(path: Path, chapters, master: Path = MASTER):
                            for entry in visible_reference_entries(read_reference_registry())]
     references = [p.text for p in document.paragraphs if p.style.name == "Referencia bibliográfica"]
     missing_citations = uncited_references(references, visible)
+    justification = section_text(paragraphs, "1.1")
+    background = section_text(paragraphs, "2.6")
     contrast = section_text(paragraphs, "4.20")
     sensitivity = section_text(paragraphs, "4.21")
     consistency = section_text(paragraphs, "2.1")
@@ -1574,6 +1573,27 @@ def validate_document(path: Path, chapters, master: Path = MASTER):
             and Counter(references) == Counter(expected_references),
         "Cada referencia visible tiene cita de autor y año en el texto, tablas o apéndices":
             not missing_citations,
+        "Sin citas de entradas candidatas fuera de la bibliografía":
+            all(uncited_references([entry["reference"]], visible)
+                for entry in read_reference_registry() if entry["key"] in INTERNAL_CANDIDATE_REFERENCE_KEYS),
+        "Justificación con fuentes y ámbitos diferenciados":
+            all(term in justification for term in (
+                "Ministerio de Agricultura y Ganadería (MAG, 2018)", "Salazar Sperberg, 2012",
+                "Barrantes Calderón (2019)", "Finca Santa Lucía de la Universidad Nacional",
+                "Fernández Mora (2014)", "factura de fertilizantes químicos en las áreas con fertirriego",
+                "aplicación en bandas", "únicamente fertilizante nitrogenado sintético",
+                "midieron concentraciones de metano, óxido nitroso y amoníaco",
+            )) and justification.count("MAG") == 1 and not any(term in justification for term in (
+                "20 vacas", "500 kg", "vertederos", "escorrentía e infiltración",
+            )),
+        "Muestreo de gases en Uganda y estimación de factores":
+            all(term in background for term in (
+                "cada uno de los tres reactores", "09:00 y las 11:00, antes de la alimentación",
+                "14:00 y las 17:00, después", "concentraciones de CH₄, N₂O y NH₃",
+                "infirieron el caudal a partir del índice de respiración dinámica",
+                "10,8 g de CH₄, 62,3 g de N₂O y 12,8 g de NH₃ por megagramo",
+                "cuatro muestreos de un solo día", "semanas 4, 8 y 12",
+            )) and "midieron una sola vez" not in background,
         "Figura 3 externa de Jjagwe y Figura 4 interna de muestreo":
             "figura 3 del artículo de Jjagwe et al. (2019, sección 3.3)" in contrast
             and "Figura 4" not in contrast and "40 mg N₂O/kg de materia seca" in contrast

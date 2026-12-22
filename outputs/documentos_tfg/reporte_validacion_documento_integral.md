@@ -1,7 +1,7 @@
 # Validación del manuscrito integral con M3
 
 - Documento: [TFG_ACV_Estiercol_INTEGRAL_M3.docx](TFG_ACV_Estiercol_INTEGRAL_M3.docx).
-- SHA-256: `EBD48CFCC5AAF7D1F1AB8A79B972B96AC0B2B08F8E99D5F555F85FFEEA1169DB`.
+- SHA-256: `5F233CA2C289E7F8EEA0401736099F75CECC9A248D263C48E9C3E9090ABEDF5B`.
 - Estado: versión con M3 en revisión académica.
 - La verificación externa de la caracterización EF 3.1 con M3 sigue pendiente.
 
@@ -21,6 +21,9 @@
 - Lista de siglas y primeras apariciones: Sí.
 - Bibliografía consolidada sin entradas duplicadas: Sí.
 - Cada referencia visible tiene cita de autor y año en el texto, tablas o apéndices: Sí.
+- Sin citas de entradas candidatas fuera de la bibliografía: Sí.
+- Justificación con fuentes y ámbitos diferenciados: Sí.
+- Muestreo de gases en Uganda y estimación de factores: Sí.
 - Figura 3 externa de Jjagwe y Figura 4 interna de muestreo: Sí.
 - Desarrollo único de NRCS y consistencias del capítulo de 2013: Sí.
 - Sustento de sensibilidad y estabilidad de conclusiones en 4.21: Sí.
