@@ -118,9 +118,17 @@ INTERNAL_CANDIDATE_REFERENCE_KEYS = {
 
 
 # El MASTER es una referencia protegida y no se corrige directamente. Estos
-# reemplazos se limitan a párrafos heredados concretos cuya redacción fue
-# revisada durante la Unidad 6; conservan cifras, citas y significado.
+# reemplazos recogen las correcciones académicas y bibliográficas del integral.
 MASTER_PARAGRAPH_OVERRIDES = {
+    28: (
+        "El Instituto Nacional de Estadística y Censos (INEC, 2024) estimó que en 2023 el hato bovino "
+        "de Costa Rica era de 1\u00a0510\u00a0563 cabezas. El ganado de leche y el de doble propósito "
+        "representaban en conjunto el 40,2 % del hato. El sector lácteo de Costa Rica, compuesto por "
+        "alrededor de 26 mil fincas y 2\u00a0500 empresas formales, beneficia directamente a unas 200 mil "
+        "familias en el país. Se calcula que esta industria contribuye aproximadamente con el 1 % del "
+        "Producto Interno Bruto (PIB), produciendo anualmente 1\u00a0148 millones de litros de leche y "
+        "generando exportaciones por un valor de $153 millones (Garza, 2021)."
+    ),
     29: (
         "La situación actual y futura de la ganadería depende de la presión ejercida por las fuerzas "
         "del mercado, influidas por factores como el cambio climático y el incremento de la demanda "
@@ -130,16 +138,34 @@ MASTER_PARAGRAPH_OVERRIDES = {
         "principales inconvenientes de esta actividad son los residuos generados, ya que se calcula "
         "que un rebaño de 20 vacas puede producir más de 500 kg de estiércol al día (Salazar, 2012)."
     ),
+    30: (
+        "Estos residuos contienen recursos que podrían cubrir la demanda de energía y nutrientes "
+        "esenciales para las plantas (Komakech et al., 2014), pero estos recursos se desperdician "
+        "cuando los desechos son arrojados a vertederos. Debido a esto, los residuos generados por los "
+        "sistemas de producción animal han sido empleados durante muchos años para incrementar la "
+        "productividad de las cosechas. Según el manejo de la finca, el purín puede contener estiércol, "
+        "agua de lavado y de lluvia, restos de alimento balanceado y material de cama (Rojas-Molina y "
+        "Elizondo-Salazar, 2020)."
+    ),
+    31: (
+        "El Instituto Meteorológico Nacional (IMN, 2021) documentó que los productores de leche de "
+        "Costa Rica recurrían cada vez más al riego de pasturas con purines. Kupper et al. (2020) "
+        "revisaron las emisiones de amoníaco y de gases de efecto invernadero (GEI) durante el "
+        "almacenamiento de purines. Para el aprovechamiento de los residuos sólidos mediante "
+        "lombricompostaje, Garro Alfaro (2017) recomienda precompostar la mezcla de estiércol y "
+        "residuos vegetales y dejarla enfriar antes de alimentar a las lombrices. El humus resultante "
+        "aporta nutrientes y su actividad microbiana favorece la disponibilidad de minerales para las "
+        "plantas."
+    ),
     32: (
-        "No obstante, el uso de purines o del estiércol bovino sin tratamiento previo influye en la "
-        "calidad del aire al aumentar las emisiones de amoníaco y óxido nitroso (Hou et al., 2015; "
-        "Zhou et al., 2017). Por su parte, el lombricompostaje, así como otros procesos de compostaje, "
-        "genera óxido nitroso, amoníaco y metano (IMN, 2021; Komakech et al., 2016). Por lo tanto, "
-        "estas prácticas contribuyen a las emisiones globales de gases de efecto invernadero (GEI). "
-        "Según el Instituto Meteorológico Nacional (IMN, 2021), las emisiones del sector agricultura "
-        "en 2017 fueron de 2\u00a0962,8 Gg de CO₂ eq, de las cuales el 7 % correspondió a la categoría "
-        "denominada gestión del estiércol. En ese mismo año, la emisión de metano de esta categoría "
-        "fue de 1,841 Gg de CH₄, de la cual el 11,6 % fue generado por el ganado de leche."
+        "El uso de purines o del estiércol bovino sin tratamiento previo influye en la calidad del aire "
+        "al aumentar las emisiones de amoníaco y óxido nitroso (Hou et al., 2015; Zhou et al., 2017). "
+        "Komakech et al. (2016) también registraron emisiones de metano, óxido nitroso y amoníaco "
+        "durante el lombricompostaje. En Costa Rica, la gestión del estiércol aportó 206,6 de los "
+        "2\u00a0962,8 Gg de CO₂ equivalente emitidos por el sector agrícola en 2017, es decir, el 7,0 % de "
+        "las emisiones de GEI del sector. Ese año, el ganado de leche aportó 0,214 de los 1,841 Gg de "
+        "CH₄ emitidos por la gestión del estiércol de todas las especies ganaderas, lo que representó "
+        "el 11,6 % del metano de esa categoría (IMN, 2021)."
     ),
     33: (
         "Por otra parte, la gestión inadecuada de estos residuos puede generar problemas ambientales, "
@@ -186,16 +212,17 @@ MASTER_PARAGRAPH_OVERRIDES = {
         "conocer el impacto ambiental derivado del manejo de residuos mediante estas dos prácticas."
     ),
     50: (
-        "De acuerdo con el Ministerio de Medio Ambiente y Medio Rural y Marino de España (2010), las "
-        "características de las excretas de los animales varían ampliamente según diversos factores. "
-        "Entre ellos destacan las condiciones del alojamiento, como la superficie disponible por "
-        "animal y el ancho y diseño de los pasillos; el tipo de animal, por ejemplo, vaca lechera, "
-        "novilla o ganado de engorde; y la composición de la dieta, con predominio de ensilado de maíz, "
-        "hierba o heno. Otros factores son la cantidad y calidad del material absorbente utilizado en "
-        "las camas, la frecuencia y el método de encamado, la regularidad de la limpieza y la "
-        "disponibilidad de mano de obra. Estos aspectos influyen directamente en la consistencia y "
-        "fluidez de las excretas y, por tanto, en el sistema de recolección, transporte y almacenamiento "
-        "de los residuos."
+        "El Ministerio de Medio Ambiente y Medio Rural y Marino (2010) caracteriza las excretas "
+        "ganaderas por su contenido de materia seca (MS), materia orgánica (MO), macronutrientes y "
+        "micronutrientes, así como por la posible presencia de metales pesados y pesticidas. La "
+        "composición varía con la especie, la edad del animal, la alimentación y la limpieza de las "
+        "instalaciones. El contenido de MS condiciona la elección del sistema de manejo y "
+        "almacenamiento."
+    ),
+    51: (
+        "En las explotaciones lecheras, el diseño del alojamiento, la cantidad y el tipo de material de "
+        "cama y la frecuencia de limpieza influyen en la consistencia de las excretas. Su fluidez "
+        "condiciona la forma de retirarlas, transportarlas y almacenarlas (Callejo Ramos, 2020)."
     ),
     52: (
         "El Servicio de Conservación de Recursos Naturales de los Estados Unidos "
@@ -204,6 +231,20 @@ MASTER_PARAGRAPH_OVERRIDES = {
         "semisólido, en forma de purín o líquido. En el material semisólido, el contenido de sólidos "
         "totales puede variar del 10 % a cerca del 22 % según la especie. Este intervalo orienta la "
         "selección de equipos de manejo y no define los límites de las rutas del ACV."
+    ),
+    53: (
+        "Callejo Ramos (2020) distingue el estiércol sólido del purín por su fluidez. El estiércol "
+        "sólido comprende heces y orina, con o sin restos de cama, que no fluyen por gravedad ni "
+        "admiten bombeo. El purín es una mezcla líquida de heces y orina que puede incluir agua y "
+        "restos de cama. Según esta definición, contiene hasta un 12 % de MS, fluye por gravedad y "
+        "puede bombearse."
+    ),
+    54: (
+        "Las aguas verdes proceden del lavado de los andenes de la sala de ordeño y del corral de "
+        "espera. Su volumen depende de la superficie lavada, del método y el equipo de limpieza y de "
+        "las prácticas del personal. Callejo Ramos (2020) señala un intervalo de 2,5 a 4 L/m² de "
+        "superficie lavada por ordeño. En este estudio se utilizó el volumen de lavado de la lechería "
+        "de Turrialba descrito en la sección 4.8."
     ),
     58: (
         "El lombricompostaje, que consiste en la biodegradación de residuos orgánicos mediante "
@@ -215,14 +256,13 @@ MASTER_PARAGRAPH_OVERRIDES = {
         "o en acuicultura (Komakech et al., 2014)."
     ),
     61: (
-        "En las fincas dedicadas a la ganadería lechera en Costa Rica se ha utilizado durante varios "
-        "años la práctica de aplicar purines a los campos de pastoreo. Estos pueden incluir estiércol, "
-        "aguas de lavado, agua de lluvia, restos de alimento balanceado y desechos de cama, entre otros "
-        "(IMN, 2021). Rojas y Elizondo (2020) describieron esta práctica como una alternativa ecológica "
-        "a la aplicación de fertilizantes químicos para aportar nutrientes a los forrajes destinados "
-        "a la alimentación animal. Los purines pueden aplicarse manualmente con palas y cubetas "
-        "o mediante una bomba de aspersión; la elección depende de las condiciones específicas de "
-        "manejo del estiércol en cada finca (Callejo, 2020)."
+        "Rojas-Molina y Elizondo-Salazar (2020) evaluaron el uso de purines como fuente de nutrientes "
+        "para el pasto Taiwán en la Estación Experimental Alfredo Volio Mata, en Ochomogo, Cartago. En "
+        "ese ensayo extrajeron los purines de un tanque de recolección. En otros sistemas de manejo, el "
+        "bombeo permite trasladar el purín de fosas interiores a depósitos exteriores (Callejo Ramos, "
+        "2020). Esta operación de trasvase es distinta de la aplicación por riego en pasturas descrita "
+        "para Costa Rica (IMN, 2021). En la lechería de Turrialba, el escenario A comprende la "
+        "aplicación de aguas verdes y el escenario B representa la alternativa de aplicar purines."
     ),
     64: (
         "El ACV es una herramienta que evalúa de forma integral los impactos ambientales asociados "
@@ -396,8 +436,10 @@ MASTER_PARAGRAPH_OVERRIDES = {
     100: (
         "La lechería de la Sede del Atlántico se ubicó aproximadamente a 630 m s. n. m., en las "
         "coordenadas 9°54'12,5\" N y 83°40'16,6\" O del sistema WGS84. Para la región de Turrialba, "
-        "Calderón y Chaves (2020) informaron una precipitación total anual promedio de 2.375,6 mm y, "
-        "en los meses más cálidos, promedios mensuales de temperatura máxima entre 28,2 °C y 28,5 °C. "
+        "Calderón Araya y Chaves Solera (2020) informaron una precipitación total anual promedio "
+        "de 2\u00a0375,6 mm en el período 2016–2019. Las medias mensuales de temperatura máxima "
+        "en abril, mayo y junio fueron de 28,2 °C, 28,5 °C y 28,3 °C, respectivamente. "
+        "Estos promedios regionales no describen las condiciones de cada jornada de muestreo. "
         "La lechería funcionó como un proyecto de vinculación remunerada externa, dedicado a la "
         "producción y venta de leche para fortalecer la investigación y la transferencia tecnológica "
         "dirigida a productores de Turrialba y Jiménez. La producción se realizó con semovientes de raza "
@@ -467,24 +509,12 @@ def add_master_paragraphs(document: Document, master: Document, indexes: range |
             raise RuntimeError(
                 f"La corrección académica gobernada del párrafo {index} no produjo cambios."
             )
-        if index == 28:
-            value = value.replace(
-                "Instituto Nacional de Estadística y Censo [INEC]",
-                "Instituto Nacional de Estadística y Censos (INEC)",
-                1,
-            )
-            value = (value.replace("1,510,563", "1\u00a0510\u00a0563")
-                     .replace("2.500 empresas", "2\u00a0500 empresas")
-                     .replace("1.148 millones", "1\u00a0148 millones"))
-        elif index == 29:
+        if index == 29:
             value = value.replace(
                 "Ministerio de Agricultura y Ganadería [MAG]",
                 "Ministerio de Agricultura y Ganadería (MAG)",
                 1,
             )
-        elif index == 31:
-            value = value.replace("IMN, 2021", "Instituto Meteorológico Nacional (IMN), 2021", 1)
-            value = value.replace("semi-comostada", "precompostada")
         elif index == 74:
             value = value.replace(
                 "Directrices del IPCC",
@@ -983,6 +1013,13 @@ def add_opening_chapters(document, master):
     document.add_paragraph(master_text(master, 94), style="Normal")
 
 
+def institutional_citation(entry, text: str) -> bool:
+    """Reconoce el desarrollo completo con la sigla y el año en un solo paréntesis."""
+    return entry.code in {"INEC", "IMN"} and bool(re.search(
+        re.escape(entry.first_mention.removesuffix(")")) + r", \d{4}\)", text
+    ))
+
+
 def first_mentions_are_valid(scope: list[str]) -> bool:
     """Comprueba automáticamente cada entrada gobernada realmente utilizada."""
     scope_text = "\n".join(scope)
@@ -1000,7 +1037,7 @@ def first_mentions_are_valid(scope: list[str]) -> bool:
             expected = rf"\({escaped_code}, por sus siglas en inglés(?:[;)])"
         else:
             expected = rf"\({escaped_code}\)"
-        if not re.search(expected, first_paragraph):
+        if not re.search(expected, first_paragraph) and not institutional_citation(entry, first_paragraph):
             return False
         if not entry.requires_english_notice and re.search(
             rf"\({escaped_code}, por sus siglas en inglés",
@@ -1089,7 +1126,7 @@ def introduce_unexpanded_acronyms(document):
             continue
         # Una cita puede añadir el año dentro del paréntesis o dividirse entre varios runs.
         base = re.escape(entry.first_mention.removesuffix(")"))
-        if re.search(base + r"(?=[;)])", first.text, re.IGNORECASE):
+        if institutional_citation(entry, first.text) or re.search(base + r"(?=[;)])", first.text, re.IGNORECASE):
             continue
         for node in first._p.xpath(".//w:t"):
             value = node.text or ""
@@ -1402,8 +1439,6 @@ def validate_chapter_assets(actual, chapters):
 
 # Formas de autor que difieren de la entrada bibliográfica en las citas del manuscrito.
 CITATION_ALIASES = {
-    "Calderón Araya": "Calderón y Chaves",
-    "Callejo Ramos": "Callejo",
     "Intergovernmental Panel on Climate Change": "IPCC",
     "European Environment Agency": "EMEP/EEA",
     "Instituto Meteorológico Nacional": "IMN",
@@ -1417,15 +1452,20 @@ def uncited_references(references, visible):
     """Busca autor y año en prosa, tablas y apéndices, fuera de la lista bibliográfica."""
     missing = []
     for reference in references:
-        author = reference.split(". (", 1)[0].split(",", 1)[0]
-        names = {author, CITATION_ALIASES.get(author, author)}
-        year = re.search(r"\. \((\d{4}[ab]?)", reference)
-        # Admite citas narrativas, parentéticas y el aviso de sigla inglesa del NRCS.
-        pattern = (
-            rf"\b(?:{'|'.join(map(re.escape, names))})\b"
-            r"(?: et al\.| (?:y|&) [\w-]+|, por sus siglas en inglés)?"
-            r"\)?[,;]? \(?"
-        )
+        authors, _, publication = reference.partition(". (")
+        author = authors.split(",", 1)[0]
+        year = re.match(r"(\d{4}[ab]?)\b", publication)
+        # En las referencias de dos autores se exigen ambos apellidos tal como
+        # figuran en el registro, incluidos espacios, tildes y guiones.
+        if authors.count(",") == 3 and ", & " in authors:
+            second = authors.split(", & ")[1].split(",", 1)[0]
+            name = rf"{re.escape(author)} (?:y|&) {re.escape(second)}"
+        else:
+            names = {author, CITATION_ALIASES.get(author, author)}
+            name = rf"(?:{'|'.join(map(re.escape, names))})"
+            if ", & " in authors:
+                name += r" et al\."
+        pattern = rf"\b{name}(?:, por sus siglas en inglés)?\)?[,;]? \(?"
         if not year or not re.search(pattern + year[1] + r"\b", visible):
             missing.append(reference)
     return missing

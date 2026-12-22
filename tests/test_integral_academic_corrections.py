@@ -29,7 +29,7 @@ class IntegralAcademicCorrectionsTests(unittest.TestCase):
     def test_corrected_narrative_citations_are_present(self) -> None:
         for citation in (
             "Vargas Sarmiento (2023)",
-            "Rojas y Elizondo (2020)",
+            "Rojas-Molina y Elizondo-Salazar (2020)",
             "Komakech et al. (2015)",
             "International Organization for Standardization, 2006",
         ):
@@ -38,8 +38,10 @@ class IntegralAcademicCorrectionsTests(unittest.TestCase):
 
     def test_climate_values_are_preserved_with_defined_meaning(self) -> None:
         paragraph = integral.MASTER_PARAGRAPH_OVERRIDES[100]
-        self.assertIn("precipitación total anual promedio de 2.375,6 mm", paragraph)
-        self.assertIn("promedios mensuales de temperatura máxima entre 28,2 °C y 28,5 °C", paragraph)
+        self.assertIn("Calderón Araya y Chaves Solera (2020)", paragraph)
+        self.assertIn("precipitación total anual promedio de 2\u00a0375,6 mm en el período 2016–2019", paragraph)
+        self.assertIn("medias mensuales de temperatura máxima en abril, mayo y junio", paragraph)
+        self.assertIn("28,2 °C, 28,5 °C y 28,3 °C, respectivamente", paragraph)
 
     def test_jjagwe_warning_preserves_approved_benchmark(self) -> None:
         paragraph = integral.MASTER_PARAGRAPH_OVERRIDES[86]

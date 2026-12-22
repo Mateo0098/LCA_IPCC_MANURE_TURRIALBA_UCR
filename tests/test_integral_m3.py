@@ -53,6 +53,8 @@ def test_validation_rejects_a_false_attribution_to_simapro(tmp_path, chapters):
 
 
 @pytest.mark.parametrize(("original", "replacement", "failure"), [
+    ("Calderón Araya y Chaves Solera (2020)", "Calderón Araya y Chaves (2020)", "Cada referencia"),
+    ("INEC, 2024", "INEC, 2023", "Cada referencia"),
     ("figura 3 del artículo", "Figura 4 del artículo", "Figura 3 externa"),
     ("La Figura 4 ilustra", "La Figura 3 ilustra", "Figura 3 externa"),
     ("(NRCS, por sus siglas en inglés", "(Servicio de Conservación de Recursos Naturales "
@@ -96,6 +98,38 @@ def test_reference_check_reads_appendix_cells_but_excludes_bibliography():
     assert integral.uncited_references([reference], "\n".join(integral.acronym_scope(doc))) == [reference]
     cell.text = "IMN (2026)"
     assert not integral.uncited_references([reference], "\n".join(integral.acronym_scope(doc)))
+
+
+@pytest.mark.parametrize(("key", "valid", "invalid"), [
+    ("CalderonChaves2020", "Calderón Araya y Chaves Solera (2020)", "Calderón y Chaves (2020)"),
+    ("RojasElizondo2020", "(Rojas-Molina y Elizondo-Salazar, 2020)", "(Rojas y Elizondo, 2020)"),
+    ("RojasElizondo2020", "Rojas-Molina y Elizondo-Salazar (2020)", "Rojas-Molina (2020)"),
+    ("Callejo2020", "(IMN, 2021; Callejo Ramos, 2020)", "(Callejo, 2020)"),
+    ("INEC2023", "(INEC, 2024)", "(INEC, 2023)"),
+    ("IMN2021", "IMN (2021)", "IMN (2026)"),
+    ("Garro2016", "Garro Alfaro (2017)", "Garro Alfaro (2016)"),
+    ("MARM2010", "Ministerio de Medio Ambiente y Medio Rural y Marino (2010)", "MARM (2010)"),
+])
+def test_registry_requires_matching_authors_and_year(key, valid, invalid):
+    entry = next(e for e in integral.read_reference_registry() if e["key"] == key)
+    references = [entry["reference"].replace("*", "")]
+    assert not integral.uncited_references(references, valid)
+    assert integral.uncited_references(references, invalid) == references
+    doc = Document()
+    doc.add_paragraph("9. Referencias")
+    doc.add_paragraph(references[0])
+    doc.add_paragraph(valid)
+    assert integral.uncited_references(references, "\n".join(integral.acronym_scope(doc))) == references
+
+
+@pytest.mark.parametrize("index", [28, 31])
+def test_institution_and_year_share_one_parenthesis(index):
+    doc = Document()
+    original = integral.MASTER_PARAGRAPH_OVERRIDES[index]
+    paragraph = doc.add_paragraph(original)
+    integral.introduce_unexpanded_acronyms(doc)
+    assert paragraph.text == original
+    assert integral.first_mentions_are_valid([original])
 
 
 def test_chapter_manifest_update_preserves_integral_and_other_chapters(tmp_path, monkeypatch):

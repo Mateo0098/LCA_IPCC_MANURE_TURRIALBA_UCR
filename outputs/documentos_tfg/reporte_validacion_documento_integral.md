@@ -1,7 +1,7 @@
 # Validación del manuscrito integral con M3
 
 - Documento: [TFG_ACV_Estiercol_INTEGRAL_M3.docx](TFG_ACV_Estiercol_INTEGRAL_M3.docx).
-- SHA-256: `2E2A64A53E9A1F7A09A01143B431E371B4E6C06BB96CC79CE15DB0F2D1E6833B`.
+- SHA-256: `EBD48CFCC5AAF7D1F1AB8A79B972B96AC0B2B08F8E99D5F555F85FFEEA1169DB`.
 - Estado: versión con M3 en revisión académica.
 - La verificación externa de la caracterización EF 3.1 con M3 sigue pendiente.
 

@@ -24,7 +24,10 @@ M3-08C1 en `f9a48ca1c0849a35ec48edb977d4bcb5b12aac07`. M3-08D ensambla el
 manuscrito integral con M3. La revisión de M3-08D confirmó los contenidos
 científicos de los capítulos y solicitó correcciones de referencias, siglas,
 sensibilidad, lectura de las cargas y diagrama de fronteras. M3-08D1 incorpora
-esas correcciones. El ensamblaje continúa en revisión supervisora.
+esas correcciones. ChatGPT aprobó el ensamblaje M3-08D y M3-08D1 en
+`3d320ef7891ea18b45bb76c057b195cc3a9e51b2`. La versión académica sigue
+en revisión. M3-09A, dedicada a siete fuentes del contexto ganadero y del
+manejo de excretas, queda en revisión supervisora.
 La consulta al CIA sobre la comparabilidad analítica de M1 y la verificación
 Python–SimaPro con M3 siguen pendientes.
 
@@ -54,7 +57,7 @@ PROVISIONAL M1–M2 ni anticipan resultados de M3 o de la repetición de SimaPro
 | OBS-13 | Unidad 3B | Cerrada tras revisión supervisora; se conserva el límite de identificación del horno | Catálogo fotográfico, registro primario y generador de figuras integrales |
 | OBS-14 | Unidad 4A | Cerrada tras revisión supervisora | Generador integral, utilidad OMML y reglas de formato Word |
 | OBS-15 | Unidad 4B | Cerrada tras revisión supervisora en la Unidad 6 | Registro bibliográfico, factores IMN y generadores académicos |
-| OBS-16 | Unidades 5A–5B y M3-08B–D | Contraste de N actualizado en los capítulos aprobados e incorporado al integral en las secciones 4.13, 5.2 y 6.2.1 y los apéndices G y H. Revisión del ensamblaje pendiente. Sigue pendiente la comparabilidad analítica de M1 líquido | Capítulos M3, decisiones metodológicas, balance de N, sensibilidades y fuentes experimentales |
+| OBS-16 | Unidades 5A–5B y M3-08B–D | Contraste de N actualizado en los capítulos aprobados e incorporado al integral en las secciones 4.13, 5.2 y 6.2.1 y los apéndices G y H. Ensamblaje M3-08D y M3-08D1 aprobado. Sigue pendiente la comparabilidad analítica de M1 líquido | Capítulos M3, decisiones metodológicas, balance de N, sensibilidades y fuentes experimentales |
 
 ## Integración experimental de M3
 
@@ -78,8 +81,9 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-Someter a revisión supervisora la corrección M3-08D1 del ensamblaje y sus controles de
-referencias, estructura, continuidad y correspondencia entre objetivos y evidencia.
+Revisar el cotejo bibliográfico y las correcciones de M3-09A en las secciones
+1.1, 2.1, 2.2.2 y 4.2. Quedan para otra unidad las demás fuentes y la
+atribución al JRC en las Tablas 6 y 21.
 
 ## Dependencias y bloqueos
 
@@ -93,7 +97,7 @@ referencias, estructura, continuidad y correspondencia entre objetivos y evidenc
 
 ## Próximos hitos
 
-1. Revisar el ensamblaje M3-08D, las referencias y la correspondencia de objetivos.
+1. Revisar las siete referencias y sus pasajes en el integral de M3-09A.
 2. Completar, antes de la versión definitiva, los pendientes bibliográficos
    específicos conservados en `docs/REFERENCIAS_TFG.md`.
 3. Efectuar después de M3 la revisión editorial e institucional final del
