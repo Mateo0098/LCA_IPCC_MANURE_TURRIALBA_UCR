@@ -99,7 +99,7 @@ REQUIRED_REFERENCE_KEYS = {
     "MARM2010",
     "Moller2004",
     "Monteny1998",
-    "NRCS2009",
+    "NRCS2013",
     "RojasElizondo2020",
     "Salazar2012",
     "SanchezBrenes2026",
@@ -137,7 +137,7 @@ MASTER_PARAGRAPH_OVERRIDES = {
         "genera óxido nitroso, amoníaco y metano (IMN, 2021; Komakech et al., 2016). Por lo tanto, "
         "estas prácticas contribuyen a las emisiones globales de gases de efecto invernadero (GEI). "
         "Según el Instituto Meteorológico Nacional (IMN, 2021), las emisiones del sector agricultura "
-        "en 2017 fueron de 2962,8 Gg de CO₂ eq, de las cuales el 7 % correspondió a la categoría "
+        "en 2017 fueron de 2\u00a0962,8 Gg de CO₂ eq, de las cuales el 7 % correspondió a la categoría "
         "denominada gestión del estiércol. En ese mismo año, la emisión de metano de esta categoría "
         "fue de 1,841 Gg de CH₄, de la cual el 11,6 % fue generado por el ganado de leche."
     ),
@@ -198,15 +198,12 @@ MASTER_PARAGRAPH_OVERRIDES = {
         "de los residuos."
     ),
     52: (
-        "De acuerdo con el Servicio de Conservación de Recursos Naturales de los Estados Unidos "
-        "(NRCS, 2009), el Departamento de Agricultura de los Estados Unidos (USDA) clasifica las "
-        "excretas bovinas según el porcentaje de materia seca (MS). Se reconocen tres categorías: "
-        "sólidas (más del 20 % de MS), semisólidas (10–22 % de MS) y líquidas o semilíquidas (0–15 % "
-        "de MS). Los residuos sólidos pueden almacenarse en pilas y manipularse con un cargador frontal "
-        "de tractor. Los residuos líquidos requieren bombas de succión o la adición de material "
-        "absorbente para facilitar su manejo. Por su parte, los residuos semisólidos presentan "
-        "variabilidad según el tipo de sólidos y su rango de MS (10–20 %), por lo que el porcentaje de "
-        "MS no determina de manera uniforme sus propiedades de manejo."
+        "El Servicio de Conservación de Recursos Naturales de los Estados Unidos "
+        "(NRCS, por sus siglas en inglés; 2013, apartado 651.1101) distingue cuatro consistencias "
+        "del estiércol según su comportamiento durante el manejo. El estiércol puede ser sólido, "
+        "semisólido, en forma de purín o líquido. En el material semisólido, el contenido de sólidos "
+        "totales puede variar del 10 % a cerca del 22 % según la especie. Este intervalo orienta la "
+        "selección de equipos de manejo y no define los límites de las rutas del ACV."
     ),
     58: (
         "El lombricompostaje, que consiste en la biodegradación de residuos orgánicos mediante "
@@ -248,7 +245,7 @@ MASTER_PARAGRAPH_OVERRIDES = {
     ),
     66: (
         "La metodología de ACV para sistemas de gestión de residuos, conforme a la norma ISO 14040 "
-        "(International Organization for Standardization, 2006), comprende cuatro fases "
+        "(International Organization for Standardization, 2006a), comprende cuatro fases "
         "interrelacionadas. La primera es la definición clara del objetivo y el alcance del estudio, "
         "que incluye la selección de una unidad funcional, entendida como una descripción cuantificada "
         "del desempeño del sistema de producto. En esta fase se identifican los escenarios que se "
@@ -388,8 +385,8 @@ MASTER_PARAGRAPH_OVERRIDES = {
         "El resumen de Jjagwe et al. (2019) imprime emisiones acumuladas de 102 g CO₂/kg de residuo, "
         "7,6 g CH₄/kg de residuo y 3,943 × 10⁻⁵ g N₂O/kg de residuo en base seca, además de indicar que "
         "no se detectó NH₃. La cifra impresa de N₂O no coincide con la escala presentada en los "
-        "resultados del artículo; por ello, el contraste de este TFG conserva el valor aprobado de "
-        "39,43 mg N₂O/kg y documenta la discrepancia en la sección de resultados, sin tratarla como una "
+        "resultados del artículo. Las secciones 4.20 y 6.1 explican la discrepancia y la elección de "
+        "39,43 mg N₂O/kg de materia seca para el contraste, sin tratarla como una "
         "validación del modelo. En comparación con otros métodos de manejo, el lombricompostaje mostró "
         "potencial para conservar nutrientes y reducir emisiones de gases de efecto invernadero. Estos "
         "resultados son relevantes porque los datos de emisiones y distribución de nutrientes pueden "
@@ -476,6 +473,9 @@ def add_master_paragraphs(document: Document, master: Document, indexes: range |
                 "Instituto Nacional de Estadística y Censos (INEC)",
                 1,
             )
+            value = (value.replace("1,510,563", "1\u00a0510\u00a0563")
+                     .replace("2.500 empresas", "2\u00a0500 empresas")
+                     .replace("1.148 millones", "1\u00a0148 millones"))
         elif index == 29:
             value = value.replace(
                 "Ministerio de Agricultura y Ganadería [MAG]",
@@ -484,9 +484,7 @@ def add_master_paragraphs(document: Document, master: Document, indexes: range |
             )
         elif index == 31:
             value = value.replace("IMN, 2021", "Instituto Meteorológico Nacional (IMN), 2021", 1)
-        elif index == 52:
-            value = value.replace("(NRCS, 2009)", "(NRCS, por sus siglas en inglés; 2009)")
-            value = value.replace("(USDA)", "(USDA, por sus siglas en inglés)")
+            value = value.replace("semi-comostada", "precompostada")
         elif index == 74:
             value = value.replace(
                 "Directrices del IPCC",
@@ -494,7 +492,7 @@ def add_master_paragraphs(document: Document, master: Document, indexes: range |
                 "(IPCC, por sus siglas en inglés)",
                 1,
             )
-        values.append(value)
+        values.append(re.sub(r"(?<=\d)%", " %", value))
     add_text(document, [value for value in values if value])
 
 
@@ -627,7 +625,7 @@ def configure_page_numbering(document: Document) -> None:
 def generate_system_boundary_figure(destination: Path) -> None:
     """Reconstruye las fronteras vigentes de ambos escenarios desde código."""
 
-    def box(axis, x, y, width, height, text, *, facecolor="#EAF2F8", fontsize=8.5):
+    def box(axis, x, y, width, height, text, *, facecolor="#EAF2F8", fontsize=9):
         patch = FancyBboxPatch(
             (x, y),
             width,
@@ -671,48 +669,55 @@ def generate_system_boundary_figure(destination: Path) -> None:
         axis.set_ylim(0, 1)
         axis.axis("off")
         axis.add_patch(Rectangle((0.025, 0.07), 0.95, 0.84, fill=False, linewidth=1.4, edgecolor="#2E75B6"))
-        axis.text(0.5, 0.955, title, ha="center", va="top", fontsize=11, fontweight="bold")
-        axis.text(0.965, 0.925, "Frontera del sistema", ha="right", va="bottom", fontsize=7.5, color="#2E75B6")
+        axis.text(0.045, 0.955, title, ha="left", va="center", fontsize=11, fontweight="bold")
+        axis.text(0.965, 0.955, "Frontera del sistema", ha="right", va="center", fontsize=8.5, color="#2E75B6")
 
     context = methodology_source.methodology_context()
     reference = context["flujo_referencia"]
     fresh = significant(reference, 5)
     collected = significant(reference * context["fraccion_recolectada"], 5)
     residual = significant(reference * context["fraccion_remanente"], 5)
-    fig, axes = plt.subplots(2, 1, figsize=(10, 9.2))
+    fig, axes = plt.subplots(2, 1, figsize=(9, 8.4), height_ratios=(1.25, 1))
 
     ax = axes[0]
     prepare_axis(ax, "Escenario A: ruta sólida y ruta de aguas verdes")
-    box(ax, 0.36, 0.76, 0.28, 0.09, f"Flujo común de estiércol fresco\n{fresh} kg/año", facecolor="#F3F6F8")
-    ax.text(0.50, 0.69, "Separación física durante la limpieza", ha="center", va="center", fontsize=7.5, fontstyle="italic")
-    box(ax, 0.11, 0.49, 0.25, 0.10, "A1: Precomposteo")
-    box(ax, 0.11, 0.21, 0.25, 0.10, "A2: Lombricompostaje")
-    box(ax, 0.64, 0.49, 0.25, 0.10, "A3: Almacenamiento\nde aguas verdes")
-    box(ax, 0.64, 0.21, 0.25, 0.10, "A4: Aplicación de aguas verdes\nen campos de pastoreo")
-    arrow(ax, (0.46, 0.76), (0.235, 0.59), text=f"Fracción paleada\n{collected} kg/año", text_offset=(-0.06, 0.035))
-    arrow(ax, (0.54, 0.76), (0.765, 0.59), text=f"Fracción remanente\n{residual} kg/año", text_offset=(0.06, 0.035))
-    arrow(ax, (0.235, 0.49), (0.235, 0.31))
-    arrow(ax, (0.765, 0.49), (0.765, 0.31))
-    arrow(ax, (0.97, 0.54), (0.89, 0.54), text="Agua de lavado", text_offset=(0.0, 0.045))
-    arrow(ax, (0.11, 0.525), (0.055, 0.40), text="Drenaje a suelo agrícola\no matorral", text_offset=(0.035, -0.01), style="--")
-    ax.text(0.90, 0.64, "Electricidad", ha="center", va="center", fontsize=7.5)
-    arrow(ax, (0.88, 0.62), (0.85, 0.59))
-    ax.text(0.765, 0.14, "Diésel", ha="center", va="center", fontsize=7.5)
-    arrow(ax, (0.765, 0.16), (0.765, 0.21))
-    ax.text(0.235, 0.13, "Lombricompost", ha="center", va="center", fontsize=7.5)
-    arrow(ax, (0.235, 0.21), (0.235, 0.16))
-    arrow(ax, (0.36, 0.54), (0.45, 0.54), text="Emisiones", text_offset=(0.0, 0.035), style="--")
-    arrow(ax, (0.36, 0.26), (0.45, 0.26), text="Emisiones", text_offset=(0.0, 0.035), style="--")
-    arrow(ax, (0.64, 0.54), (0.55, 0.54), text="Emisiones", text_offset=(0.0, 0.035), style="--")
-    arrow(ax, (0.64, 0.26), (0.55, 0.26), text="Emisiones", text_offset=(0.0, 0.035), style="--")
+    box(ax, 0.35, 0.77, 0.30, 0.09, f"Flujo común de estiércol fresco\n{fresh} kg/año", facecolor="#F3F6F8")
+    ax.text(0.50, 0.69, "Separación física durante la limpieza", ha="center", va="center", fontsize=8, fontstyle="italic")
+    box(ax, 0.20, 0.49, 0.20, 0.10, "A1: Precomposteo")
+    box(ax, 0.20, 0.21, 0.20, 0.10, "A2: Lombricompostaje")
+    box(ax, 0.60, 0.49, 0.20, 0.10, "A3: Almacenamiento\nde aguas verdes")
+    box(ax, 0.59, 0.20, 0.22, 0.12, "A4: Aplicación de aguas\nverdes en campos\nde pastoreo")
+    for x, edge, label in (
+        (0.30, 0.335, f"Fracción paleada\n{collected} kg/año"),
+        (0.70, 0.665, f"Fracción remanente\n{residual} kg/año"),
+    ):
+        ax.plot([edge, x], [0.815, 0.815], color="#263238", lw=1.2)
+        arrow(ax, (x, 0.821), (x, 0.605))
+        ax.text(0.18 if x < 0.5 else 0.82, 0.80, label, ha="center", va="center", fontsize=8.5)
+        arrow(ax, (x, 0.475), (x, 0.335))
+    # Márgenes independientes de las conexiones verticales de cada ruta.
+    arrow(ax, (0.185, 0.54), (0.045, 0.54), style="--")
+    ax.text(0.11, 0.445, "Drenaje a suelo\nagrícola o\nmatorral", ha="center", va="center", fontsize=8.5)
+    arrow(ax, (0.955, 0.51), (0.815, 0.51))
+    ax.text(0.89, 0.445, "Agua de\nlavado", ha="center", va="center", fontsize=8.5)
+    ax.text(0.89, 0.64, "Electricidad", ha="center", va="center", fontsize=8.5)
+    arrow(ax, (0.955, 0.57), (0.815, 0.57))
+    ax.text(0.70, 0.11, "Diésel", ha="center", va="center", fontsize=8.5)
+    arrow(ax, (0.70, 0.13), (0.70, 0.185))
+    ax.text(0.30, 0.11, "Lombricompost", ha="center", va="center", fontsize=8.5)
+    arrow(ax, (0.30, 0.195), (0.30, 0.13))
+    for y in (0.54, 0.26):
+        arrow(ax, (0.415, y), (0.495, y), style="--")
+        arrow(ax, (0.575, y), (0.505, y), style="--")
+        ax.text(0.50, y + 0.04, "Emisiones", ha="center", va="center", fontsize=8.5)
 
     ax = axes[1]
     prepare_axis(ax, "Escenario B: almacenamiento y aplicación de purines")
-    box(ax, 0.08, 0.54, 0.25, 0.12, f"Flujo común de estiércol fresco\n{fresh} kg/año", facecolor="#F3F6F8")
+    box(ax, 0.07, 0.54, 0.25, 0.12, f"Flujo común de\nestiércol fresco\n{fresh} kg/año", facecolor="#F3F6F8")
     box(ax, 0.40, 0.54, 0.22, 0.12, "B1: Almacenamiento\nde purines")
     box(ax, 0.70, 0.54, 0.24, 0.12, "B2: Aplicación de purines\nen campo de pastoreo")
-    arrow(ax, (0.33, 0.60), (0.40, 0.60))
-    arrow(ax, (0.62, 0.60), (0.70, 0.60))
+    arrow(ax, (0.335, 0.60), (0.385, 0.60))
+    arrow(ax, (0.635, 0.60), (0.685, 0.60))
     arrow(ax, (0.51, 0.80), (0.51, 0.66), text="Agua de lavado", text_offset=(0.09, 0.0))
     ax.text(0.46, 0.43, "Electricidad", ha="center", va="center", fontsize=7.5)
     arrow(ax, (0.46, 0.46), (0.46, 0.54))
@@ -720,9 +725,9 @@ def generate_system_boundary_figure(destination: Path) -> None:
     arrow(ax, (0.77, 0.46), (0.77, 0.54))
     ax.text(0.50, 0.22, "Se cuantifican emisiones de manejo y consumos operativos dentro de la frontera.", ha="center", va="center", fontsize=8)
     arrow(ax, (0.57, 0.54), (0.57, 0.31), text="Emisiones", text_offset=(0.065, 0.0), style="--")
-    arrow(ax, (0.88, 0.54), (0.88, 0.31), text="Emisiones", text_offset=(0.065, 0.0), style="--")
+    arrow(ax, (0.85, 0.525), (0.85, 0.31), text="Emisiones", text_offset=(0.065, 0.0), style="--")
 
-    fig.subplots_adjust(left=0.03, right=0.97, top=0.98, bottom=0.03, hspace=0.10)
+    fig.subplots_adjust(left=0.03, right=0.97, top=0.98, bottom=0.03, hspace=0.01)
     fig.savefig(destination, dpi=300, bbox_inches="tight", metadata={"Date": None})
     plt.close(fig)
 
@@ -957,7 +962,7 @@ def add_opening_chapters(document, master):
         document,
         [
             "El método de Huella Ambiental 3.1 (EF 3.1, por sus siglas en inglés) pertenece a la fase de Evaluación del Impacto del Ciclo de Vida. Su función es aplicar factores de caracterización que relacionan la masa de cada flujo elemental, su compartimento ambiental y una categoría de impacto con un indicador común (Andreasi Bassi et al., 2023). En este TFG se utilizan únicamente cambio climático, eutrofización terrestre y eutrofización marina, expresadas respectivamente en kg CO₂-eq, mol N-eq y kg N-eq. El potencial de calentamiento global (PCG) expresa, en una base común de CO₂ equivalente, la contribución relativa de los gases de efecto invernadero al cambio climático durante el horizonte temporal definido por el método.",
-            "La secuencia conceptual es flujo elemental por factor de caracterización igual a contribución a la categoría de impacto. Emitir una masa de CH₄, N₂O, NH₃, NOx o NO₃⁻ pertenece al inventario modelado; convertirla en una contribución potencial a cambio climático o eutrofización pertenece a la caracterización. EF 3.1 no estima ni genera las emisiones. Esta relación se implementó de forma reproducible en Python a partir de la identidad del flujo, el compartimento y la categoría; La verificación externa de esta corrida se describe en el alcance de la discusión.",
+            "La secuencia conceptual es flujo elemental por factor de caracterización igual a contribución a la categoría de impacto. Emitir una masa de CH₄, N₂O, NH₃, NOx o NO₃⁻ pertenece al inventario modelado; convertirla en una contribución potencial a cambio climático o eutrofización pertenece a la caracterización. EF 3.1 no estima ni genera las emisiones. Esta relación se implementó de forma reproducible en Python a partir de la identidad del flujo, el compartimento y la categoría. La verificación externa de la corrida M3 está pendiente, como se indica en la sección 6.3.",
         ],
     )
     document.add_heading("2.5.2 Factores oficiales nacionales para recursos operativos", level=3)
@@ -1025,7 +1030,8 @@ RESULTS_LABELS = {
 
 def renumber(text, labels):
     """Aplica cada correspondencia una vez, incluso si coincide con otro rótulo de origen."""
-    pattern = r"(?<!\w)(?:" + "|".join(re.escape(label) for label in labels) + r")(?!\w)"
+    alternatives = sorted(labels, key=len, reverse=True)
+    pattern = r"(?<!\w)(?:" + "|".join(map(re.escape, alternatives)) + r")(?!\w)"
     return re.sub(pattern, lambda match: labels[match[0]], text)
 
 
@@ -1078,13 +1084,19 @@ def introduce_unexpanded_acronyms(document):
         if not bibliography:
             paragraphs.append(paragraph)
     for entry in ACRONYMS:
-        for node in (node for p in paragraphs for node in p._p.xpath(".//w:t")):
+        first = next((p for p in paragraphs if acronym_is_used(p.text, entry.code)), None)
+        if first is None:
+            continue
+        # Una cita puede añadir el año dentro del paréntesis o dividirse entre varios runs.
+        base = re.escape(entry.first_mention.removesuffix(")"))
+        if re.search(base + r"(?=[;)])", first.text, re.IGNORECASE):
+            continue
+        for node in first._p.xpath(".//w:t"):
             value = node.text or ""
             if not acronym_is_used(value, entry.code):
                 continue
-            if entry.first_mention.casefold() not in value.casefold():
-                pattern = rf"(?<![\w]){re.escape(entry.code)}(?![\w])"
-                node.text = re.sub(pattern, lambda _: entry.first_mention, value, count=1)
+            pattern = rf"(?<!\w){re.escape(entry.code)}(?!\w)"
+            node.text = re.sub(pattern, lambda _: entry.first_mention, value, count=1)
             break
 
 
@@ -1257,11 +1269,27 @@ def build_document(destination: Path, assets: Path) -> None:
     format_chapter_content(document, start, {
         **METHODOLOGY_LABELS,
         "secciones 17 y 18": "secciones 4.17 y 4.18",
-        "Figura 3 y el potencial": "tercera figura del artículo y el potencial",
+        "Figura 3 y el potencial": (
+            "figura 3 del artículo de Jjagwe et al. (2019, sección 3.3) y el potencial"
+        ),
+        "La selección de 39,43 mg/kg constituye una resolución explícita de esa discrepancia.": (
+            "En los resultados, los autores comunican aproximadamente 40 mg N₂O/kg de materia seca."
+        ),
         "dos porciones destinadas a incineración": "dos porciones (BI31 y BI32) destinadas a incineración",
         "La verificación de la caracterización EF 3.1 en SimaPro para la corrida M3 queda pendiente.":
             "El estado de la verificación externa se describe en la sección 6.3.",
     }, chapter=4)
+    sensitivity = next(p for p in document.paragraphs[start:] if p.text.startswith("4.21 "))
+    rationale = document.add_paragraph(
+        "Para evaluar la estabilidad de las conclusiones se comprobó si cambiaba el orden de los "
+        "escenarios al variar los supuestos de mayor influencia. El manual del ILCD "
+        "(European Commission, 2010, apartado 9.3.3, p. 295) vincula esta comprobación con la "
+        "interpretación del ACV en la norma ISO 14044:2006 (International Organization for "
+        "Standardization, 2006b). Se evaluaron variaciones individuales y conjuntas del MCF y de B₀, "
+        "un régimen alternativo de bombeo y cambios en la generación diaria de estiércol y en su concentración de N. "
+        "Las cargas líquidas se examinaron por separado en un diagnóstico sin cierre del balance de N."
+    )
+    sensitivity._p.addnext(rationale._p)
     lab_intro = next(p for p in document.paragraphs[start:]
                      if p.text.startswith("Los datos de entrada del ICV"))
     lab_intro.add_run(" El Centro de Investigaciones Agronómicas (CIA) aportó determinaciones de nitrógeno.")
@@ -1292,6 +1320,11 @@ def build_document(destination: Path, assets: Path) -> None:
     results_source.add_discussion_body(document, ledger, liquid, comparisons, thresholds, benchmark, a2_experimental_n)
     format_chapter_content(document, start, {
         **RESULTS_LABELS,
+        "Los decimales adicionales de las medias en la metodología permiten reproducir el cálculo.": (
+            "Las Tablas 1 y 20 presentan medias integradas. Para reproducir las cargas de M2 y M3 "
+            "por separado se necesitan las medias sin redondear de los registros electrónicos de cada "
+            "campaña. La Tabla 29 impresa por sí sola no permite reconstruirlas."
+        ),
         "La comprobación externa en SimaPro de la corrida con M3 está pendiente.":
             "El alcance de la comprobación externa se detalla en la sección 6.3.",
     }, chapter=6, offset=3)
@@ -1367,6 +1400,46 @@ def validate_chapter_assets(actual, chapters):
     return True
 
 
+# Formas de autor que difieren de la entrada bibliográfica en las citas del manuscrito.
+CITATION_ALIASES = {
+    "Calderón Araya": "Calderón y Chaves",
+    "Callejo Ramos": "Callejo",
+    "Intergovernmental Panel on Climate Change": "IPCC",
+    "European Environment Agency": "EMEP/EEA",
+    "Instituto Meteorológico Nacional": "IMN",
+    "Instituto Nacional de Estadística y Censos": "INEC",
+    "Ministerio de Agricultura y Ganadería": "MAG",
+    "Natural Resources Conservation Service": "NRCS",
+}
+
+
+def uncited_references(references, visible):
+    """Busca autor y año en prosa, tablas y apéndices, fuera de la lista bibliográfica."""
+    missing = []
+    for reference in references:
+        author = reference.split(". (", 1)[0].split(",", 1)[0]
+        names = {author, CITATION_ALIASES.get(author, author)}
+        year = re.search(r"\. \((\d{4}[ab]?)", reference)
+        # Admite citas narrativas, parentéticas y el aviso de sigla inglesa del NRCS.
+        pattern = (
+            rf"\b(?:{'|'.join(map(re.escape, names))})\b"
+            r"(?: et al\.| (?:y|&) [\w-]+|, por sus siglas en inglés)?"
+            r"\)?[,;]? \(?"
+        )
+        if not year or not re.search(pattern + year[1] + r"\b", visible):
+            missing.append(reference)
+    return missing
+
+
+def section_text(paragraphs, number):
+    start = next((i for i, text in enumerate(paragraphs) if text.startswith(number + " ")), None)
+    if start is None:
+        return ""
+    end = next((i for i in range(start + 1, len(paragraphs))
+                if re.match(r"^\d+\.(?:\d+\.?)* ", paragraphs[i])), len(paragraphs))
+    return "\n".join(paragraphs[start + 1:end])
+
+
 def validate_document(path: Path, chapters, master: Path = MASTER):
     with ZipFile(path) as package:
         intact = package.testzip() is None
@@ -1398,6 +1471,12 @@ def validate_document(path: Path, chapters, master: Path = MASTER):
     expected_conclusions = [text for _, _, _, text in conclusions_source.m3_conclusions()]
     expected_references = ["".join(entry["reference"].split("*"))
                            for entry in visible_reference_entries(read_reference_registry())]
+    references = [p.text for p in document.paragraphs if p.style.name == "Referencia bibliográfica"]
+    missing_citations = uncited_references(references, visible)
+    contrast = section_text(paragraphs, "4.20")
+    sensitivity = section_text(paragraphs, "4.21")
+    consistency = section_text(paragraphs, "2.1")
+    loads = section_text(paragraphs, "6.2.1")
     scientific_markers = (
         "1 kg de estiércol fresco manejado", "47,5 %", "35,8 %", "56,1 %", "95,8 %",
         "2,638 %", "38 %", "39,43 mg", "0,005", "BI31 y BI32",
@@ -1449,10 +1528,32 @@ def validate_document(path: Path, chapters, master: Path = MASTER):
             and len(math_definitions) == 27 and all(p._p.xpath("./m:oMath") for p in math_definitions),
         "Encabezados, títulos y rótulos en negro": results_validation.heading_and_caption_colors_black(path),
         "Lista de siglas y primeras apariciones": listed_acronyms == expected_acronyms
-            and first_mentions and not unknown_acronyms,
+            and len(listed_acronyms) == len(set(listed_acronyms)) and first_mentions and not unknown_acronyms,
         "Bibliografía consolidada sin entradas duplicadas":
             len(set(expected_references)) == len(expected_references)
-            and all(paragraphs.count(entry) == 1 for entry in expected_references),
+            and Counter(references) == Counter(expected_references),
+        "Cada referencia visible tiene cita de autor y año en el texto, tablas o apéndices":
+            not missing_citations,
+        "Figura 3 externa de Jjagwe y Figura 4 interna de muestreo":
+            "figura 3 del artículo de Jjagwe et al. (2019, sección 3.3)" in contrast
+            and "Figura 4" not in contrast and "40 mg N₂O/kg de materia seca" in contrast
+            and "39,43 mg N₂O/kg de materia seca" in contrast
+            and "secciones 4.20 y 6.1" in section_text(paragraphs, "2.6")
+            and "La Figura 4 ilustra elementos representativos de la toma" in section_text(paragraphs, "4.9"),
+        "Desarrollo único de NRCS y consistencias del capítulo de 2013":
+            consistency.count("Servicio de Conservación de Recursos Naturales") == 1
+            and consistency.count("NRCS") == consistency.count("por sus siglas en inglés") == 1
+            and "2013, apartado 651.1101" in consistency and "cuatro consistencias" in consistency,
+        "Sustento de sensibilidad y estabilidad de conclusiones en 4.21":
+            "ISO 14040 (International Organization for Standardization, 2006a)" in visible
+            and all(term in sensitivity for term in (
+                "ISO 14044:2006", "International Organization for Standardization, 2006b",
+                "ILCD", "European Commission, 2010, apartado 9.3.3, p. 295",
+                "estabilidad de las conclusiones", "individuales y conjuntas", "diagnóstico sin cierre",
+            )),
+        "Medias integradas y datos electrónicos de campaña diferenciados en 6.2.1":
+            all(term in loads for term in ("Tablas 1 y 20 presentan medias integradas",
+                "medias sin redondear", "Tabla 29 impresa por sí sola", "descargas anuales quedaron sin medición")),
         "Narrativa de M3 y atribución climática cotejada con inventario e impactos":
             all(term in visible for term in scientific_markers)
             and results_validation.validate_climate_attribution(paragraphs),
@@ -1475,7 +1576,8 @@ def validate_document(path: Path, chapters, master: Path = MASTER):
     failures = [name for name, passed in checks.items() if not passed]
     if failures:
         raise RuntimeError(f"Falló la validación integral: {failures}. "
-                           f"Rótulos sin llamada: {intro_failures}. Siglas sin clasificar: {list(unknown_acronyms)}.")
+                           f"Rótulos sin llamada: {intro_failures}. Siglas sin clasificar: {list(unknown_acronyms)}. "
+                           f"Sin cita: {missing_citations}.")
     return checks, assets
 
 

@@ -94,7 +94,7 @@ def write_document_index(sections=None):
     integral_ready = all((OUT_DIR / name).is_file() for name in (INTEGRAL_FILENAME, INTEGRAL_VALIDATION))
     integral_row = (
         f"| [Manuscrito integral]({INTEGRAL_FILENAME}) | M3 en revisión académica. "
-        f"[Validación estructural]({INTEGRAL_VALIDATION}). |\n"
+        f"[Validación de estructura, citas y contenido]({INTEGRAL_VALIDATION}). |\n"
         if integral_ready else "| Manuscrito integral M3 | Ensamblaje local pendiente. |\n"
     )
     (OUT_DIR / "README_DOCUMENTOS_GENERADOS.md").write_text(

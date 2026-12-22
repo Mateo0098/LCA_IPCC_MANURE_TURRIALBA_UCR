@@ -52,6 +52,52 @@ def test_validation_rejects_a_false_attribution_to_simapro(tmp_path, chapters):
         integral.validate_document(path, chapters)
 
 
+@pytest.mark.parametrize(("original", "replacement", "failure"), [
+    ("figura 3 del artículo", "Figura 4 del artículo", "Figura 3 externa"),
+    ("La Figura 4 ilustra", "La Figura 3 ilustra", "Figura 3 externa"),
+    ("(NRCS, por sus siglas en inglés", "(Servicio de Conservación de Recursos Naturales "
+     "de los Estados Unidos (NRCS, por sus siglas en inglés), por sus siglas en inglés",
+     "Desarrollo único de NRCS"),
+    ("European Commission, 2010", "European Commission", "Sustento de sensibilidad"),
+    ("International Organization for Standardization, 2006b", "ISO", "Sustento de sensibilidad"),
+    ("medias sin redondear", "medias impresas", "Medias integradas"),
+])
+def test_integral_rejects_broken_prose_with_intact_references(
+    tmp_path, chapters, original, replacement, failure,
+):
+    doc = Document(integral.OUT_DOCX)
+    paragraph = next(p for p in doc.paragraphs
+                     if original in p.text and p.style.name == "Normal")
+    paragraph.text = paragraph.text.replace(original, replacement)
+    path = tmp_path / manifest.INTEGRAL_FILENAME
+    doc.save(path)
+    with pytest.raises(RuntimeError, match=failure):
+        integral.validate_document(path, chapters)
+
+
+def test_english_acronym_with_year_is_idempotent_across_runs():
+    doc = Document()
+    paragraph = doc.add_paragraph("El Servicio de Conservación de Recursos Naturales de los Estados Unidos ")
+    paragraph.add_run("(NRCS, por sus siglas en inglés; 2013, apartado 651.1101)")
+    original = paragraph.text
+    for _ in range(2):
+        integral.introduce_unexpanded_acronyms(doc)
+        assert paragraph.text == original
+
+
+def test_reference_check_reads_appendix_cells_but_excludes_bibliography():
+    doc = Document()
+    reference = "Instituto Meteorológico Nacional. (2026). Factores de emisión."
+    doc.add_paragraph("9. Referencias")
+    doc.add_paragraph(reference)
+    doc.add_paragraph("Apéndices")
+    cell = doc.add_table(rows=1, cols=1).cell(0, 0)
+    cell.text = "IMN (2021)"
+    assert integral.uncited_references([reference], "\n".join(integral.acronym_scope(doc))) == [reference]
+    cell.text = "IMN (2026)"
+    assert not integral.uncited_references([reference], "\n".join(integral.acronym_scope(doc)))
+
+
 def test_chapter_manifest_update_preserves_integral_and_other_chapters(tmp_path, monkeypatch):
     monkeypatch.setattr(manifest, "OUT_DIR", tmp_path)
     files = (

@@ -44,6 +44,12 @@ No se debe:
 Correcto: metodología y resultados tienen secuencias internas coherentes e independientes.
 
 El documento integral constituye una unidad editorial propia: sus capítulos, tablas, figuras, ecuaciones y apéndices mantienen una única numeración global dentro de ese archivo. Los módulos parciales conservan su numeración independiente y no se insertan mediante concatenación binaria.
+La renumeración se limita a los objetos internos. Las figuras de terceros se
+identifican con el número de la publicación, autor y localizador. Las citas
+del mismo autor y año se distinguen con letras en el texto y la bibliografía.
+Se cotejan las entradas visibles con las menciones de la prosa, las tablas y
+los apéndices, incluidas las siglas institucionales. Un año dentro del paréntesis
+de primera mención no justifica repetir el desarrollo de la sigla.
 
 El documento integral debe incluir numeración arábiga de página, centrada en el
 pie y continua a través de los cambios de orientación. La portada cuenta dentro

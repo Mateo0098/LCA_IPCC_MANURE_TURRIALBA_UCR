@@ -1,7 +1,7 @@
 # Validación del manuscrito integral con M3
 
 - Documento: [TFG_ACV_Estiercol_INTEGRAL_M3.docx](TFG_ACV_Estiercol_INTEGRAL_M3.docx).
-- SHA-256: `395120BB3335354E80D15BA3B143B6E7DA2832B3035E0541A0BF68C131266E99`.
+- SHA-256: `2E2A64A53E9A1F7A09A01143B431E371B4E6C06BB96CC79CE15DB0F2D1E6833B`.
 - Estado: versión con M3 en revisión académica.
 - La verificación externa de la caracterización EF 3.1 con M3 sigue pendiente.
 
@@ -20,6 +20,11 @@
 - Encabezados, títulos y rótulos en negro: Sí.
 - Lista de siglas y primeras apariciones: Sí.
 - Bibliografía consolidada sin entradas duplicadas: Sí.
+- Cada referencia visible tiene cita de autor y año en el texto, tablas o apéndices: Sí.
+- Figura 3 externa de Jjagwe y Figura 4 interna de muestreo: Sí.
+- Desarrollo único de NRCS y consistencias del capítulo de 2013: Sí.
+- Sustento de sensibilidad y estabilidad de conclusiones en 4.21: Sí.
+- Medias integradas y datos electrónicos de campaña diferenciados en 6.2.1: Sí.
 - Narrativa de M3 y atribución climática cotejada con inventario e impactos: Sí.
 - Contraste de N líquido cotejado con medias, masas y transferencias vigentes: Sí.
 - Cuatro conclusiones trazadas a OG, OE1 y OE2 y recomendaciones conservadas: Sí.

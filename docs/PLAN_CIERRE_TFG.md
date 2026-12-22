@@ -21,7 +21,10 @@ correspondencia entre objetivos y evidencia. La revisión confirmó las magnitud
 centrales y los umbrales. M3-08C1 corrige la presentación de los aportes
 climáticos y los contrastes de N. La revisión supervisora aprobó M3-08C y
 M3-08C1 en `f9a48ca1c0849a35ec48edb977d4bcb5b12aac07`. M3-08D ensambla el
-manuscrito integral con M3 y queda pendiente de revisión supervisora.
+manuscrito integral con M3. La revisión de M3-08D confirmó los contenidos
+científicos de los capítulos y solicitó correcciones de referencias, siglas,
+sensibilidad, lectura de las cargas y diagrama de fronteras. M3-08D1 incorpora
+esas correcciones. El ensamblaje continúa en revisión supervisora.
 La consulta al CIA sobre la comparabilidad analítica de M1 y la verificación
 Python–SimaPro con M3 siguen pendientes.
 
@@ -75,7 +78,7 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-Someter a revisión supervisora el ensamblaje M3-08D y sus controles de
+Someter a revisión supervisora la corrección M3-08D1 del ensamblaje y sus controles de
 referencias, estructura, continuidad y correspondencia entre objetivos y evidencia.
 
 ## Dependencias y bloqueos
