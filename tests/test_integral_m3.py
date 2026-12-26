@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import sys
 
 import pytest
@@ -67,8 +68,16 @@ def test_validation_rejects_a_false_attribution_to_simapro(tmp_path, chapters):
     ("(NRCS, por sus siglas en inglés", "(Servicio de Conservación de Recursos Naturales "
      "de los Estados Unidos (NRCS, por sus siglas en inglés), por sus siglas en inglés",
      "Desarrollo único de NRCS"),
-    ("European Commission, 2010", "European Commission", "Sustento de sensibilidad"),
-    ("International Organization for Standardization, 2006b", "ISO", "Sustento de sensibilidad"),
+    ("European Commission, 2010, apartado 9.3.3, p. 295", "European Commission", "Sustento de sensibilidad"),
+    ("ISO 14044:2006 (International Organization for Standardization, 2006b)", "ISO", "Sustento de sensibilidad"),
+    ("Scientific Applications International Corporation, 2006", "Curran, 2006", "Autoría del informe"),
+    ("International Organization for Standardization, 2006a",
+     "International Organization for Standardization, 2006b", "Sustento de sensibilidad"),
+    ("implementar el compostaje", "implementar el lombricompostaje", "Tratamientos y diferencias"),
+    ("lombricompostaje menos DA", "DA menos lombricompostaje", "Tratamientos y diferencias"),
+    ("+28,6 kg CO₂-eq/t", "−28,6 kg CO₂-eq/t", "Tratamientos y diferencias"),
+    ("1 kg de lombricompost", "1 kg de residuo", "Unidades de producto"),
+    ("una tonelada de acondicionador", "una tonelada de residuo", "Unidades de producto"),
     ("medias sin redondear", "medias impresas", "Medias integradas"),
 ])
 def test_integral_rejects_broken_prose_with_intact_references(
@@ -185,6 +194,61 @@ def test_vermicomposting_sources_and_measurement_scope():
     assert "cuatro muestreos de un solo día" in study and "semanas 4, 8 y 12" in study
     assert "12,8 g NH₃/Mg húmedo de entrada (Komakech et al., 2016)" in visible
     assert "39,43 mg N₂O/kg" in study
+
+
+def test_lca_sources_and_comparisons_in_published_word():
+    doc = Document(integral.OUT_DOCX)
+    texts = [p.text for p in doc.paragraphs]
+    framework = integral.section_text(texts, "2.3")
+    assert framework.count("Scientific Applications International Corporation, 2006") == 2
+    assert "Curran, 2013" in framework and "Curran, 2006" not in framework
+    assert "Macktoobian" not in framework and "Monte Carlo" not in framework
+    assert "ISO 14040 (International Organization for Standardization, 2006a)" in framework
+    assert "International Organization for Standardization, 2006b" in framework
+    assert "International Organization for Standardization, 2006b" in integral.section_text(texts, "4.21")
+    study = integral.section_text(texts, "2.6")
+    assert "una tonelada de residuo biodegradable libre de impurezas" in study
+    assert "lombricompostaje menos DA" in study
+    for amount in ("+104,0 kWh/t", "+28,6 kg CO₂-eq/t", "+126,4 g PO₄³⁻-eq/t"):
+        assert amount in study
+    assert "implementar el compostaje y su menor impacto climático" in study
+    assert "1 kg de lombricompost" in study and "el cálculo omitió los transportes" in study
+    assert "una tonelada de acondicionador de suelo producido y envasado" in study
+    assert "397 kg CO₂-eq menor que el de la alternativa con turba" in study
+    assert "165 kg CO₂-eq menor que el de la alternativa que destinó el biogás a producir biometano" in study
+    assert "1 kg de estiércol fresco manejado" in framework
+    assert [run.italic for p in doc.paragraphs for run in p.runs if run.text == "Eudrilus eugeniae"] == [True]
+
+
+def test_lca_registry_and_citations_in_published_word():
+    doc = Document(integral.OUT_DOCX)
+    entries = integral.read_reference_registry()
+    active = integral.visible_reference_entries(entries)
+    assert (len(entries), len(active)) == (47, 43)
+    assert {e["key"] for e in entries if e not in active} == {
+        "Anton2004", "Cordero2013", "Ecobilan1999", "Komakech2014",
+    }
+    refs = [p.text for p in doc.paragraphs if p.style.name == "Referencia bibliográfica"]
+    assert refs == [e["reference"].replace("*", "") for e in sorted(active, key=integral.reference_sort_key)]
+    assert [r.split(",")[0].split(". (")[0] for r in refs if r.startswith("S")] == [
+        "Salazar Sperberg", "Sánchez-Romero", "Scientific Applications International Corporation",
+    ]
+    assert any(r.startswith("Scientific Applications International Corporation. (2006).") for r in refs)
+    assert any(r.startswith("Asman, W. A. H.,") for r in refs)
+    assert any("2006a). ISO 14040" in r for r in refs)
+    assert any("2006b). ISO 14044" in r for r in refs)
+    visible = "\n".join(integral.acronym_scope(doc))
+    assert not integral.uncited_references(refs, visible)
+
+    # Comprueba también cada aparición, aunque el mismo autor esté bien citado en otra sección.
+    texts = [p.text for p in doc.paragraphs]
+    for section in ("2.3", "2.4.2", "2.6", "4.21"):
+        content = integral.section_text(texts, section)
+        citations = re.findall(r"[^\n]*?(?:, | \()(?:19|20)\d{2}[ab]?\b", content)
+        assert citations
+        for citation in citations:
+            matches = [ref for ref in refs if not integral.uncited_references([ref], citation)]
+            assert len(matches) == 1, citation
 
 
 def test_chapter_manifest_update_preserves_integral_and_other_chapters(tmp_path, monkeypatch):

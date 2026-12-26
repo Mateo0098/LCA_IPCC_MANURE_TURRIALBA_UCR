@@ -27,9 +27,11 @@ sensibilidad, lectura de las cargas y diagrama de fronteras. M3-08D1 incorpora
 esas correcciones. ChatGPT aprobó el ensamblaje M3-08D y M3-08D1 en
 `3d320ef7891ea18b45bb76c057b195cc3a9e51b2`. La versión académica sigue
 en revisión. ChatGPT aprobó M3-09A en
-`138cbd2b93c4512767d602a570d2566c3873815a`. M3-09B queda en revisión
-supervisora. Abarca la justificación, los productos del lombricompostaje y
-la precisión del muestreo de gases en el antecedente de Uganda.
+`138cbd2b93c4512767d602a570d2566c3873815a`. ChatGPT aprobó M3-09B en
+`14f8b2ce8d64a90f7ce7e16b730641b44b25f247` tras revisar la justificación,
+los productos del lombricompostaje y el muestreo de gases en Uganda.
+M3-09C queda en revisión de ChatGPT. Comprende el marco del ACV, las
+fuentes sobre el amoníaco y la comparación de tratamientos de residuos.
 La consulta al CIA sobre la comparabilidad analítica de M1 y la verificación
 Python–SimaPro con M3 siguen pendientes.
 
@@ -83,9 +85,10 @@ agregada deberá repetirse después de incorporar y validar M3.
 
 ## Siguiente transición científica prevista
 
-Revisar M3-09B en 1.1, 2.2.1 y 2.6. Se mantiene el aviso de disponibilidad
-del enlace de PLATICAR. Se reservan las demás referencias, la atribución
-al JRC en las Tablas 6 y 21 y la edición final para unidades posteriores.
+Revisar M3-09C en 2.3, 2.4.2 y 2.6, la conexión con 4.21 y las referencias.
+Se mantienen las reservas sobre el acceso a los textos íntegros de las dos
+normas ISO y la disponibilidad del enlace de PLATICAR. La atribución al JRC
+en las Tablas 6 y 21 y la edición final quedan para unidades posteriores.
 
 ## Dependencias y bloqueos
 
@@ -99,7 +102,7 @@ al JRC en las Tablas 6 y 21 y la edición final para unidades posteriores.
 
 ## Próximos hitos
 
-1. Revisar las atribuciones y la distinción entre concentraciones medidas y factores estimados en M3-09B.
+1. Revisar en M3-09C la autoría del informe de 2006, las unidades funcionales, los límites y las sustituciones de cada antecedente.
 2. Completar, antes de la versión definitiva, los pendientes bibliográficos
    específicos conservados en `docs/REFERENCIAS_TFG.md`.
 3. Efectuar después de M3 la revisión editorial e institucional final del

@@ -1,7 +1,7 @@
 # Validación del manuscrito integral con M3
 
 - Documento: [TFG_ACV_Estiercol_INTEGRAL_M3.docx](TFG_ACV_Estiercol_INTEGRAL_M3.docx).
-- SHA-256: `5F233CA2C289E7F8EEA0401736099F75CECC9A248D263C48E9C3E9090ABEDF5B`.
+- SHA-256: `1E84C6C140D42AABBB7926576717F69FEAAA95734C8DEAB9DD0399B5722BBEAB`.
 - Estado: versión con M3 en revisión académica.
 - La verificación externa de la caracterización EF 3.1 con M3 sigue pendiente.
 
@@ -19,9 +19,13 @@
 - Ecuaciones editables, numeradas y acompañadas de definiciones: Sí.
 - Encabezados, títulos y rótulos en negro: Sí.
 - Lista de siglas y primeras apariciones: Sí.
-- Bibliografía consolidada sin entradas duplicadas: Sí.
+- Bibliografía consolidada en orden alfabético sin entradas duplicadas: Sí.
 - Cada referencia visible tiene cita de autor y año en el texto, tablas o apéndices: Sí.
 - Sin citas de entradas candidatas fuera de la bibliografía: Sí.
+- Autoría del informe EPA de 2006 y alcance del ACV en 2.3: Sí.
+- Fuentes sobre volatilización y deposición en 2.4.2: Sí.
+- Tratamientos y diferencias por tonelada de entrada en 2.6: Sí.
+- Unidades de producto y límites de comparación en 2.6: Sí.
 - Justificación con fuentes y ámbitos diferenciados: Sí.
 - Muestreo de gases en Uganda y estimación de factores: Sí.
 - Figura 3 externa de Jjagwe y Figura 4 interna de muestreo: Sí.

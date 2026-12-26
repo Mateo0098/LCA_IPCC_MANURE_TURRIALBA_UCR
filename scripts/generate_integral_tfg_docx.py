@@ -252,78 +252,49 @@ MASTER_PARAGRAPH_OVERRIDES = {
         "aplicación de aguas verdes y el escenario B representa la alternativa de aplicar purines."
     ),
     64: (
-        "El ACV es una herramienta que evalúa de forma integral los impactos ambientales asociados "
-        "con un producto, proceso o actividad humana, desde la obtención de materias primas, su "
-        "producción y uso hasta el manejo de los residuos. Aunque enfrenta limitaciones, como "
-        "dificultades de interpretación pese al marco general establecido por la Organización "
-        "Internacional de Normalización (ISO), su capacidad para ofrecer una visión global lo hace útil "
-        "para la gestión ambiental (Curran, 2013)."
+        "La perspectiva «de la cuna a la tumba» abarca desde la obtención de las materias primas hasta "
+        "el destino final de los residuos (Curran, 2013). Al considerar juntas las etapas del ciclo de "
+        "vida se puede reconocer cuándo la reducción de una carga ambiental en una etapa desplaza parte "
+        "de esa carga a otra (Scientific Applications International Corporation, 2006)."
     ),
     65: (
-        "Una de las perspectivas utilizadas en el ACV es la de «cuna a tumba», que evalúa los sistemas "
-        "desde la extracción de materias primas hasta la creación del producto y el retorno final de "
-        "los materiales al entorno. Este análisis considera interdependiente cada etapa de la vida de "
-        "un producto, de modo que una operación afecta a la siguiente. El ACV permite estimar impactos "
-        "ambientales acumulativos y abarca etapas que suelen omitirse en análisis tradicionales, como "
-        "la extracción de materias primas, el transporte y la eliminación del producto. Al considerar "
-        "el ciclo de vida completo, ofrece una visión detallada de los aspectos ambientales y una "
-        "comprensión más precisa de las compensaciones asociadas con la selección de productos y "
-        "procesos (Curran, 2006)."
+        "La Organización Internacional de Normalización (ISO) distingue cuatro fases interrelacionadas "
+        "en la norma ISO 14040 (International Organization for Standardization, 2006a). La norma ISO "
+        "14044 establece requisitos y orientaciones para desarrollarlas (International Organization for "
+        "Standardization, 2006b)."
     ),
     66: (
-        "La metodología de ACV para sistemas de gestión de residuos, conforme a la norma ISO 14040 "
-        "(International Organization for Standardization, 2006a), comprende cuatro fases "
-        "interrelacionadas. La primera es la definición clara del objetivo y el alcance del estudio, "
-        "que incluye la selección de una unidad funcional, entendida como una descripción cuantificada "
-        "del desempeño del sistema de producto. En esta fase se identifican los escenarios que se "
-        "compararán y las categorías de impacto ambiental que se evaluarán (Macktoobian, 2024)."
+        "En la primera fase se definen el objetivo y el alcance. La unidad funcional cuantifica la "
+        "función que se compara y los límites del sistema determinan qué procesos se incluyen (European "
+        "Commission, 2010, apartados 6.4 y 6.6). En Turrialba, la unidad funcional es 1 kg de estiércol "
+        "fresco manejado. La comparación comienza con el depósito del estiércol en la sala y comprende "
+        "el manejo de los sólidos y líquidos hasta la aplicación de estos últimos en pasturas, con "
+        "el bombeo del agua de lavado y el uso del tractor que acciona el cañón de riego. Se excluyen "
+        "la producción de leche, la construcción de infraestructura, el transporte vial y los efectos "
+        "agronómicos posteriores a la aplicación."
     ),
     67: (
-        "En la segunda fase se elabora un inventario de entradas y salidas de energía y materiales, así "
-        "como de emisiones al ambiente, mediante el análisis del Inventario del Ciclo de Vida (ICV). "
-        "Esto abarca actividades como la extracción de materias primas, el transporte, el procesamiento "
-        "y la disposición de residuos, junto con los insumos de energía y materiales involucrados. El "
-        "análisis de ICV depende de factores como el tipo y la cantidad de recursos naturales utilizados, "
-        "los materiales empleados en la fabricación, los modos de transporte, el uso del producto a lo "
-        "largo de su vida útil y su método final de eliminación. La influencia de estos elementos puede "
-        "variar según la región: un área puede carecer de recursos para fabricar un producto específico, "
-        "mientras otra puede emplear tecnologías distintas o depender en mayor medida de fuentes "
-        "renovables o de combustibles fósiles. Estas diferencias regionales pueden influir en los "
-        "supuestos y restricciones necesarios del estudio de ACV (Curran, 2006)."
+        "En la segunda fase, el análisis del inventario del ciclo de vida (ICV) cuantifica las entradas "
+        "de materiales, agua y energía y las salidas de productos, residuos y emisiones dentro de esos "
+        "límites (Scientific Applications International Corporation, 2006). En el manejo del estiércol, "
+        "por ejemplo, el inventario registra la masa de metano emitida en cada etapa."
     ),
     68: (
-        "La tercera fase es la Evaluación del Impacto del Ciclo de Vida (EICV), en la cual se estiman "
-        "los impactos ambientales potenciales asociados con las entradas y emisiones identificadas. "
-        "Esta fase analiza la relevancia de factores como las emisiones de gases de efecto invernadero, "
-        "el consumo de energía, el uso de agua y la generación de residuos (Macktoobian, 2024)."
+        "La tercera fase, la evaluación del impacto del ciclo de vida (EICV), requiere seleccionar las "
+        "categorías de impacto, sus indicadores y los modelos de caracterización. La clasificación "
+        "asigna cada flujo del inventario a las categorías pertinentes. La caracterización aplica los "
+        "factores correspondientes y suma las contribuciones a cada indicador. Así, la masa de metano "
+        "contribuye al indicador de cambio climático en equivalentes de dióxido de carbono. La "
+        "normalización respecto a un valor de referencia externo y la ponderación son opcionales "
+        "(European Commission, 2010, apartados 6.7 y 8)."
     ),
     69: (
-        "De acuerdo con Macktoobian (2024), los indicadores se obtienen mediante una serie de pasos "
-        "sugeridos por las normas ISO, algunos obligatorios y otros opcionales. Los pasos obligatorios "
-        "incluyen la definición y clasificación de categorías de impacto y la caracterización; entre "
-        "los opcionales se encuentran la normalización y la ponderación. Las categorías se seleccionan "
-        "para representar los efectos de las emisiones y del consumo de recursos naturales durante la "
-        "producción, el uso y la disposición del proceso evaluado. En la mayoría de las metodologías de "
-        "EICV, estos flujos se relacionan con tres áreas principales de protección: la calidad del "
-        "ecosistema, la salud humana y los recursos naturales. Estas áreas se vinculan con indicadores "
-        "de punto medio y de punto final."
-    ),
-    70: (
-        "La cuarta fase corresponde a la interpretación de los resultados y facilita una toma de "
-        "decisiones más informada por parte de los interesados. Puede incluir la comparación del "
-        "desempeño ambiental de distintos sistemas de gestión de residuos y la identificación de "
-        "oportunidades de mejora. El análisis de sensibilidad permite evaluar si las incertidumbres de "
-        "los datos o de los métodos seleccionados afectan los resultados y las conclusiones, con el "
-        "propósito de aumentar la confianza en su correspondencia con el objetivo del estudio. Puede "
-        "realizarse mediante escenarios hipotéticos que modifican sistemáticamente parámetros de "
-        "entrada o mediante simulaciones de Monte Carlo (Macktoobian, 2024)."
-    ),
-    71: (
-        "Según Macktoobian (2024), realizar un ACV puede ser exigente en términos de recursos y tiempo. "
-        "Su exhaustividad depende de las decisiones del estudio; sin embargo, la recolección y la "
-        "disponibilidad de datos pueden representar un desafío e influir considerablemente en la "
-        "precisión de los resultados. Por ello, es esencial considerar la disponibilidad de datos, la "
-        "duración del estudio y los recursos financieros en relación con los beneficios esperados."
+        "En la cuarta fase se interpretan los resultados a la luz del objetivo y de las limitaciones del "
+        "estudio. El análisis de sensibilidad por escenarios permite comprobar si las conclusiones "
+        "cambian al variar supuestos concretos. El análisis probabilístico de incertidumbre, en cambio, "
+        "propaga distribuciones de los datos de entrada para estimar la distribución de los resultados "
+        "(European Commission, 2010, apartado 9.3.3 y anexo 16). En este estudio se evaluó la "
+        "sensibilidad mediante variaciones determinísticas, como se describe en la sección 4.21."
     ),
     74: (
         "El Refinamiento de 2019 de las Directrices de 2006 del Grupo Intergubernamental de Expertos "
@@ -343,45 +314,28 @@ MASTER_PARAGRAPH_OVERRIDES = {
         "facilitan una aproximación sistemática y detallada para evaluar el impacto ambiental del "
         "manejo del estiércol en categorías clave del inventario."
     ),
-    76: (
-        "Según el IPCC (2019), las emisiones indirectas se originan en pérdidas de nitrógeno en formas "
-        "volátiles, principalmente amoníaco (NH₃) y óxidos de nitrógeno (NOx). La fracción de nitrógeno "
-        "orgánico que se mineraliza como nitrógeno amoniacal durante la recolección y el almacenamiento "
-        "del estiércol depende principalmente de la disponibilidad de oxígeno, el tiempo y la "
-        "temperatura. Formas simples de nitrógeno orgánico, como la urea en mamíferos y el ácido úrico "
-        "en aves de corral, se mineralizan rápidamente y pueden transformarse en amoníaco en condiciones "
-        "alcalinas. Debido a su alta volatilidad, el amoníaco se dispersa con facilidad en el aire "
-        "circundante (Asman et al., 1998; Monteny y Erisman, 1998). Las pérdidas de nitrógeno comienzan "
-        "en el punto de excreción de las áreas de producción animal, como las salas de ordeño, y "
-        "continúan durante el almacenamiento y el tratamiento. Concluyen cuando los productos del "
-        "sistema de gestión se disponen, en su mayoría, sobre suelos gestionados."
-    ),
     79: (
-        "En general, la reutilización de residuos sólidos mediante procesos de compostaje y "
-        "lombricompostaje genera efectos ambientales favorables (Lim et al., 2016). Mediante un ACV "
-        "aplicado al manejo de residuos municipales, Komakech et al. (2015) concluyeron que un sistema "
-        "de digestión anaeróbica (DA) presentó mejor desempeño que el compostaje. En comparación con el "
-        "lombricompostaje, la digestión anaerobia mostró diferencias de 104 kWh/t, 28,6 kg CO₂-eq/t y "
-        "126,4 g PO₄³⁻-eq/t en uso de energía, cambio climático y eutrofización, respectivamente. No "
-        "obstante, los sistemas de compostaje son más sencillos de implementar y, en cambio climático, "
-        "el lombricompostaje supera al depósito en rellenos sanitarios. Además, su manejo eficiente "
-        "puede reducir las emisiones y mejorar el desempeño climático."
+        "El compostaje y el lombricompostaje permiten recuperar nutrientes de los residuos orgánicos, "
+        "pero ambos emiten gases de efecto invernadero. Lim et al. (2016) señalan que la aireación "
+        "intermitente y la incorporación de materiales estructurantes pueden reducir las emisiones del "
+        "compostaje. En el lombricompostaje también influye la abundancia de lombrices."
     ),
     80: (
-        "Macktoobian (2024) realizó un ACV detallado del lombricompostaje de residuos orgánicos "
-        "municipales, con una unidad funcional de 1 kg de lombricompost, datos de la base Ecoinvent y "
-        "el método ReCiPe. El estudio cuantificó las contribuciones al cambio climático, la "
-        "eutrofización de agua dulce y la eutrofización marina. El proceso produjo 0,10999 kg CO₂-eq "
-        "para cambio climático, 1,18 × 10⁻⁸ kg P-eq para eutrofización de agua dulce y 2,17 × 10⁻⁹ kg "
-        "N-eq para eutrofización marina. Los resultados resaltaron el potencial del lombricompost como "
-        "opción sostenible frente a los fertilizantes convencionales en la producción de cultivos."
+        "Komakech et al. (2015) compararon tratamientos para ciudades del África subsahariana desde la "
+        "recepción de una tonelada de residuo biodegradable libre de impurezas hasta la aplicación del "
+        "abono en campo. En el escenario I, la digestión anaeróbica (DA) presentó los menores valores en "
+        "los tres indicadores. Las diferencias calculadas a partir de la tabla 6 "
+        "del artículo (p. 109), expresadas como lombricompostaje menos DA, fueron de +104,0 kWh/t en "
+        "uso neto de energía, +28,6 kg CO₂-eq/t en potencial de calentamiento global y "
+        "+126,4 g PO₄³⁻-eq/t en eutrofización."
     ),
     81: (
-        "A continuación se resume la literatura reciente sobre ACV aplicada a sistemas de gestión de "
-        "estiércol bovino que incluyen almacenamiento de purines, aplicación en campo como enmienda "
-        "agrícola o lombricompostaje. Para los estudios revisados se identificaron la meta y el alcance, "
-        "la unidad funcional, las fronteras del sistema, el inventario, la evaluación de impactos y los "
-        "resultados más relevantes."
+        "Los saldos negativos de energía y calentamiento global de la DA reflejan los créditos por "
+        "sustituir electricidad generada con combustible pesado por electricidad del biogás y "
+        "fertilizantes minerales por nutrientes del digestato. Con pérdidas elevadas de metano, la DA "
+        "perdió su ventaja climática frente al lombricompostaje. Los autores destacaron la facilidad de "
+        "implementar el compostaje y su menor impacto climático frente al depósito en vertedero "
+        "(Komakech et al., 2015)."
     ),
     82: (
         "Komakech et al. (2016) evaluaron un sistema de manejo de excretas mediante lombricompostaje en "
@@ -420,6 +374,15 @@ MASTER_PARAGRAPH_OVERRIDES = {
         "resultados son relevantes porque los datos de emisiones y distribución de nutrientes pueden "
         "ser útiles para gestores de residuos, especialistas ambientales y responsables de políticas "
         "públicas, así como para la aplicación de la metodología de ACV."
+    ),
+    87: (
+        "En Noruega, Macktoobian (2024) evaluó la producción de 1 kg de lombricompost a partir de "
+        "material digerido. Los límites declarados abarcaron desde el transporte del material de una "
+        "planta de biogás hasta la entrega del producto envasado en la finca. Por la proximidad de las "
+        "instalaciones, el cálculo omitió los transportes. Con el método ReCiPe de punto medio, el autor "
+        "estimó un potencial de calentamiento global de 0,10999 kg CO₂-eq por kilogramo de producto. La "
+        "comparación con un fertilizante mineral por masa de producto no demuestra que ambos aporten la "
+        "misma cantidad de nutrientes disponibles para el cultivo."
     ),
     100: (
         "La lechería de la Sede del Atlántico se ubicó aproximadamente a 630 m s. n. m., en las "
@@ -489,7 +452,6 @@ def add_text(document: Document, paragraphs: list[str]) -> None:
 
 
 def add_master_paragraphs(document: Document, master: Document, indexes: range | list[int]) -> None:
-    values = []
     for index in indexes:
         original = master.paragraphs[index].text.strip()
         value = MASTER_PARAGRAPH_OVERRIDES.get(index, original)
@@ -512,8 +474,16 @@ def add_master_paragraphs(document: Document, master: Document, indexes: range |
                 "semanas 4, 8 y 12 de cada uno de cuatro ciclos de lombricompostaje.",
                 1,
             )
-        values.append(re.sub(r"(?<=\d)%", " %", value))
-    add_text(document, [value for value in values if value])
+        value = re.sub(r"(?<=\d)%", " %", value)
+        if index == 85:
+            before, species, after = clean_academic_label(value).partition("Eudrilus euginea")
+            if not species:
+                raise RuntimeError("Cambió el nombre de la lombriz en el pasaje de Jjagwe.")
+            paragraph = document.add_paragraph(before, style="Normal")
+            paragraph.add_run("Eudrilus eugeniae").italic = True
+            paragraph.add_run(after)
+        elif value:
+            add_text(document, [value])
 
 
 def add_chapter(document: Document, title: str) -> None:
@@ -951,7 +921,7 @@ def add_opening_chapters(document, master):
         ("2.2 Métodos para el manejo de la excreta bovina", []),
         ("2.2.1 Lombricompostaje", [58]),
         ("2.2.2 Enmienda agrícola", [61]),
-        ("2.3 Análisis de ciclo de vida e impacto ambiental", range(64, 72)),
+        ("2.3 Análisis de ciclo de vida e impacto ambiental", range(64, 70)),
     ]
     for title, indexes in inherited_theoretical_blocks:
         document.add_heading(title, level=2 if title.count(".") == 1 else 3)
@@ -978,9 +948,15 @@ def add_opening_chapters(document, master):
     add_text(
         document,
         [
+            "En los establos lecheros, la transformación de la urea de la orina sobre el piso "
+            "favorece la liberación de NH₃. La fracción que puede volatilizarse depende, entre "
+            "otros factores, del pH (Monteny y Erisman, 1998). Las excretas animales son una fuente "
+            "importante de NH₃ atmosférico. Tras su emisión y transporte, el nitrógeno retorna a la "
+            "superficie principalmente por deposición seca de NH₃ y deposición húmeda de amonio "
+            "(Asman et al., 1998).",
             "El marco del IPCC se complementó con la Guía de inventarios de emisiones atmosféricas 2023 del Programa cooperativo de seguimiento y evaluación del transporte a larga distancia de contaminantes atmosféricos en Europa (EMEP) y la Agencia Europea de Medio Ambiente (EEA, por sus siglas en inglés) para representar rutas de N reactivo que el modelo vigente calcula de forma explícita (European Environment Agency, 2023). Esta guía conjunta no sustituye al IPCC: aporta factores de NH₃-N, NO-N o NOₓ-N y N₂-N, además de la mineralización previa del N orgánico en el almacenamiento líquido, mientras el IPCC conserva las rutas de CH₄, N₂O directo e indirecto y las pérdidas hídricas que le corresponden.",
-            "El nitrógeno amoniacal total constituye la base de actividad para las pérdidas atmosféricas de almacenamiento y manejo cuando así lo establece EMEP/EEA. La volatilización de NH₃ puede comenzar desde la excreción y continuar durante el almacenamiento y tratamiento del estiércol; una vez emitido, el NH₃ participa en procesos de transporte y deposición atmosférica (Asman et al., 1998; Monteny y Erisman, 1998). En A1 se utilizan relaciones para almacenamiento sólido; en A3 y B1 se representan el almacenamiento líquido y la mineralización previa; y en A4 y B2 se distinguen los factores propios de aplicación al suelo. Las masas explícitas de NH₃-N y NOₓ-N alimentan después la ruta indirecta de N₂O del IPCC mediante EF₄. El N₂ se conserva como pérdida física del balance de N, pero no recibe caracterización ambiental en las categorías evaluadas.",
-            "A2 constituye una excepción acotada. Komakech et al. (2016) aporta la aproximación experimental adoptada para estimar NH₃ a partir de la masa húmeda de residuo que ingresa a la etapa. Esta relación no sustituye las aproximaciones EMEP/EEA utilizadas para NO y N₂, no se extiende a otras rutas o etapas y no reinicializa las reservas propagadas de N total y nitrógeno amoniacal total.",
+            "El nitrógeno amoniacal total constituye la base de actividad para las pérdidas atmosféricas de almacenamiento y manejo cuando así lo establece EMEP/EEA. En A1 se utilizan relaciones para almacenamiento sólido; en A3 y B1 se representan el almacenamiento líquido y la mineralización previa; y en A4 y B2 se distinguen los factores propios de aplicación al suelo. Las masas explícitas de NH₃-N y NOₓ-N alimentan después la ruta indirecta de N₂O del IPCC mediante EF₄. El N₂ se conserva como pérdida física del balance de N, pero no recibe caracterización ambiental en las categorías evaluadas.",
+            "A2 constituye una excepción acotada. Komakech et al. (2016) aportan la aproximación experimental adoptada para estimar NH₃ a partir de la masa húmeda de residuo que ingresa a la etapa. Esta relación no sustituye las aproximaciones EMEP/EEA utilizadas para NO y N₂, no se extiende a otras rutas o etapas y no reinicializa las reservas propagadas de N total y nitrógeno amoniacal total.",
         ],
     )
     document.add_heading("2.5 Evaluación de impactos y factores nacionales", level=2)
@@ -1001,6 +977,29 @@ def add_opening_chapters(document, master):
     )
     document.add_heading("2.6 Antecedentes", level=2)
     add_master_paragraphs(document, master, range(79, 88))
+    add_text(document, [
+        (
+            "Arfelli et al. (2023) estudiaron un sistema que integra la DA de residuos agrícolas y "
+            "ganaderos, la cogeneración de electricidad y calor con el biogás y el lombricompostaje del "
+            "digestato sólido. La unidad funcional fue una tonelada de acondicionador de suelo "
+            "producido y envasado, listo para comercializar. Por esa unidad, el potencial de "
+            "calentamiento global del sistema de referencia fue aproximadamente 397 kg CO₂-eq menor que "
+            "el de la alternativa con turba y manejo tradicional de los residuos, y 165 kg CO₂-eq menor "
+            "que el de la alternativa que destinó el biogás a producir biometano en lugar de cogenerar "
+            "energía. El sistema de referencia recibió créditos por desplazar electricidad de la red "
+            "con la producción fotovoltaica y la cogeneración."
+        ),
+        (
+            "Komakech et al. (2015) compararon tratamientos por masa de residuo de entrada. Los "
+            "estudios de Komakech et al. (2016) y Jjagwe et al. (2019) aportan mediciones para "
+            "interpretar las emisiones del lombricompostaje. En cambio, Macktoobian (2024) y "
+            "Arfelli et al. (2023) expresan los impactos por masa de producto. Para relacionarlos con "
+            "el manejo de 1 kg de estiércol fresco en Turrialba habría que conocer el rendimiento de "
+            "cada proceso y armonizar los límites del sistema y los créditos por sustitución. Estas "
+            "diferencias impiden comparar directamente los indicadores o usarlos para validar las "
+            "estimaciones de la lechería."
+        ),
+    ])
 
     add_chapter(document, "3. Objetivos")
     document.add_heading("3.1 Objetivo general", level=2)
@@ -1206,6 +1205,11 @@ def format_equation_context(document):
         equation.paragraph_format.keep_with_next = True
 
 
+def reference_sort_key(entry):
+    """Ordena sin distinguir tildes en las vocales y conserva la ñ."""
+    return entry["reference"].casefold().translate(str.maketrans("áéíóúü", "aeiouu"))
+
+
 def add_references(document):
     add_chapter(document, "9. Referencias")
     style = document.styles.add_style("Referencia bibliográfica", WD_STYLE_TYPE.PARAGRAPH)
@@ -1214,7 +1218,7 @@ def add_references(document):
     style.paragraph_format.left_indent = Inches(0.25)
     style.paragraph_format.keep_together = True
     entries = visible_reference_entries(read_reference_registry())
-    for entry in sorted(entries, key=lambda row: row["reference"].casefold()):
+    for entry in sorted(entries, key=reference_sort_key):
         paragraph = document.add_paragraph(style=style)
         for index, fragment in enumerate(entry["reference"].split("*")):
             paragraph.add_run(fragment).italic = bool(index % 2)
@@ -1506,11 +1510,15 @@ def validate_document(path: Path, chapters, master: Path = MASTER):
                      if RESULTS_LABELS[original] in assets}
     simapro_mentions = [p for p in paragraphs if "simapro" in p.casefold()]
     expected_conclusions = [text for _, _, _, text in conclusions_source.m3_conclusions()]
-    expected_references = ["".join(entry["reference"].split("*"))
-                           for entry in visible_reference_entries(read_reference_registry())]
+    entries = read_reference_registry()
+    active = visible_reference_entries(entries)
+    expected_references = [entry["reference"].replace("*", "")
+                           for entry in sorted(active, key=reference_sort_key)]
     references = [p.text for p in document.paragraphs if p.style.name == "Referencia bibliográfica"]
     missing_citations = uncited_references(references, visible)
     justification = section_text(paragraphs, "1.1")
+    framework = section_text(paragraphs, "2.3")
+    ammonia = section_text(paragraphs, "2.4.2")
     background = section_text(paragraphs, "2.6")
     contrast = section_text(paragraphs, "4.20")
     sensitivity = section_text(paragraphs, "4.21")
@@ -1568,14 +1576,47 @@ def validate_document(path: Path, chapters, master: Path = MASTER):
         "Encabezados, títulos y rótulos en negro": results_validation.heading_and_caption_colors_black(path),
         "Lista de siglas y primeras apariciones": listed_acronyms == expected_acronyms
             and len(listed_acronyms) == len(set(listed_acronyms)) and first_mentions and not unknown_acronyms,
-        "Bibliografía consolidada sin entradas duplicadas":
+        "Bibliografía consolidada en orden alfabético sin entradas duplicadas":
             len(set(expected_references)) == len(expected_references)
-            and Counter(references) == Counter(expected_references),
+            and references == expected_references,
         "Cada referencia visible tiene cita de autor y año en el texto, tablas o apéndices":
             not missing_citations,
         "Sin citas de entradas candidatas fuera de la bibliografía":
             all(uncited_references([entry["reference"]], visible)
-                for entry in read_reference_registry() if entry["key"] in INTERNAL_CANDIDATE_REFERENCE_KEYS),
+                for entry in entries if entry["key"] in INTERNAL_CANDIDATE_REFERENCE_KEYS),
+        "Autoría del informe EPA de 2006 y alcance del ACV en 2.3":
+            framework.count("Scientific Applications International Corporation, 2006") == 2
+            and any(ref.startswith("Scientific Applications International Corporation. (2006).")
+                    and "EPA/600/R-06/060" in ref for ref in references)
+            and not re.search(r"Curran(?:, | \()2006", visible)
+            and "Macktoobian" not in framework
+            and all(term in framework for term in (
+                "Curran, 2013", "1 kg de estiércol fresco manejado", "modelos de caracterización",
+                "evaluación del impacto del ciclo de vida (EICV)", "análisis probabilístico",
+                "variaciones determinísticas", "sección 4.21",
+            )),
+        "Fuentes sobre volatilización y deposición en 2.4.2":
+            all(term in ammonia for term in ("Monteny y Erisman, 1998", "Asman et al., 1998",
+                "deposición seca de NH₃", "deposición húmeda de amonio", "NH₃-N y NOₓ-N", "EF₄"))
+            and any(ref.startswith("Asman, W. A. H.,") for ref in references),
+        "Tratamientos y diferencias por tonelada de entrada en 2.6":
+            all(term in background for term in (
+                "Komakech et al. (2015)", "una tonelada de residuo biodegradable libre de impurezas",
+                "lombricompostaje menos DA", "+104,0 kWh/t en uso neto de energía",
+                "+28,6 kg CO₂-eq/t en potencial de calentamiento global",
+                "+126,4 g PO₄³⁻-eq/t en eutrofización", "pérdidas elevadas de metano",
+                "implementar el compostaje y su menor impacto climático frente al depósito en vertedero",
+            )),
+        "Unidades de producto y límites de comparación en 2.6":
+            all(term in background for term in (
+                "Macktoobian (2024) evaluó la producción de 1 kg de lombricompost",
+                "planta de biogás", "el cálculo omitió los transportes", "0,10999 kg CO₂-eq",
+                "una tonelada de acondicionador de suelo producido y envasado",
+                "397 kg CO₂-eq menor que el de la alternativa con turba",
+                "165 kg CO₂-eq menor que el de la alternativa que destinó el biogás a producir biometano",
+                "manejo de 1 kg de estiércol fresco en Turrialba", "créditos por sustitución",
+            )) and any(run.text == "Eudrilus eugeniae" and run.italic
+                       for p in document.paragraphs if "Eudrilus" in p.text for run in p.runs),
         "Justificación con fuentes y ámbitos diferenciados":
             all(term in justification for term in (
                 "Ministerio de Agricultura y Ganadería (MAG, 2018)", "Salazar Sperberg, 2012",
@@ -1605,7 +1646,9 @@ def validate_document(path: Path, chapters, master: Path = MASTER):
             and consistency.count("NRCS") == consistency.count("por sus siglas en inglés") == 1
             and "2013, apartado 651.1101" in consistency and "cuatro consistencias" in consistency,
         "Sustento de sensibilidad y estabilidad de conclusiones en 4.21":
-            "ISO 14040 (International Organization for Standardization, 2006a)" in visible
+            "ISO 14040 (International Organization for Standardization, 2006a)" in framework
+            and "International Organization for Standardization, 2006b" in framework
+            and "European Commission, 2010, apartado 9.3.3 y anexo 16" in framework
             and all(term in sensitivity for term in (
                 "ISO 14044:2006", "International Organization for Standardization, 2006b",
                 "ILCD", "European Commission, 2010, apartado 9.3.3, p. 295",
