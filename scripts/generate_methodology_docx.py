@@ -35,6 +35,11 @@ from reference_docx_utils import (
 from scientific_numeric_presentation import fixed, significant
 
 
+CHARACTERIZATION_CHECK = (
+    "Los subtotales de M3 se comprobaron internamente con los factores registrados durante el "
+    "contraste de M1–M2 en SimaPro. El inventario M3 se evaluó únicamente en Python."
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 METHOD_VERSION = "M3"
 REFERENCE_DOCX = ROOT / "MASTER_escrito" / "TFG_ACV_Estiercol_MASTER.docx"
@@ -965,7 +970,7 @@ def add_methodology_body(doc, photo_paths):
     add_paragraphs(doc, [
         "La electricidad se convirtió directamente a cambio climático con el factor de consumo de 2025 de 0,0415 kg CO₂-eq/kWh del IMN. Para el diésel, el IMN aportó 2,613 kg CO₂/L, 0,382 g CH₄/L y 0,02442 g N₂O/L. Para CH₄ y N₂O se empleó la categoría residencial y agrícola como aproximación sectorial a la operación agrícola de la toma de fuerza. Se convirtieron a kg las masas expresadas originalmente en gramos. Se citó la edición de 2026 indicada en la portada del IMN. Las páginas interiores indican 15.ª edición de 2025.",
         "Para cada etapa se emplearon los factores de Huella Ambiental 3.1 publicados por el Centro Común de Investigación (JRC, por sus siglas en inglés) de la Comisión Europea (Andreasi Bassi et al., 2023). Se caracterizó el CH₄ del manejo como metano biogénico y los gases del diésel como CO₂ fósil, CH₄ fósil y N₂O. Se asignaron NH₃ y NOₓ como NO₂ al aire, y NO₃⁻ al agua dulce como receptor continental. Se mantuvieron separadas las categorías cambio climático (kg CO₂-eq), eutrofización terrestre (mol N-eq) y eutrofización marina (kg N-eq). La Tabla 6 reúne los factores empleados para recursos y caracterización.",
-        "La caracterización multiplicó cada masa anual por su factor en la categoría y el compartimento pertinentes. La contribución eléctrica, ya expresada como CO₂ equivalente, se añadió al indicador climático de las emisiones elementales. Se sumaron las etapas y se compararon los totales a una misma unidad funcional. Se excluyeron cadenas completas de fondo. La verificación de la caracterización EF 3.1 en SimaPro para la corrida M3 queda pendiente.",
+        "La caracterización multiplicó cada masa anual por su factor en la categoría y el compartimento pertinentes. La contribución eléctrica, ya expresada como CO₂ equivalente, se añadió al indicador climático de las emisiones elementales. Se sumaron las etapas y se compararon los totales a una misma unidad funcional. Se excluyeron cadenas completas de fondo. " + CHARACTERIZATION_CHECK,
     ])
     add_latex_equation(doc, r"I_{c}=\sum_i m_i CF_{i,c},\quad I_{\mathrm{clima,total}}=I_{\mathrm{clima}}+E\,FE_{\mathrm{IMN}}", [
         "mi es la emisión elemental anual, en kg/año, incluido el diésel. CFi,c expresa la unidad de impacto c por kg del flujo i en su compartimento. El término eléctrico utiliza FEIMN en kg CO₂-eq/kWh.",

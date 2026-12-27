@@ -49,7 +49,7 @@ def test_validation_rejects_a_false_attribution_to_simapro(tmp_path, chapters):
     paragraph.text = "SimaPro verificó la caracterización EF 3.1 de M3 el 7 de octubre de 2026."
     path = tmp_path / manifest.INTEGRAL_FILENAME
     doc.save(path)
-    with pytest.raises(RuntimeError, match="SimaPro identificado como antecedente"):
+    with pytest.raises(RuntimeError, match="SimaPro limitado a M1–M2"):
         integral.validate_document(path, chapters)
 
 

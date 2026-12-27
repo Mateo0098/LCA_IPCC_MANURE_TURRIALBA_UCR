@@ -1,9 +1,9 @@
 # Validación del manuscrito integral con M3
 
 - Documento: [TFG_ACV_Estiercol_INTEGRAL_M3.docx](TFG_ACV_Estiercol_INTEGRAL_M3.docx).
-- SHA-256: `1E84C6C140D42AABBB7926576717F69FEAAA95734C8DEAB9DD0399B5722BBEAB`.
+- SHA-256: `364C777A76FE462A08F2DBA87D97610B5690808E10BD2FFFF9634CC7C4F345CC`.
 - Estado: versión con M3 en revisión académica.
-- La verificación externa de la caracterización EF 3.1 con M3 sigue pendiente.
+- Contraste externo en SimaPro con M1–M2 y control interno de caracterización con M3.
 
 ## Controles estructurales y de contenido
 
@@ -35,12 +35,12 @@
 - Narrativa de M3 y atribución climática cotejada con inventario e impactos: Sí.
 - Contraste de N líquido cotejado con medias, masas y transferencias vigentes: Sí.
 - Cuatro conclusiones trazadas a OG, OE1 y OE2 y recomendaciones conservadas: Sí.
-- SimaPro identificado como antecedente y comprobación de M3 pendiente: Sí.
+- SimaPro limitado a M1–M2 y control interno de M3 documentado: Sí.
 - Sin cifras históricas de comparación, etiquetas internas ni unidades corruptas: Sí.
 
 ## DOCX de referencia y capítulos autónomos
 
 - `MASTER_escrito/TFG_ACV_Estiercol_MASTER.docx`: `98ABDE3EC5A22FA052EFA595AAC26729EA070EACA670BDC41097C4BF2E5E327C` antes y después.
-- `outputs/documentos_tfg/metodologia_desarrollada_tfg.docx`: `43C408E862D8DA563B3912D295F7990C4D3F5E6629A02B4966F4B5615E4899F5` antes y después.
-- `outputs/documentos_tfg/resultados_desarrollados_tfg.docx`: `BA8B4A82662AECD6C64D06DA0EA87CF4947EE2001FC29F1878FE9B9E4F35C17D` antes y después.
+- `outputs/documentos_tfg/metodologia_desarrollada_tfg.docx`: `251B9750FA4BF3BA9C600359425140AE148F91EAD958EE42C9A9CD1C8D38E40E` antes y después.
+- `outputs/documentos_tfg/resultados_desarrollados_tfg.docx`: `3E3C72E58124A241FC11A49F82CEC33A312FB1518FE8EB8E9C84540592059C58` antes y después.
 - `outputs/documentos_tfg/conclusiones_desarrolladas_tfg.docx`: `8688C4A2BD5E04C84BC2FF7C931DF265F15AE2EDE21E1EE9F9D7AE1345CD253F` antes y después.

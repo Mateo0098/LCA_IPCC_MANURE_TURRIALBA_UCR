@@ -37,4 +37,4 @@
 - La unidad funcional distingue el flujo manejado y las unidades de impacto: Sí.
 - Capítulo de texto sin tablas, ecuaciones ni figuras: Sí.
 
-La [validación histórica M1–M2](reporte_validacion_provisional_m1_m2.md) documenta el manuscrito provisional. La comprobación agregada de M3 en SimaPro continúa pendiente.
+La [validación histórica M1–M2](reporte_validacion_provisional_m1_m2.md) documenta el manuscrito provisional. Los subtotales EF 3.1 de M3 se comprobaron internamente con los factores registrados durante la sesión M1–M2 en SimaPro.

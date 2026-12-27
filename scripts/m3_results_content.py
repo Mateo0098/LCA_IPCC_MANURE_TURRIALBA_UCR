@@ -12,6 +12,11 @@ from master_word_format import apply_master_format, finalize_document_format
 from scientific_numeric_presentation import estimate_with_uncertainty, fixed, significant
 
 
+CHARACTERIZATION_LIMIT = (
+    "La sesión en SimaPro abarcó M1–M2. Para M3 se comprobó internamente la caracterización "
+    "con los factores de esa sesión. El control se limita a los subtotales de caracterización."
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "outputs" / "tablas_tesis"
 SENSITIVITY = ROOT / "outputs" / "sensibilidad_acv"
@@ -503,8 +508,8 @@ def nitrogen_sensitivity(doc, liquid, sensitivity, thresholds):
     doc.add_paragraph(
         "La comparación cubre las etapas y los impactos evaluados en la lechería de Turrialba. "
         "El inventario operativo tiene una cobertura parcial y los impactos no incorporan "
-        "créditos agronómicos. La comprobación externa en SimaPro de la corrida con M3 está "
-        "pendiente. La comparación modelada depende en particular del comportamiento del "
+        f"créditos agronómicos. {CHARACTERIZATION_LIMIT} "
+        "La comparación modelada depende en particular del comportamiento del "
         "metano en almacenamiento y de las transferencias de N total y TAN a campo."
     )
 

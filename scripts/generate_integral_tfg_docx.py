@@ -868,8 +868,7 @@ def add_preliminaries(document: Document):
         "tercera campaña experimental (M3) incorporada al inventario y a la evaluación de impactos. "
         "Los sólidos comparables integran M1, M2 y M3. El nitrógeno total de los líquidos integra las "
         "determinaciones Kjeldahl de M2 y M3. La especiación de M1 se conserva como evidencia de trazabilidad.",
-        "El manuscrito se encuentra en revisión académica. La verificación externa de la caracterización "
-        "de la corrida M3 está pendiente.",
+        "El manuscrito se encuentra en revisión académica. La caracterización de M3 se comprobó internamente.",
     ])
     add_native_table_of_contents(document)
     marker = document.add_paragraph("__LISTA_SIGLAS__")
@@ -965,7 +964,7 @@ def add_opening_chapters(document, master):
         document,
         [
             "El método de Huella Ambiental 3.1 (EF 3.1, por sus siglas en inglés) pertenece a la fase de Evaluación del Impacto del Ciclo de Vida. Su función es aplicar factores de caracterización que relacionan la masa de cada flujo elemental, su compartimento ambiental y una categoría de impacto con un indicador común (Andreasi Bassi et al., 2023). En este TFG se utilizan únicamente cambio climático, eutrofización terrestre y eutrofización marina, expresadas respectivamente en kg CO₂-eq, mol N-eq y kg N-eq. El potencial de calentamiento global (PCG) expresa, en una base común de CO₂ equivalente, la contribución relativa de los gases de efecto invernadero al cambio climático durante el horizonte temporal definido por el método.",
-            "La secuencia conceptual es flujo elemental por factor de caracterización igual a contribución a la categoría de impacto. Emitir una masa de CH₄, N₂O, NH₃, NOx o NO₃⁻ pertenece al inventario modelado; convertirla en una contribución potencial a cambio climático o eutrofización pertenece a la caracterización. EF 3.1 no estima ni genera las emisiones. Esta relación se implementó de forma reproducible en Python a partir de la identidad del flujo, el compartimento y la categoría. La verificación externa de la corrida M3 está pendiente, como se indica en la sección 6.3.",
+            "La secuencia conceptual es flujo elemental por factor de caracterización igual a contribución a la categoría de impacto. Emitir una masa de CH₄, N₂O, NH₃, NOx o NO₃⁻ pertenece al inventario modelado; convertirla en una contribución potencial a cambio climático o eutrofización pertenece a la caracterización. EF 3.1 no estima ni genera las emisiones. Esta relación se implementó de forma reproducible en Python a partir de la identidad del flujo, el compartimento y la categoría. La sección 6.3 describe el alcance de la comprobación.",
         ],
     )
     document.add_heading("2.5.2 Factores oficiales nacionales para recursos operativos", level=3)
@@ -1277,9 +1276,12 @@ def keep_object_introductions_with_captions(document):
 
 
 SIMAPRO_SCOPE = (
-    "La sesión del 7 de octubre de 2026 en SimaPro corresponde a la corrida histórica M1–M2. "
-    "Sirvió para comprobar la implementación anterior del método de Huella Ambiental 3.1. "
-    "La verificación externa de la caracterización EF 3.1 con el inventario M3 permanece pendiente."
+    "El 7 de octubre de 2026 se contrastó en SimaPro la caracterización EF 3.1 del inventario M1–M2. "
+    "Los seis subtotales coincidieron con los calculados en Python a la precisión mostrada. "
+    "Al incorporar M3 cambiaron las cantidades emitidas y se conservaron las correspondencias entre flujos, "
+    "las unidades, los factores y el procedimiento de caracterización. "
+    "Los seis subtotales de M3 se comprobaron internamente con los factores registrados en octubre. "
+    "El inventario integrado con M3 no se ejecutó en SimaPro."
 )
 
 
@@ -1314,8 +1316,8 @@ def build_document(destination: Path, assets: Path) -> None:
             "En los resultados, los autores comunican aproximadamente 40 mg N₂O/kg de materia seca."
         ),
         "dos porciones destinadas a incineración": "dos porciones (BI31 y BI32) destinadas a incineración",
-        "La verificación de la caracterización EF 3.1 en SimaPro para la corrida M3 queda pendiente.":
-            "El estado de la verificación externa se describe en la sección 6.3.",
+        methodology_source.CHARACTERIZATION_CHECK:
+            "La sección 6.3 describe el control interno de los subtotales de M3 y el alcance del contraste histórico.",
     }, chapter=4)
     sensitivity = next(p for p in document.paragraphs[start:] if p.text.startswith("4.21 "))
     rationale = document.add_paragraph(
@@ -1363,8 +1365,8 @@ def build_document(destination: Path, assets: Path) -> None:
             "por separado se necesitan las medias sin redondear de los registros electrónicos de cada "
             "campaña. La Tabla 29 impresa por sí sola no permite reconstruirlas."
         ),
-        "La comprobación externa en SimaPro de la corrida con M3 está pendiente.":
-            "El alcance de la comprobación externa se detalla en la sección 6.3.",
+        results_source.CHARACTERIZATION_LIMIT:
+            "El alcance del control de caracterización se detalla en la sección 6.3.",
     }, chapter=6, offset=3)
     document.add_heading("6.3 Alcance de la verificación externa", level=2)
     document.add_paragraph(SIMAPRO_SCOPE)
@@ -1665,7 +1667,7 @@ def validate_document(path: Path, chapters, master: Path = MASTER):
         "Cuatro conclusiones trazadas a OG, OE1 y OE2 y recomendaciones conservadas": all(
             paragraphs.count(text) == 1 for text in expected_conclusions
             + [text for _, text in conclusions_source.RECOMMENDATIONS]),
-        "SimaPro identificado como antecedente y comprobación de M3 pendiente":
+        "SimaPro limitado a M1–M2 y control interno de M3 documentado":
             simapro_mentions == [SIMAPRO_SCOPE],
         "Sin cifras históricas de comparación, etiquetas internas ni unidades corruptas":
             not find_campaign_unit_corruptions(visible) and not re.search(
@@ -1710,7 +1712,7 @@ def main():
             f"- Documento: [{INTEGRAL_FILENAME}]({INTEGRAL_FILENAME}).\n"
             f"- SHA-256: `{sha256_file(OUT_DOCX)}`.\n"
             "- Estado: versión con M3 en revisión académica.\n"
-            "- La verificación externa de la caracterización EF 3.1 con M3 sigue pendiente.\n\n"
+            "- Contraste externo en SimaPro con M1–M2 y control interno de caracterización con M3.\n\n"
             "## Controles estructurales y de contenido\n\n"
             + "".join(f"- {name}: Sí.\n" for name in checks)
             + "\n## DOCX de referencia y capítulos autónomos\n\n"

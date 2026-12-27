@@ -30,17 +30,17 @@ en revisión. ChatGPT aprobó M3-09A en
 `138cbd2b93c4512767d602a570d2566c3873815a`. ChatGPT aprobó M3-09B en
 `14f8b2ce8d64a90f7ce7e16b730641b44b25f247` tras revisar la justificación,
 los productos del lombricompostaje y el muestreo de gases en Uganda.
-M3-09C queda en revisión de ChatGPT. Comprende el marco del ACV, las
-fuentes sobre el amoníaco y la comparación de tratamientos de residuos.
-La consulta al CIA sobre la comparabilidad analítica de M1 y la verificación
-Python–SimaPro con M3 siguen pendientes.
+ChatGPT aprobó M3-09C y el diagnóstico M3-10A. En M3-10B, Mateo aprobó
+reutilizar la evidencia externa M1–M2 y comprobar internamente los subtotales
+EF 3.1 de M3. Sigue pendiente la consulta al CIA sobre la comparabilidad
+analítica de M1.
 
 ## Preparación académica del manuscrito previa a M3
 
 La auditoría integral de la Unidad 0 confirmó la arquitectura reproducible e
 identificó correcciones académicas y científicas que deben resolverse antes de la
 integración final. Las unidades de preparación no retiran la etiqueta
-PROVISIONAL M1–M2 ni anticipan resultados de M3 o de la repetición de SimaPro.
+PROVISIONAL M1–M2 ni anticipan resultados de M3.
 
 ### Seguimiento compacto de observaciones
 
@@ -80,13 +80,16 @@ caracterización EF 3.1 se encuentran en
 2026-10-07 y su evidencia quedó integrada. Sus métodos, resultados, interpretación
 y limitaciones se incorporaron al documento integral PROVISIONAL M1–M2 para la
 revisión del comité asesor. Esta unidad no altera el inventario, los factores, la
-arquitectura IMN ni los resultados científicos canónicos. La comprobación
-agregada deberá repetirse después de incorporar y validar M3.
+arquitectura IMN ni los resultados científicos canónicos. Se había previsto
+repetir la comprobación agregada tras incorporar y validar M3. M3-10B
+sustituye ese compromiso por un control interno de los seis subtotales EF 3.1
+de M3 con los factores registrados en la sesión M1–M2, cuya evidencia se
+conserva. Se reevaluará su aplicabilidad ante cambios materiales del método,
+algoritmo, factores, unidades o correspondencias.
 
 ## Siguiente transición científica prevista
 
-Revisar M3-09C en 2.3, 2.4.2 y 2.6, la conexión con 4.21 y las referencias.
-Se mantienen las reservas sobre el acceso a los textos íntegros de las dos
+M3-09C concluyó su revisión. Se mantienen las reservas sobre el acceso a los textos íntegros de las dos
 normas ISO y la disponibilidad del enlace de PLATICAR. La atribución al JRC
 en las Tablas 6 y 21 y la edición final quedan para unidades posteriores.
 
@@ -97,18 +100,16 @@ en las Tablas 6 y 21 y la edición final quedan para unidades posteriores.
 - La verificación bibliográfica restante se limita a las fuentes activas aún
   marcadas de forma específica en `docs/REFERENCIAS_TFG.md`; no reabre las
   referencias ya cotejadas ni impide el cierre académico provisional pre-M3.
-- La verificación externa EF 3.1 de la corrida M3 depende del acceso a la
-  instalación UCR de SimaPro.
 
 ## Próximos hitos
 
-1. Revisar en M3-09C la autoría del informe de 2006, las unidades funcionales, los límites y las sustituciones de cada antecedente.
+1. Mantener la revisión académica del manuscrito con M3.
 2. Completar, antes de la versión definitiva, los pendientes bibliográficos
    específicos conservados en `docs/REFERENCIAS_TFG.md`.
 3. Efectuar después de M3 la revisión editorial e institucional final del
    documento integral definitivo.
-4. Repetir la comprobación agregada EF 3.1 en SimaPro con la corrida M3 y
-   actualizar la sección académica antes de tratarla como verificación definitiva.
+4. Revisar el control interno de los seis subtotales EF 3.1 y su incorporación
+   académica en M3-10B. La sesión presencial documentada corresponde a M1–M2.
 
 ## Paso de provisional a definitivo
 

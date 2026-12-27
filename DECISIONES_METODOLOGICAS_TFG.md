@@ -223,6 +223,18 @@ Python vigente. Una discrepancia exige revisar identidad, compartimento, unidad,
 versión, configuración, conversión y redondeo antes de modificar Python. El
 protocolo operativo reside en `docs/PROTOCOLO_QA_QC_SIMAPRO_EF31.md`.
 
+Para el cierre de M3, Mateo aprobó reutilizar la evidencia de la sesión del
+7 de octubre de 2026, que se ejecutó únicamente con M1–M2. La continuidad del
+algoritmo, los nueve factores, las unidades y las correspondencias permite
+cotejar internamente los seis subtotales M3 con los factores observados en
+octubre. El control incluye las emisiones elementales del diésel y excluye la
+electricidad IMN agregada. Esta decisión sustituye la repetición agregada
+prevista históricamente y la dependencia de cierre citada en la sección 9.
+Los registros de la sesión se usan solo en pruebas. El inventario M3 se evaluó
+en Python y el control cubre únicamente la caracterización. Todo cambio
+material del método, algoritmo, factores, unidades o correspondencias exige
+reevaluar la aplicabilidad del contraste.
+
 FracLeachMS y la fracción de lixiviación o escorrentía del modelo IPCC de
 suelos representan fronteras físicas sucesivas y no deben confundirse.
 FracLeachMS determina cuánto N sale del sistema de manejo de estiércol A1 y

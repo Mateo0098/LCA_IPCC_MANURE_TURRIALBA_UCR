@@ -43,7 +43,7 @@ hasta resolverla y nunca se interpreta como fuente del estado vigente.
 | `docs/REGLAS_FORMATO_WORD.md` | Especificación de documentos Word y política de precisión numérica científica | B | Generadores, utilidad compartida de presentación y validación documental | Formato, nomenclatura, cifras significativas, redondeo, captions, ecuaciones o validadores Word | Manual | Vigente |
 | `docs/PLAN_CIERRE_TFG.md` | Roadmap operativo de cierre y transición de provisional a definitivo | B | Estado académico y dependencias de cierre | Unidad activa, dependencia principal, hitos o condiciones de cierre | Manual | Vigente |
 | `docs/CONTRATO_EXPERIMENTAL_M3.md` | Diseño, checklist, trazabilidad física y criterios de completitud para ejecutar e incorporar M3 | B | Pipeline canónico, evidencia M1/M2 y decisiones metodológicas vigentes | Diseño de M3, métodos, identificadores, fuentes esperadas, ingestión o criterios de incorporación | Manual; antes y después de ejecutar M3 | Vigente como diseño, checklist histórico y contrato de completitud; M3 integrado y promovido al ACV |
-| `docs/PROTOCOLO_QA_QC_SIMAPRO_EF31.md` | Metodología, alcance, registro presencial y comparación Python–SimaPro de EF 3.1 | B | Factores e inventario elemental activos, decisiones EF/IMN y evidencia presencial | Factores, identidades de flujo, versión EF, arquitectura IMN, protocolo o resultados de la verificación | Manual; insumos numéricos generados | Vigente; evidencia M1–M2 histórica y verificación M3 pendiente |
+| `docs/PROTOCOLO_QA_QC_SIMAPRO_EF31.md` | Metodología, alcance, registro presencial y comparación Python–SimaPro de EF 3.1 | B | Factores e inventario elemental activos, decisiones EF/IMN y evidencia presencial | Factores, identidades de flujo, versión EF, arquitectura IMN, protocolo o resultados de la verificación | Manual; insumos numéricos generados | Vigente; evidencia externa M1–M2 y control interno de subtotales M3 |
 | `docs/REFERENCIAS_TFG.md` | Registro bibliográfico integral mínimo | B | Referencias utilizadas y candidatas del TFG | Citas, capítulos, metodología, fuentes o estado de verificación | Manual | Vigente; verificación bibliográfica final pendiente |
 | `Academic_documents/registro_evidencia_experimental_primaria.md` | Registro factual del muestreo, operación observada y procedimientos experimentales ejecutados | B | Confirmaciones del investigador y evidencia primaria de campo/laboratorio | Se incorpora una jornada, se confirma o corrige un procedimiento, o cambia una incertidumbre experimental | Manual, con contraste contra fuentes primarias | Vigente. Incluye el cierre de elegibilidad M3-04B y la confirmación retrospectiva del lavado y del rebalse extraordinario de purines M2 |
 | `docs/DOCUMENTACION_VIVA.md` | Índice de responsabilidad documental | A | Gobernanza documental | Se crea, retira, reclasifica o cambia de responsable un documento relevante | Manual | Vigente |
@@ -171,5 +171,9 @@ comprueba por solicitud explícita el inventario y las huellas de cualquier
 carpeta de sesión, sin convertirla en dependencia del generador. Los resultados
 no se reimportan a Python. El registro agregado fechado conserva únicamente las
 seis observaciones de SimaPro respaldadas por los PDF de la sesión M1–M2. El
-integral M3 conserva la mención histórica. La comprobación agregada de M3
-permanece pendiente.
+integral M3 documenta el contraste histórico y el control interno. La prueba
+en `tests/test_simapro_ef31_qa.py` utiliza los factores observados para cotejar
+en memoria los subtotales canónicos de M3. Los registros históricos permanecen
+fuera del cálculo productivo. Un cambio material del método, algoritmo,
+factores, unidades o correspondencias exige reevaluar la aplicabilidad del
+contraste externo.

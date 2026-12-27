@@ -6,8 +6,9 @@ Este protocolo establece una verificación independiente de la caracterización
 Environmental Footprint 3.1 aplicada por Python a los flujos elementales del
 inventario del TFG. La sesión presencial correspondiente a la corrida
 **PROVISIONAL M1–M2** se ejecutó el 2026-10-07 y su evidencia quedó integrada
-en `outputs/qa_qc_simapro_ef31/evidencia_sesion_2026-10-07/`. La comprobación
-para la corrida M3 regenerada está pendiente de ejecución presencial.
+en `outputs/qa_qc_simapro_ef31/evidencia_sesion_2026-10-07/`. Para M3 se
+reutiliza esa evidencia y se realiza un control interno de los subtotales
+EF 3.1 con los factores observados en la sesión M1–M2.
 
 Python continúa siendo la fuente de verdad del inventario, la caracterización,
 la agregación, la normalización y los resultados canónicos. SimaPro no sustituye
@@ -32,13 +33,13 @@ Quedan fuera del contraste:
 - la normalización por unidad funcional, que permanece bajo responsabilidad del
   pipeline Python.
 
-La última comparación ejecutada corresponde a **PROVISIONAL M1–M2**. Los
-insumos de la nueva comparación se preparan con el inventario regenerado con M3.
+La comparación presencial corresponde exclusivamente a **PROVISIONAL M1–M2**.
+El control interno con M3 cubre las mismas categorías de caracterización.
 
 ## Fuentes y artefactos reproducibles
 
-`scripts/generate_simapro_ef31_qa.py` consume las fuentes canónicas y genera en
-`outputs/qa_qc_simapro_ef31/`:
+Para una eventual sesión futura, `scripts/generate_simapro_ef31_qa.py` puede
+consumir las fuentes canónicas y generar en `outputs/qa_qc_simapro_ef31/`:
 
 - `casos_unitarios_python_ef31.csv`: un caso de 1 kg por cada combinación activa
   flujo–compartimento–categoría;
@@ -234,18 +235,35 @@ decimal mostrada en los PDF:
 Esta concordancia comprueba únicamente la caracterización EF 3.1 de los flujos
 elementales incluidos. No valida por sí sola el inventario, los procesos de
 fondo, la contribución eléctrica IMN, la normalización funcional ni una corrida
-con M3. La comprobación agregada se repetirá con los insumos definitivos después
-de integrar y validar M3.
+con M3. Se había previsto repetir la comprobación agregada con los insumos definitivos después
+de integrar y validar M3, según el compromiso original. Mateo sustituyó ese
+compromiso en M3-10B por la reutilización de la evidencia M1–M2 y un control
+interno de los subtotales de M3.
 
 ## Incorporación académica
 
 La evidencia de la sesión PROVISIONAL M1–M2 se incorporó al manuscrito de esa
 corrida mediante resultados unitarios y agregados y un apéndice de trazabilidad.
 Los registros fechados, el resumen Python de esa sesión y sus respaldos
-conservan la evidencia. El manuscrito integral con M3 menciona la sesión como
-antecedente histórico. Su ensamblador trabaja con las salidas canónicas de M3.
+conservan la evidencia. El manuscrito integral documenta el contraste histórico
+y el control interno de M3. Su ensamblador trabaja con las salidas canónicas
+de M3.
 
-La conclusión se limita a la consistencia de la caracterización comprobada y no
-se extiende a la corrección del inventario, a los factores de emisión, a los
-procesos de fondo, a la electricidad IMN, a la comparación general de escenarios
-ni a M3. La comprobación agregada de la corrida M3 continúa pendiente.
+## Control interno de la corrida M3
+
+Se conservan el algoritmo, las nueve combinaciones de factor, las unidades y
+las identidades elementales de las 38 filas directas. La prueba focalizada en
+`tests/test_simapro_ef31_qa.py` cruza por flujo, compartimento, categoría y
+unidad los factores activos con `factor_simapro_observado` del registro
+presencial. En memoria, aplica el factor observado una vez a cada contribución
+elemental anual de M3 y contrasta los resultados por etapa y los seis subtotales
+de A y B con los resultados canónicos. El NH₃ terrestre se coteja con 13,47.
+El valor 13,5 corresponde al redondeo de pantalla del caso unitario. Los
+registros de octubre se usan solo en la prueba.
+
+El alcance cubre la caracterización de las emisiones elementales del manejo
+y del diésel. Quedan fuera la estimación de emisiones, los balances, los
+procesos de fondo, la electricidad IMN y la normalización. El inventario M3
+se evaluó únicamente en Python. Si cambian materialmente el método, el
+algoritmo, los factores, las unidades o las correspondencias, se debe
+reevaluar la aplicabilidad del contraste externo.

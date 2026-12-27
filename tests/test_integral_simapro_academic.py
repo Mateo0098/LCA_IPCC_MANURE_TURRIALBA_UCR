@@ -47,6 +47,8 @@ class IntegralSimaProAcademicTests(unittest.TestCase):
         doc = Document(integral.OUT_DOCX)
         visible = "\n".join(doc.element.body.xpath(".//w:t/text()"))
         self.assertIn(integral.SIMAPRO_SCOPE, visible)
+        self.assertIn("Los seis subtotales de M3 se comprobaron internamente", visible)
+        self.assertIn("El inventario integrado con M3 no se ejecutó en SimaPro.", visible)
         self.assertNotIn("SimaPro − Python", visible)
         self.assertNotIn("3\u00a0167,9045", visible)
         self.assertNotIn("El inventario M3 se verificó en SimaPro", visible)

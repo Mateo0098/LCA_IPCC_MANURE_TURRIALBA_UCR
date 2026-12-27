@@ -22,8 +22,8 @@ a reimportar. La electricidad agregada IMN no se caracteriza de nuevo. El
 protocolo, los casos reproducibles y el estado de la verificación se documentan
 en `docs/PROTOCOLO_QA_QC_SIMAPRO_EF31.md`. La sesión presencial
 PROVISIONAL M1–M2 se ejecutó el 2026-10-07; su evidencia permanece separada de
-los resultados canónicos. El manuscrito M3 menciona esa sesión como antecedente
-histórico y mantiene pendiente la comprobación de la corrida actual.
+los resultados canónicos. El manuscrito M3 documenta ese contraste histórico
+y el control interno de los subtotales EF 3.1 con los factores de la sesión.
 La selección temporal y sectorial se documenta en la sección 15 de
 `DECISIONES_METODOLOGICAS_TFG.md`. El inventario anualiza el agua publicada en
 base diaria y calcula el bombeo con la frecuencia diaria de lavado. El periodo
@@ -55,7 +55,6 @@ sensibilidades aprobadas y cuentan con revisión supervisora. M3-08B actualiza
 el capítulo de metodología y su generación. M3-08C y M3-08C1 actualizan
 resultados, discusión y conclusiones. M3-08D reúne los capítulos aprobados
 en el manuscrito integral con M3 para revisión académica.
-Sigue pendiente la verificación externa de M3 con SimaPro.
 El estado de revisión y dependencias se mantiene en `docs/PLAN_CIERRE_TFG.md`.
 
 En M1, cada sólido tuvo dos muestras compuestas de Bioenergía y otras dos
@@ -215,16 +214,16 @@ Estas tablas se mantienen manualmente y no sustituyen las capas experimentales:
 Los factores energéticos se verifican con `scripts/validate_ef31_operational_inventory.py`
 y `tests/test_ef31_operational_inventory.py`; la validación integral los incluye.
 
-Los insumos para la verificación presencial independiente en SimaPro se generan
-sin modificar el pipeline científico:
+El control interno de M3 y la integridad de la evidencia histórica se
+comprueban sin exportar insumos:
 
 ```powershell
-.venv\Scripts\python.exe scripts\generate_simapro_ef31_qa.py
-.venv\Scripts\python.exe -m unittest tests.test_simapro_ef31_qa
+.venv\Scripts\python.exe -m unittest tests.test_simapro_ef31_qa.SimaProEF31QATests.test_m3_subtotals_with_observed_m1_m2_factors
 .venv\Scripts\python.exe scripts\validate_simapro_session_evidence.py outputs\qa_qc_simapro_ef31\evidencia_sesion_2026-10-07
 ```
 
-El generador deriva casos unitarios y cantidades de la corrida M3 desde las
+Para una eventual sesión futura, el generador `scripts/generate_simapro_ef31_qa.py`
+deriva casos unitarios y cantidades de la corrida M3 desde las
 fuentes activas, comprueba sus subtotales contra los impactos canónicos y excluye
 la electricidad IMN agregada. No ejecuta SimaPro, no inspecciona evidencia
 histórica ni reimporta resultados de la visita presencial. La evidencia fechada
@@ -233,11 +232,12 @@ y el registro observado se conservan por separado en
 `scripts/validate_simapro_session_evidence.py` sin modificar la fuente de verdad
 Python.
 
-La comparación académica agregada cruza el resumen Python regenerable con
-`registro_comparacion_agregada_simapro_2026-10-07.csv`, registro histórico
-mínimo respaldado por los dos PDF de la sesión. Esta dependencia pertenece solo
-a la generación de la sección documental de verificación; no forma parte del
-pipeline científico ni alimenta los resultados canónicos.
+El registro agregado histórico conserva seis observaciones de M1–M2 respaldadas
+por los PDF de la sesión. Para M3, la prueba usa los factores registrados en
+octubre y coteja los seis subtotales canónicos, con diésel elemental y sin
+electricidad IMN agregada. Este control sustituye la repetición agregada que
+estaba prevista. Ante cambios materiales del método, algoritmo, factores,
+unidades o correspondencias, corresponde reevaluar el contraste externo.
 
 ## Incorporación experimental de M3
 

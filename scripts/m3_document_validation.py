@@ -76,7 +76,8 @@ def write_document_manifest(chapter, checks, master_hash):
         f"- SHA-256 del MASTER antes y después de la generación: `{master_hash}`.\n\n"
         + "".join(f"## {name}\n\n{sections[name].rstrip()}\n\n" for name in CHAPTERS if name in sections)
         + "La [validación histórica M1–M2](reporte_validacion_provisional_m1_m2.md) documenta el "
-        "manuscrito provisional. La comprobación agregada de M3 en SimaPro continúa pendiente.\n",
+        "manuscrito provisional. Los subtotales EF 3.1 de M3 se comprobaron internamente "
+        "con los factores registrados durante la sesión M1–M2 en SimaPro.\n",
         encoding="utf-8",
     )
     write_document_index(sections)
